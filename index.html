@@ -608,6 +608,11 @@ a.crs-ext{color:inherit; text-decoration:none; border-style:dashed; border-botto
 .fmem{position:absolute; top:14px; right:16px; font-size:12.5px; font-weight:800; color:var(--ok); background:var(--ok-bg); padding:3px 10px; border-radius:99px}
 .fturn{position:absolute; bottom:14px; left:0; right:0; display:flex; justify-content:center; align-items:center; gap:4px; color:var(--muted); font-weight:700; font-size:14px}
 @media (prefers-reduced-motion:reduce){ .fcard{transition:none} }
+/* hình tia sáng qua thấu kính: các nét hiện dần */
+@keyframes lensIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+svg.lens{color:var(--ink)}
+svg.lens>*{animation:lensIn .55s ease both}
+svg.lens>*:nth-child(n+4){animation-delay:.12s} svg.lens>*:nth-child(n+8){animation-delay:.3s} svg.lens>*:nth-child(n+12){animation-delay:.5s} svg.lens>*:nth-child(n+16){animation-delay:.7s}
 /* ===== đề cương ===== */
 .dcbtn .ri{background:color-mix(in srgb,var(--ok) 18%,var(--surface)); color:var(--ok)}
 .dcq{background:var(--surface); border:2px solid var(--line); border-radius:14px; margin:8px 0; overflow:hidden}
@@ -2557,6 +2562,591 @@ window.LSDL_HK=LS;
 
 </script>
 <script>
+/* ===== LSĐL 9 · cuối HK I · Sử Bài 6, 7 · Địa Bài 10, 12 (theo hướng dẫn ôn tập THCS Giảng Võ 2026–2027) ===== */
+(()=>{
+const M=(q,o,w)=>({t:'mc',q,o,a:0,w});
+const TF=(q,items,w)=>({t:'tf',q,items:items.map(([s,a])=>({s,a})),w});
+const F=(q,code,bank,a,w)=>({t:'fill',q,code,bank,a,w,prose:1});
+const O=(q,lines,w)=>({t:'order',q,lines,w});
+const P=(q,pairs,w)=>({t:'match',q,pairs,w});
+const G=(q,cats,items,w)=>({t:'grp',q,cats,items:items.map(([s,c])=>({s,c})),w});
+const L=(h,p,qs,k)=>({card:{h,p,...(k?{k}:{})},qs,fixed:1});
+const FC=cards=>({card:{h:'Thẻ nhớ trọng tâm',p:'Tự trả lời trong đầu rồi mới lật thẻ. Chưa nhớ thì thẻ quay lại cuối lượt. Chỉ cần nhớ đến hết kì thi, không cần học thuộc lòng.',k:'Thẻ ghi nhớ'},fc:cards.map(([f,b])=>({f,b})),qs:[]});
+const LS=[];
+
+/* ---------------- SỬ BÀI 6 ---------------- */
+LS.push({free:1,t:'Sử 6 · Nguyễn Ái Quốc và sự thành lập Đảng',s:'1918–1930 · Véc-xây · Tua · Quảng Châu · Hội nghị hợp nhất',c:'#B4442B',gl:'1930',lessons:[
+FC([
+['Bản yêu sách của nhân dân An Nam: ai gửi, khi nào, tới đâu?','Nguyễn Ái Quốc gửi ngày 18/6/1919 tới Hội nghị Véc-xây; gồm 8 điểm, đòi các quyền tự do, dân chủ, bình đẳng cho nhân dân Việt Nam.'],
+['Tháng 7/1920, Nguyễn Ái Quốc đọc tác phẩm nào?','Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa của Lê-nin. Người tìm thấy con đường cứu nước: giải phóng dân tộc gắn với giải phóng giai cấp.'],
+['Đại hội Tua (12/1920) – Nguyễn Ái Quốc làm gì?','Bỏ phiếu tán thành Quốc tế thứ ba, tham gia sáng lập Đảng Cộng sản Pháp; trở thành người cộng sản Việt Nam đầu tiên.'],
+['Ý nghĩa bước ngoặt tại Đại hội Tua?','Chuyển từ chủ nghĩa yêu nước sang chủ nghĩa Mác – Lê-nin, xác định con đường cách mạng vô sản.'],
+['Năm 1921 và 1922, Người làm gì ở Pháp?','1921: sáng lập Hội Liên hiệp các dân tộc thuộc địa. 1922: ra báo Người cùng khổ (Le Paria).'],
+['Tác phẩm nổi tiếng năm 1925 ở Pa-ri?','Bản án chế độ thực dân Pháp.'],
+['Năm 1923–1924 Người ở đâu?','Sang Liên Xô (1923), dự Hội nghị Quốc tế Nông dân; năm 1924 dự Đại hội V Quốc tế Cộng sản.'],
+['Tháng 11/1924 Người đến đâu?','Quảng Châu (Trung Quốc) để trực tiếp chuẩn bị thành lập chính đảng vô sản.'],
+['Tháng 6/1925 Người thành lập tổ chức nào?','Hội Việt Nam Cách mạng Thanh niên; cơ quan ngôn luận là báo Thanh niên (21/6/1925).'],
+['Tập bài giảng cho các lớp huấn luyện được in thành sách gì?','Đường Kách mệnh (1927).'],
+['Ba tổ chức cộng sản năm 1929?','Đông Dương Cộng sản Đảng (Bắc Kỳ, 6/1929); An Nam Cộng sản Đảng (Nam Kỳ, 8/1929); Đông Dương Cộng sản Liên đoàn (Trung Kỳ, 9/1929).'],
+['Hội nghị hợp nhất: thời gian, địa điểm, ai chủ trì?','Từ 6/1 đến 7/2/1930 tại Hương Cảng (Trung Quốc); Nguyễn Ái Quốc chủ trì.'],
+['Văn kiện được thông qua tại Hội nghị hợp nhất?','Chánh cương vắn tắt, Sách lược vắn tắt, Điều lệ vắn tắt: Cương lĩnh chính trị đầu tiên của Đảng.'],
+['Tháng 10/1930 có gì mới?','Đảng đổi tên thành Đảng Cộng sản Đông Dương; Trần Phú làm Tổng Bí thư; thông qua Luận cương chính trị.'],
+['Ý nghĩa của việc thành lập Đảng?','Chấm dứt khủng hoảng về đường lối và tổ chức lãnh đạo; là bước ngoặt vĩ đại của cách mạng Việt Nam.']
+]),
+L('Mẹo nhớ nhanh: một năm một dấu mốc','Dãy mốc 1919 → 1925 chỉ cần nhớ câu: "Yêu sách – Tua – Liên hiệp – Cùng khổ – Liên Xô – Quảng Châu – Thanh niên".\n1919 Yêu sách · 1920 Tua · 1921 Hội Liên hiệp · 1922 Người cùng khổ · 1923 Liên Xô · 1924 Quảng Châu · 1925 Hội Thanh niên.\nBa chữ "ba – tám – chín" của năm 1929: ba tổ chức cộng sản, Bắc – Nam – Trung (6, 8, 9).',[
+O('Sắp xếp các sự kiện theo thứ tự thời gian',['Gửi Bản yêu sách tới Hội nghị Véc-xây','Đọc Luận cương của Lê-nin','Dự Đại hội Tua, sáng lập Đảng Cộng sản Pháp','Ra báo Người cùng khổ','Đến Quảng Châu','Thành lập Hội Việt Nam Cách mạng Thanh niên'],'Thứ tự: 1919 → 7/1920 → 12/1920 → 1922 → 11/1924 → 6/1925.'),
+P('Ghép năm với sự kiện',[['1919','Bản yêu sách của nhân dân An Nam'],['1920','Đại hội Tua'],['1922','Báo Người cùng khổ'],['1925','Hội Việt Nam Cách mạng Thanh niên']],'Học theo dãy mốc "một năm một việc".'),
+F('Điền vào chỗ trống','Tháng 12/1920, Nguyễn Ái Quốc tán thành gia nhập Quốc tế ___ và trở thành người ___ Việt Nam đầu tiên.',['thứ ba','cộng sản','thứ hai','yêu nước','thứ nhất'],['thứ ba','cộng sản'],'Đại hội Tua: tán thành Quốc tế thứ ba (Quốc tế Cộng sản).'),
+M('Bản yêu sách của nhân dân An Nam được gửi tới hội nghị nào?',['Hội nghị Véc-xây','Hội nghị Tua','Hội nghị Hương Cảng','Hội nghị Mát-xcơ-va'],'Hội nghị Véc-xây (Pháp) năm 1919 sau Chiến tranh thế giới thứ nhất.'),
+M('Con đường cứu nước Nguyễn Ái Quốc tìm thấy sau khi đọc Luận cương của Lê-nin là',['giải phóng dân tộc gắn với giải phóng giai cấp, đi theo cách mạng vô sản','dựa vào Pháp để cải cách','cầu viện Nhật Bản','khởi nghĩa theo khuynh hướng phong kiến'],'Luận cương của Lê-nin chỉ ra con đường cách mạng vô sản.')
+]),
+L('Từ Pa-ri đến Quảng Châu: chuẩn bị cho Đảng ra đời','Ở Pháp, Nguyễn Ái Quốc vừa viết báo, viết sách vạch trần chế độ thực dân (Người cùng khổ, Bản án chế độ thực dân Pháp), vừa tập hợp người dân thuộc địa. Năm 1923–1924 Người sang Liên Xô học tập, dự các hội nghị quốc tế. Tháng 11/1924, Người đến Quảng Châu; tháng 6/1925 thành lập Hội Việt Nam Cách mạng Thanh niên, ra báo Thanh niên, mở lớp huấn luyện cán bộ. Bài giảng được in thành Đường Kách mệnh (1927). Hội là tiền thân của Đảng.',[
+M('Cơ quan ngôn luận của Hội Việt Nam Cách mạng Thanh niên là',['báo Thanh niên','báo Người cùng khổ','báo Nhân dân','báo Tiến quân ca'],'Báo Thanh niên ra số đầu ngày 21/6/1925.'),
+M('Tác phẩm Đường Kách mệnh được hình thành từ',['các bài giảng tại lớp huấn luyện cán bộ ở Quảng Châu','các bài báo đăng ở Pa-ri','bài phát biểu ở Đại hội Tua','văn kiện Hội nghị hợp nhất'],'Tập hợp bài giảng cho cán bộ, in năm 1927.'),
+M('Nguyễn Ái Quốc đến Quảng Châu (Trung Quốc) vào thời gian nào?',['Tháng 11/1924','Tháng 6/1925','Tháng 12/1920','Tháng 2/1930'],'11/1924 là mốc Người về Quảng Châu hoạt động.'),
+M('Hội Việt Nam Cách mạng Thanh niên được thành lập năm',['1925','1919','1930','1941'],'Tháng 6/1925, ở Quảng Châu.'),
+M('Hoạt động của Hội Việt Nam Cách mạng Thanh niên có tác dụng',['truyền bá chủ nghĩa Mác – Lê-nin, đào tạo cán bộ, chuẩn bị thành lập chính đảng vô sản','giúp Pháp ổn định thuộc địa','thành lập ngay chính quyền cách mạng','kêu gọi khởi nghĩa vũ trang toàn quốc'],'Hội đóng vai trò chuẩn bị về tư tưởng, chính trị và tổ chức.'),
+TF('Về hoạt động của Nguyễn Ái Quốc (1919–1925):',[['Tháng 7/1920 Người đọc Luận cương của Lê-nin.',true],['Đại hội Tua họp năm 1925.',false],['Bản yêu sách của nhân dân An Nam gồm 8 điểm.',true],['Người cùng khổ là cơ quan ngôn luận của Hội Việt Nam Cách mạng Thanh niên.',false]],'Đại hội Tua họp tháng 12/1920; báo Người cùng khổ (1922) không phải cơ quan ngôn luận của Hội Việt Nam Cách mạng Thanh niên.'),
+TF('Về hoạt động của Nguyễn Ái Quốc (1921–1927):',[['Năm 1921 Người sáng lập Hội Liên hiệp các dân tộc thuộc địa ở Pa-ri.',true],['Báo Người cùng khổ ra đời năm 1922.',true],['Hội Việt Nam Cách mạng Thanh niên thành lập ở Pa-ri.',false],['Đường Kách mệnh là tập hợp bài giảng cho cán bộ.',true]],'Hội Việt Nam Cách mạng Thanh niên thành lập ở Quảng Châu (Trung Quốc), không phải Pa-ri.')
+]),
+L('Năm 1929: ba tổ chức cộng sản và nhu cầu thống nhất','Phong trào công nhân và yêu nước dâng cao, Hội Việt Nam Cách mạng Thanh niên không còn đáp ứng yêu cầu lãnh đạo. Năm 1929 xuất hiện ba tổ chức cộng sản: Đông Dương Cộng sản Đảng (Bắc Kỳ, 6/1929), An Nam Cộng sản Đảng (Nam Kỳ, 8/1929), Đông Dương Cộng sản Liên đoàn (Trung Kỳ, 9/1929). Ba tổ chức hoạt động riêng rẽ, tranh giành ảnh hưởng, có nguy cơ chia rẽ phong trào, nên cần hợp nhất thành một đảng duy nhất.',[
+G('Xếp mỗi tổ chức vào đúng miền',['Bắc Kỳ','Trung Kỳ','Nam Kỳ'],[['Đông Dương Cộng sản Đảng',0],['Đông Dương Cộng sản Liên đoàn',1],['An Nam Cộng sản Đảng',2]],'Nhớ theo thứ tự tháng 6 – 8 – 9: Bắc (Đảng) → Nam (An Nam) → Trung (Liên đoàn).'),
+M('Năm 1929 ở Việt Nam có bao nhiêu tổ chức cộng sản?',['3','2','4','1'],'Ba tổ chức: Đông Dương Cộng sản Đảng, An Nam Cộng sản Đảng, Đông Dương Cộng sản Liên đoàn.'),
+M('Tổ chức cộng sản ra đời ở Bắc Kỳ năm 1929 là',['Đông Dương Cộng sản Đảng','An Nam Cộng sản Đảng','Đông Dương Cộng sản Liên đoàn','Việt Nam Quốc dân đảng'],'Đông Dương Cộng sản Đảng (6/1929).'),
+M('Tình trạng ba tổ chức cộng sản hoạt động riêng rẽ dẫn tới yêu cầu cấp thiết là',['thống nhất các tổ chức cộng sản thành một đảng duy nhất','giải tán các tổ chức cộng sản','chờ Pháp cho phép hoạt động','chuyển sang đấu tranh nghị trường'],'Cần thống nhất để có sự lãnh đạo chung.'),
+F('Điền vào chỗ trống','Ba tổ chức cộng sản năm 1929 ra đời ở ba miền ___, ___ và ___.',['Bắc Kỳ','Trung Kỳ','Nam Kỳ','Cao Miên'],['Bắc Kỳ','Trung Kỳ','Nam Kỳ'],'Bắc – Trung – Nam Kỳ.')
+]),
+L('Hội nghị hợp nhất (1930) và Cương lĩnh đầu tiên','Nguyễn Ái Quốc chủ trì Hội nghị hợp nhất các tổ chức cộng sản, họp từ 6/1 đến 7/2/1930 tại Hương Cảng (Trung Quốc). Hội nghị thống nhất thành Đảng Cộng sản Việt Nam, thông qua Chánh cương vắn tắt, Sách lược vắn tắt, Điều lệ vắn tắt (Cương lĩnh chính trị đầu tiên). Đường lối: làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản; đánh đổ đế quốc, phong kiến; lãnh đạo là Đảng. Tháng 10/1930, đổi tên Đảng Cộng sản Đông Dương, Trần Phú làm Tổng Bí thư.',[
+M('Hội nghị hợp nhất các tổ chức cộng sản họp ở',['Hương Cảng (Trung Quốc)','Pa-ri (Pháp)','Hà Nội','Quảng Châu'],'Hội nghị họp tại Cửu Long, Hương Cảng.'),
+M('Ai chủ trì Hội nghị hợp nhất đầu năm 1930?',['Nguyễn Ái Quốc','Trần Phú','Lê Hồng Phong','Hà Huy Tập'],'Nguyễn Ái Quốc chủ trì, thống nhất ba tổ chức.'),
+M('Văn kiện nào được thông qua tại Hội nghị hợp nhất?',['Chánh cương vắn tắt, Sách lược vắn tắt, Điều lệ vắn tắt','Luận cương chính trị','Đường Kách mệnh','Bản án chế độ thực dân Pháp'],'Ba văn kiện hợp thành Cương lĩnh chính trị đầu tiên.'),
+M('Tháng 10/1930 Đảng đổi tên thành',['Đảng Cộng sản Đông Dương','Đảng Lao động Việt Nam','Đảng Cộng sản Việt Nam','Việt Nam Quốc dân đảng'],'Hội nghị Ban Chấp hành Trung ương tháng 10/1930.'),
+M('Tổng Bí thư đầu tiên của Đảng (10/1930) là',['Trần Phú','Nguyễn Ái Quốc','Lê Duẩn','Trường Chinh'],'Trần Phú, tác giả Luận cương chính trị.'),
+M('Việc thành lập Đảng Cộng sản Việt Nam có ý nghĩa',['chấm dứt khủng hoảng về đường lối và tổ chức lãnh đạo, là bước ngoặt vĩ đại','chấm dứt chế độ thực dân Pháp','giành độc lập hoàn toàn','xoá bỏ mọi giai cấp'],'Đảng ra đời chấm dứt tình trạng khủng hoảng đường lối và lãnh đạo.'),
+TF('Về Hội nghị hợp nhất đầu năm 1930:',[['Họp từ 6/1 đến 7/2/1930.',true],['Họp tại Hà Nội.',false],['Thông qua Cương lĩnh chính trị đầu tiên của Đảng.',true],['Thống nhất thành Đảng Cộng sản Việt Nam.',true]],'Hội nghị họp tại Hương Cảng (Trung Quốc), không phải Hà Nội.')
+])
+]});
+
+/* ---------------- SỬ BÀI 7 ---------------- */
+LS.push({free:1,t:'Sử 7 · Phong trào cách mạng 1930–1939',s:'Xô viết Nghệ – Tĩnh · Mặt trận Dân chủ · Hai cuộc tập dượt',c:'#C26A1F',gl:'1930–39',lessons:[
+FC([
+['Phong trào 1930–1931 nổ ra trong bối cảnh nào?','Khủng hoảng kinh tế thế giới 1929–1933 lan tới Việt Nam; Pháp tăng thuế, bóc lột, đời sống khó khăn; Đảng Cộng sản vừa ra đời lãnh đạo.'],
+['Điểm nóng đầu năm 1930?','Tháng 2/1930, công nhân đồn điền cao su Phú Riềng đình công.'],
+['Ngày 1/5/1930?','Nhân Quốc tế Lao động, nhiều nơi tổ chức mít tinh, biểu tình, rải truyền đơn.'],
+['Đỉnh cao của phong trào 1930–1931 ở đâu?','Nghệ An và Hà Tĩnh.'],
+['Sự kiện 12/9/1930?','Hàng nghìn nông dân Hưng Nguyên (Nghệ An) biểu tình kéo về thị xã Vinh; Pháp cho máy bay ném bom, nhiều người hi sinh.'],
+['Xô viết Nghệ – Tĩnh là gì?','Chính quyền kiểu mới của công nhân và nông dân ở nhiều làng xã Nghệ – Tĩnh, thay chính quyền thực dân phong kiến đã tan rã.'],
+['Chính sách của Xô viết Nghệ – Tĩnh?','Chia ruộng đất công, giảm tô, xoá nợ, bỏ thuế vô lí; lập đội tự vệ đỏ; mở lớp học chữ quốc ngữ; bài trừ mê tín.'],
+['Pháp đối phó thế nào? Kết cục?','Khủng bố trắng dã man; đến giữa năm 1931 phong trào tạm lắng.'],
+['Ý nghĩa phong trào 1930–1931?','Khẳng định quyền lãnh đạo của Đảng, khối liên minh công – nông; là cuộc tập dượt đầu tiên cho Cách mạng tháng Tám.'],
+['Bối cảnh quốc tế 1936–1939?','Chủ nghĩa phát xít và nguy cơ chiến tranh; Đại hội VII Quốc tế Cộng sản (7/1935) chủ trương lập Mặt trận nhân dân chống phát xít; Mặt trận Nhân dân Pháp lên cầm quyền (1936).'],
+['Kẻ thù trước mắt và nhiệm vụ trước mắt (1936)?','Kẻ thù: bọn phản động thuộc địa và tay sai. Nhiệm vụ: đòi tự do, dân sinh, dân chủ, cơm áo, hoà bình; chống phát xít và chiến tranh.'],
+['Hình thức đấu tranh 1936–1939?','Công khai, nửa công khai, hợp pháp, nửa hợp pháp; kết hợp với hoạt động bí mật.'],
+['Hoạt động tiêu biểu 1936–1939?','Phong trào Đông Dương Đại hội (1936); đón Gô-đa (1937); mít tinh 1/5/1938 ở Hà Nội; đấu tranh nghị trường; báo chí công khai.'],
+['Ý nghĩa phong trào 1936–1939?','Cuộc tập dượt thứ hai: rèn luyện đội ngũ, tập hợp lực lượng, truyền bá chủ nghĩa Mác – Lê-nin, mở rộng ảnh hưởng của Đảng.']
+]),
+L('Mẹo nhớ nhanh: hai cuộc tập dượt','Nhớ cặp đối lập:\n1930–1931: đòi cơm áo – chống đế quốc, phong kiến · bí mật, bạo lực · đỉnh cao Xô viết Nghệ – Tĩnh · đấu tranh chủ yếu công nhân và nông dân.\n1936–1939: đòi dân sinh, dân chủ, hoà bình · công khai, hợp pháp · Mặt trận Dân chủ, Đông Dương Đại hội · nhiều tầng lớp tham gia.\nMột câu: "Ba mươi đỏ lửa Nghệ – Tĩnh, ba sáu công khai Mặt trận".',[
+G('Xếp đặc điểm vào đúng giai đoạn',['Phong trào 1930–1931','Phong trào 1936–1939'],[['Xô viết Nghệ – Tĩnh',0],['Đông Dương Đại hội',1],['Hình thức đấu tranh chủ yếu: công khai, hợp pháp',1],['Máy bay Pháp ném bom đoàn biểu tình Hưng Nguyên',0],['Đón Gô-đa',1],['Phú Riềng đình công',0]],'1930–1931: đấu tranh quyết liệt, đỉnh cao Nghệ – Tĩnh. 1936–1939: Mặt trận, công khai, hợp pháp.'),
+P('Ghép sự kiện với năm',[['Công nhân Phú Riềng đình công','2/1930'],['Biểu tình Hưng Nguyên, Nghệ An','12/9/1930'],['Đại hội VII Quốc tế Cộng sản','7/1935'],['Mít tinh lớn ở Hà Nội','1/5/1938']],'Học theo cặp: tháng – sự kiện.'),
+O('Sắp xếp theo thứ tự thời gian',['Công nhân Phú Riềng đình công','Biểu tình Hưng Nguyên, Xô viết Nghệ – Tĩnh ra đời','Đại hội VII Quốc tế Cộng sản','Phong trào đón Gô-đa','Chiến tranh thế giới thứ hai bùng nổ'],'2/1930 → 9/1930 → 7/1935 → 1937 → 9/1939.')
+]),
+L('Phong trào cách mạng 1930–1931 và Xô viết Nghệ – Tĩnh','Khủng hoảng kinh tế 1929–1933 làm đời sống nhân dân điêu đứng. Dưới sự lãnh đạo của Đảng, công nhân và nông dân đấu tranh dâng cao: tháng 2/1930 công nhân Phú Riềng đình công; 1/5/1930 nhiều nơi mít tinh; cao trào ở Nghệ – Tĩnh với cuộc biểu tình ngày 12/9/1930 ở Hưng Nguyên. Nhiều làng xã thành lập chính quyền Xô viết: chia ruộng đất công, giảm tô, xoá nợ, lập đội tự vệ đỏ. Thực dân Pháp đàn áp dã man, phong trào tạm lắng giữa 1931.',[
+M('Nguyên nhân sâu xa thúc đẩy phong trào cách mạng 1930–1931 là',['khủng hoảng kinh tế thế giới và chính sách tăng thuế, bóc lột của Pháp','Chiến tranh thế giới thứ hai bùng nổ','Mặt trận Nhân dân Pháp cầm quyền','Nhật Bản đảo chính Pháp'],'Khủng hoảng 1929–1933 và đàn áp, bóc lột làm đời sống cùng cực.'),
+M('Phong trào 1930–1931 đạt đỉnh cao ở',['Nghệ An và Hà Tĩnh','Hà Nội và Hải Phòng','Sài Gòn và Chợ Lớn','Huế và Quảng Nam'],'Nghệ – Tĩnh với Xô viết.'),
+M('Cuộc biểu tình ngày 12/9/1930 diễn ra ở',['Hưng Nguyên (Nghệ An)','Phú Riềng (Bình Phước)','Hà Nội','Hải Phòng'],'Hàng nghìn nông dân kéo về thị xã Vinh.'),
+M('Lực lượng chủ yếu tham gia phong trào 1930–1931 là',['công nhân và nông dân','chỉ trí thức','chỉ địa chủ','chỉ binh lính Pháp'],'Khối liên minh công – nông.'),
+M('Xô viết Nghệ – Tĩnh là',['chính quyền kiểu mới của công nhân và nông dân','chính quyền của địa chủ','chính quyền thực dân','chính quyền của Mặt trận Dân chủ'],'Chính quyền cách mạng đầu tiên, do dân làm chủ.'),
+M('Biện pháp nào KHÔNG thuộc Xô viết Nghệ – Tĩnh?',['Lập thêm nhiều thuế mới','Chia ruộng đất công','Giảm tô, xoá nợ','Lập đội tự vệ đỏ'],'Xô viết bỏ các thứ thuế vô lí, không lập thêm thuế.'),
+M('Việc Pháp đàn áp phong trào 1930–1931 dẫn tới',['phong trào tạm lắng xuống vào giữa năm 1931','phong trào chấm dứt hoàn toàn','Đảng bị giải thể','độc lập được giành'],'Phong trào tạm lắng, nhưng lực lượng cách mạng được rèn luyện.'),
+M('Ý nghĩa quan trọng nhất của phong trào 1930–1931 là',['cuộc tập dượt đầu tiên cho Cách mạng tháng Tám, khẳng định vai trò lãnh đạo của Đảng','đánh đuổi hoàn toàn thực dân Pháp','xoá bỏ chế độ phong kiến','thành lập nước Việt Nam Dân chủ Cộng hoà'],'Phong trào chuẩn bị về lực lượng và kinh nghiệm.'),
+TF('Về Xô viết Nghệ – Tĩnh:',[['Ra đời trong cao trào cách mạng 1930–1931.',true],['Thực hiện quyền làm chủ của nhân dân ở nhiều làng xã.',true],['Chỉ tồn tại ở Nam Kỳ.',false],['Là hình thức chính quyền kiểu mới của công – nông.',true]],'Xô viết ra đời ở Nghệ An, Hà Tĩnh, không phải Nam Kỳ.')
+]),
+L('Phong trào dân chủ 1936–1939','Chủ nghĩa phát xít đe doạ hoà bình. Đại hội VII Quốc tế Cộng sản (7/1935) chủ trương lập Mặt trận nhân dân chống phát xít, chống chiến tranh; Mặt trận Nhân dân Pháp lên cầm quyền (1936). Ở Việt Nam, Đảng xác định kẻ thù trước mắt là bọn phản động thuộc địa; nhiệm vụ đòi tự do, dân sinh, dân chủ, cơm áo, hoà bình; vận dụng hình thức công khai, nửa công khai, hợp pháp, nửa hợp pháp. Tiêu biểu: Đông Dương Đại hội (1936), đón Gô-đa (1937), mít tinh 1/5/1938 ở Hà Nội, đấu tranh nghị trường, báo chí công khai.',[
+M('Đại hội VII Quốc tế Cộng sản (7/1935) chủ trương',['lập Mặt trận nhân dân chống phát xít và chống chiến tranh','đẩy mạnh khởi nghĩa vũ trang','giải tán Quốc tế Cộng sản','hợp tác với phát xít'],'Mặt trận nhân dân rộng rãi chống phát xít, chống chiến tranh.'),
+M('Kẻ thù trước mắt của cách mạng Đông Dương giai đoạn 1936–1939 là',['bọn phản động thuộc địa và tay sai','toàn bộ nhân dân Pháp','giai cấp công nhân','mọi tầng lớp địa chủ'],'Đảng xác định bọn phản động thuộc địa Pháp và tay sai.'),
+M('Nhiệm vụ trước mắt của cách mạng 1936–1939 là',['đòi tự do, dân sinh, dân chủ, cơm áo, hoà bình','khởi nghĩa giành chính quyền ngay','thành lập chính phủ công nông binh','tổng khởi nghĩa toàn quốc'],'Đấu tranh đòi các quyền dân sinh, dân chủ.'),
+M('Hình thức đấu tranh chủ yếu 1936–1939 là',['công khai, nửa công khai, hợp pháp, nửa hợp pháp kết hợp bí mật','chỉ bí mật','chỉ khởi nghĩa vũ trang','chỉ đấu tranh nghị trường'],'Vận dụng linh hoạt các hình thức đấu tranh.'),
+M('Phong trào nào thu thập nguyện vọng của nhân dân để gửi chính phủ Pháp?',['Phong trào Đông Dương Đại hội','Phong trào Xô viết Nghệ – Tĩnh','Phong trào Đông du','Cuộc khởi nghĩa Yên Bái'],'Đông Dương Đại hội (1936) thu thập "dân nguyện".'),
+M('Phong trào đón Gô-đa diễn ra năm',['1937','1930','1941','1945'],'Gô-đa là phái viên của chính phủ Pháp sang Đông Dương.'),
+M('Sự kiện nổi bật ngày 1/5/1938 là',['cuộc mít tinh lớn ở Hà Nội','khởi nghĩa ở Nghệ An','Đại hội Tua','Hội nghị hợp nhất'],'Nhân ngày Quốc tế Lao động, mít tinh hàng chục nghìn người ở Hà Nội.'),
+M('Báo chí tiến bộ công khai thời kì 1936–1939 có tác dụng',['truyền bá chủ nghĩa Mác – Lê-nin và vận động quần chúng','phục vụ chính quyền thực dân','quảng cáo thương mại','chỉ đưa tin giải trí'],'Báo chí công khai là vũ khí tuyên truyền, tổ chức quần chúng.'),
+M('Phong trào dân chủ 1936–1939 được coi là',['cuộc tập dượt thứ hai cho Cách mạng tháng Tám','cuộc tổng khởi nghĩa','cuộc chiến tranh giải phóng','phong trào Cần Vương'],'Rèn luyện đội ngũ, tập hợp lực lượng trước Cách mạng tháng Tám.'),
+M('Tháng 9/1939 có sự kiện gì tác động đến phong trào cách mạng?',['Chiến tranh thế giới thứ hai bùng nổ, Pháp đàn áp, Đảng chuyển sang hoạt động bí mật','Nhật đầu hàng Đồng minh','Pháp rút khỏi Đông Dương','Cách mạng tháng Tám thành công'],'Chiến tranh thế giới thứ hai bùng nổ.'),
+TF('Về phong trào 1930–1931:',[['Đỉnh cao ở Nghệ An, Hà Tĩnh.',true],['Pháp đàn áp bằng máy bay ném bom đoàn biểu tình Hưng Nguyên.',true],['Phong trào do Quốc tế Cộng sản trực tiếp phát động từ Pa-ri.',false],['Công nhân Phú Riềng đình công đầu năm 1930.',true]],'Phong trào diễn ra dưới sự lãnh đạo của Đảng Cộng sản Việt Nam vừa ra đời.'),
+TF('Về phong trào 1936–1939:',[['Đảng lập Mặt trận Dân chủ để tập hợp lực lượng.',true],['Hình thức đấu tranh chủ yếu là khởi nghĩa vũ trang.',false],['Phong trào mở rộng ảnh hưởng và truyền bá chủ nghĩa Mác – Lê-nin.',true],['Mít tinh lớn ngày 1/5/1938 ở Hà Nội.',true]],'Giai đoạn này chủ yếu đấu tranh công khai, hợp pháp, không phải khởi nghĩa vũ trang.')
+])
+]});
+
+/* ---------------- ĐỊA BÀI 10 ---------------- */
+LS.push({free:1,t:'Địa 10 · Dịch vụ',s:'Nhân tố ảnh hưởng · Giao thông vận tải · Trung tâm dịch vụ',c:'#2F7F8F',gl:'Dịch vụ',lessons:[
+FC([
+['Ngành dịch vụ gồm những nhóm nào?','Dịch vụ tiêu dùng, dịch vụ sản xuất và dịch vụ công.'],
+['Vai trò của ngành dịch vụ?','Thúc đẩy sản xuất, tạo nhiều việc làm, nâng cao đời sống, tăng thu nhập và thúc đẩy hội nhập.'],
+['Bốn nhóm nhân tố ảnh hưởng đến sự phát triển và phân bố dịch vụ?','Vị trí địa lí; điều kiện tự nhiên và tài nguyên; dân cư; kinh tế – xã hội (kinh tế, khoa học công nghệ, hạ tầng, chính sách).'],
+['Vị trí địa lí ảnh hưởng thế nào?','Nằm trên các tuyến giao thông quốc tế, gần trung tâm Đông Nam Á: thuận lợi phát triển giao thông, thương mại, du lịch.'],
+['Điều kiện tự nhiên và tài nguyên ảnh hưởng thế nào?','Bờ biển dài, nhiều vịnh, núi, hang động, di sản: thuận lợi giao thông biển và du lịch.'],
+['Dân cư ảnh hưởng thế nào?','Dân đông, cơ cấu trẻ, đô thị hoá: thị trường tiêu thụ lớn, nguồn lao động dồi dào; dân cư đông nơi nào, dịch vụ tập trung nơi đó.'],
+['Kinh tế – xã hội ảnh hưởng thế nào?','Công nghiệp, nông nghiệp phát triển làm tăng nhu cầu dịch vụ; khoa học – công nghệ, hạ tầng, chính sách mở cửa làm dịch vụ hiện đại, đa dạng.'],
+['Hai trung tâm dịch vụ lớn nhất cả nước?','Hà Nội và Thành phố Hồ Chí Minh.'],
+['Đường bộ huyết mạch?','Quốc lộ 1 (Lạng Sơn – Cà Mau), đường Hồ Chí Minh, đường cao tốc Bắc – Nam phía Đông.'],
+['Đường sắt chính?','Tuyến Thống Nhất (Hà Nội – TP. Hồ Chí Minh, khoảng 1 730 km) và các tuyến toả ra từ Hà Nội: Hải Phòng, Lào Cai, Đồng Đăng (Lạng Sơn), Thái Nguyên.'],
+['Cảng biển lớn?','Hải Phòng, Cái Lân (Quảng Ninh), Đà Nẵng, Sài Gòn, Cái Mép – Thị Vải.'],
+['Sân bay quốc tế?','Nội Bài (Hà Nội), Tân Sơn Nhất (TP. Hồ Chí Minh), Đà Nẵng, Cam Ranh (Khánh Hoà), Cát Bi (Hải Phòng), Phú Quốc.'],
+['Hai ngành vận tải có vai trò lớn nhất về vận chuyển hàng hoá trong nước?','Đường bộ và đường thuỷ nội địa (đường bộ chiếm tỉ trọng lớn nhất).']
+]),
+L('Mẹo nhớ nhanh: "V – T – D – K" và "Bộ – Sắt – Biển – Bay"','4 nhân tố: V (vị trí) – T (tự nhiên, tài nguyên) – D (dân cư) – K (kinh tế – xã hội). Câu nhớ: "Vua Tự Dùng Kiếm".\n4 loại hình giao thông: Bộ (Quốc lộ 1, đường Hồ Chí Minh, cao tốc) – Sắt (Thống Nhất + tuyến toả từ Hà Nội) – Biển (Hải Phòng, Đà Nẵng, Sài Gòn…) – Bay (Nội Bài, Tân Sơn Nhất, Đà Nẵng, Cam Ranh).\nMẹo cảng và sân bay: ba miền, mỗi miền một "ông lớn": Bắc (Hải Phòng – Nội Bài), Trung (Đà Nẵng), Nam (Sài Gòn – Tân Sơn Nhất).',[
+G('Xếp mỗi ví dụ vào đúng nhóm nhân tố',['Vị trí địa lí','Tự nhiên và tài nguyên','Dân cư','Kinh tế – xã hội'],[['Nằm trên tuyến hàng hải và hàng không quốc tế',0],['Nhiều bãi biển, vịnh, di sản thiên nhiên',1],['Dân số đông, cơ cấu trẻ',2],['Ứng dụng thương mại điện tử, công nghệ số',3],['Có đường bờ biển dài để xây cảng',1],['Đô thị hoá nhanh làm tăng nhu cầu mua sắm',2]],'Mỗi ví dụ thuộc đúng nhóm nhân tố: vị trí, tự nhiên, dân cư, kinh tế – xã hội.'),
+G('Xếp loại hình vận tải',['Đường bộ','Đường sắt','Đường biển','Hàng không'],[['Quốc lộ 1',0],['Tuyến Thống Nhất',1],['Cảng Hải Phòng',2],['Sân bay Nội Bài',3],['Đường Hồ Chí Minh',0],['Cảng Sài Gòn',2]],'Mỗi ví dụ thuộc một loại hình giao thông vận tải.'),
+F('Điền vào chỗ trống','Hai trung tâm dịch vụ lớn nhất nước ta là ___ và Thành phố ___.',['Hà Nội','Hồ Chí Minh','Hải Phòng','Đà Nẵng'],['Hà Nội','Hồ Chí Minh'],'Đây là hai trung tâm dịch vụ lớn nhất cả nước.')
+]),
+L('Cơ cấu và vai trò của ngành dịch vụ','Dịch vụ gồm ba nhóm: dịch vụ tiêu dùng (bán lẻ, du lịch, ăn uống, y tế, giáo dục…), dịch vụ sản xuất (giao thông vận tải, kho bãi, bưu chính viễn thông, tài chính ngân hàng…), dịch vụ công (hành chính công, an ninh, bảo hiểm xã hội…). Vai trò: thúc đẩy các ngành khác phát triển, tạo nhiều việc làm, nâng cao đời sống, góp phần hội nhập quốc tế.',[
+M('Dịch vụ tiêu dùng bao gồm',['thương mại bán lẻ, du lịch, ăn uống','giao thông vận tải hàng hoá','hành chính công','bảo hiểm xã hội'],'Dịch vụ tiêu dùng phục vụ trực tiếp nhu cầu cá nhân: bán lẻ, du lịch, ăn uống…'),
+M('Giao thông vận tải, kho bãi, tài chính – ngân hàng thuộc nhóm',['dịch vụ sản xuất','dịch vụ tiêu dùng','dịch vụ công','không phải dịch vụ'],'Phục vụ sản xuất và kinh doanh.'),
+M('Hành chính công, an ninh, bảo hiểm xã hội thuộc nhóm',['dịch vụ công','dịch vụ tiêu dùng','dịch vụ sản xuất','nông nghiệp'],'Dịch vụ công do Nhà nước cung ứng cho xã hội.'),
+M('Vai trò của ngành dịch vụ đối với nền kinh tế là',['thúc đẩy sản xuất và tạo nhiều việc làm','giảm nhu cầu lao động','làm cạn kiệt thị trường','chỉ phục vụ xuất khẩu'],'Dịch vụ gắn kết các ngành, tạo nhiều việc làm.'),
+M('Dịch vụ nước ta tập trung nhiều nhất ở',['các đô thị lớn','vùng núi cao','hải đảo xa bờ','vùng hẻo lánh'],'Dịch vụ phân bố gắn với dân cư và hoạt động kinh tế, tập trung ở đô thị.'),
+M('Ngành nào thuộc nhóm dịch vụ tiêu dùng?',['Du lịch','Vận tải hàng hoá','Kho bãi','Kiểm soát an ninh'],'Du lịch phục vụ nhu cầu trực tiếp của khách.')
+]),
+L('Nhân tố ảnh hưởng đến phát triển và phân bố dịch vụ','Phân tích vai trò theo 4 nhóm. (1) Vị trí địa lí: nằm trên tuyến giao thông quốc tế, thuận lợi mở rộng giao thông, thương mại, du lịch. (2) Tự nhiên và tài nguyên: bờ biển dài, cảnh quan, di sản tạo điều kiện du lịch và cảng biển. (3) Dân cư: dân đông, trẻ, đô thị hoá nhanh tạo thị trường và lao động; dịch vụ tập trung nơi dân đông. (4) Kinh tế – xã hội: kinh tế phát triển, khoa học công nghệ, hạ tầng và chính sách mở cửa làm dịch vụ đa dạng, hiện đại; nhờ đó dịch vụ tập trung ở nơi kinh tế phát triển.',[
+M('Vị trí địa lí nước ta thuận lợi cho dịch vụ vì',['nằm trên các tuyến giao thông quốc tế, gần trung tâm Đông Nam Á','chỉ giáp biển','xa các nước lân cận','nằm ngoài tuyến hàng hải'],'Thuận lợi phát triển giao thông, thương mại, du lịch.'),
+M('Điều kiện tự nhiên và tài nguyên tạo thuận lợi cho phát triển',['du lịch và cảng biển','chỉ nông nghiệp','chỉ công nghiệp nặng','khai thác dầu khí'],'Bờ biển dài, cảnh quan, di sản.'),
+M('Dân số đông, cơ cấu trẻ có ý nghĩa với dịch vụ vì',['tạo thị trường tiêu thụ lớn và nguồn lao động dồi dào','làm giảm nhu cầu dịch vụ','chỉ có hại','không liên quan'],'Dân cư tạo cầu và cung lao động cho dịch vụ.'),
+M('Đô thị hoá nhanh làm',['tăng nhu cầu về dịch vụ','giảm nhu cầu giáo dục','giảm nhu cầu y tế','giảm nhu cầu thương mại'],'Dân đô thị đông, mức sống cao: dịch vụ phát triển.'),
+M('Nhân tố nào thuộc nhóm kinh tế – xã hội?',['Khoa học công nghệ và cơ sở hạ tầng','Vị trí địa lí','Bờ biển dài','Khí hậu nhiệt đới'],'Khoa học công nghệ, hạ tầng, chính sách thuộc nhóm kinh tế – xã hội.'),
+M('Dịch vụ tập trung ở đồng bằng và đô thị lớn chủ yếu vì',['dân cư đông, kinh tế phát triển, hạ tầng tốt','không có dân cư','không có đường giao thông','ít nhu cầu'],'Nơi dân đông và kinh tế phát triển thì nhu cầu cao.'),
+M('Thương mại điện tử phát triển nhờ nhân tố nào là chủ yếu?',['Khoa học công nghệ và hạ tầng số','Địa hình núi','Khoáng sản','Bờ biển dài'],'Khoa học công nghệ, internet, hạ tầng số.'),
+M('Chính sách mở cửa, hội nhập có tác dụng',['thu hút đầu tư, mở rộng thị trường dịch vụ','làm giảm xuất khẩu','đóng cửa thị trường','giảm lao động'],'Chính sách thúc đẩy dịch vụ.'),
+TF('Về nhân tố ảnh hưởng tới dịch vụ:',[['Dân cư đông và trẻ tạo thị trường rộng lớn.',true],['Địa hình, khí hậu không ảnh hưởng gì đến du lịch.',false],['Khoa học công nghệ làm dịch vụ hiện đại, đa dạng.',true],['Dịch vụ thường tập trung ở nơi dân đông, kinh tế phát triển.',true]],'Tự nhiên, cảnh quan là cơ sở quan trọng của du lịch.')
+]),
+L('Mạng lưới giao thông vận tải huyết mạch','Đường bộ: Quốc lộ 1 (Lạng Sơn – Cà Mau), đường Hồ Chí Minh, cao tốc Bắc – Nam phía Đông; đường bộ chiếm tỉ trọng vận chuyển hàng hoá lớn. Đường sắt: tuyến Thống Nhất Hà Nội – TP. Hồ Chí Minh (khoảng 1 730 km) và các tuyến toả ra từ Hà Nội. Đường biển: các cảng lớn Hải Phòng, Cái Lân, Đà Nẵng, Sài Gòn, Cái Mép – Thị Vải. Hàng không: sân bay quốc tế Nội Bài, Tân Sơn Nhất, Đà Nẵng, Cam Ranh…',[
+M('Tuyến đường bộ chạy suốt từ Lạng Sơn đến Cà Mau là',['Quốc lộ 1','Quốc lộ 5','Quốc lộ 18','Quốc lộ 22'],'Quốc lộ 1 là trục xương sống Bắc – Nam.'),
+M('Tuyến đường sắt dài nhất, nối Hà Nội với Thành phố Hồ Chí Minh là',['tuyến Thống Nhất','tuyến Hà Nội – Hải Phòng','tuyến Hà Nội – Lào Cai','tuyến Hà Nội – Thái Nguyên'],'Đường sắt Thống Nhất dài khoảng 1 730 km.'),
+M('Cảng biển lớn nhất miền Bắc là',['Hải Phòng','Đà Nẵng','Sài Gòn','Quy Nhơn'],'Hải Phòng là cảng cửa ngõ phía Bắc.'),
+M('Cảng nào sau đây thuộc Quảng Ninh?',['Cái Lân','Cái Mép','Sài Gòn','Đà Nẵng'],'Cái Lân (Hạ Long, Quảng Ninh).'),
+M('Sân bay quốc tế Nội Bài thuộc',['Hà Nội','Thành phố Hồ Chí Minh','Đà Nẵng','Hải Phòng'],'Nội Bài là cửa ngõ hàng không phía Bắc.'),
+M('Sân bay quốc tế Tân Sơn Nhất thuộc',['Thành phố Hồ Chí Minh','Hà Nội','Nha Trang','Cần Thơ'],'Cửa ngõ hàng không lớn nhất phía Nam.'),
+M('Sân bay quốc tế Cam Ranh thuộc',['Khánh Hoà (Nha Trang)','Đà Nẵng','Hải Phòng','Huế'],'Cam Ranh phục vụ khu vực Nam Trung Bộ.'),
+M('Hình thức vận tải chiếm tỉ trọng vận chuyển hàng hoá lớn nhất nước ta là',['đường bộ','đường sắt','đường hàng không','đường ống'],'Đường bộ linh hoạt, phủ khắp cả nước.'),
+G('Xếp mỗi đối tượng vào đúng loại',['Đường bộ','Đường sắt','Cảng biển','Sân bay'],[['Quốc lộ 1',0],['Tuyến Thống Nhất',1],['Cái Mép – Thị Vải',2],['Nội Bài',3],['Cao tốc Bắc – Nam phía Đông',0],['Đà Nẵng (cảng)',2]],'Phân loại theo loại hình giao thông.'),
+TF('Về ngành dịch vụ nước ta:',[['Gồm dịch vụ tiêu dùng, dịch vụ sản xuất và dịch vụ công.',true],['Hà Nội và TP. Hồ Chí Minh là hai trung tâm dịch vụ lớn nhất.',true],['Dịch vụ phân bố đều ở mọi vùng, không phụ thuộc dân cư.',false],['Dịch vụ tạo nhiều việc làm và thúc đẩy sản xuất.',true]],'Dịch vụ tập trung ở nơi dân cư đông, kinh tế phát triển.'),
+TF('Giao thông vận tải nước ta:',[['Quốc lộ 1 chạy từ Lạng Sơn tới Cà Mau.',true],['Tuyến Thống Nhất nối Hà Nội – TP. Hồ Chí Minh.',true],['Nội Bài là sân bay quốc tế ở TP. Hồ Chí Minh.',false],['Hải Phòng là cảng biển lớn phía Bắc.',true]],'Nội Bài thuộc Hà Nội, Tân Sơn Nhất mới thuộc TP. Hồ Chí Minh.')
+])
+]});
+
+/* ---------------- ĐỊA BÀI 12 ---------------- */
+LS.push({free:1,t:'Địa 12 · Trung du và miền núi phía Bắc',s:'Vị trí · Đông Bắc – Tây Bắc · Thế mạnh công nghiệp, nông – lâm, du lịch',c:'#3E7D44',gl:'TD-MNPB',lessons:[
+FC([
+['Vị trí và phạm vi lãnh thổ của vùng?','Ở phía bắc đất nước; phía bắc giáp Trung Quốc, phía tây giáp Lào, phía nam giáp Đồng bằng sông Hồng và Bắc Trung Bộ, phía đông có vịnh Bắc Bộ (Quảng Ninh).'],
+['Quy mô diện tích?','Vùng có diện tích lớn nhất cả nước (khoảng 95 nghìn km², gần 1/3 diện tích nước ta).'],
+['Vùng chia thành mấy tiểu vùng? Ranh giới?','Hai tiểu vùng: Đông Bắc và Tây Bắc; ranh giới là sông Hồng (Đông Bắc ở tả ngạn, Tây Bắc ở hữu ngạn).'],
+['Địa hình Đông Bắc?','Núi thấp và trung bình, nhiều dãy núi hình cánh cung, đồi trung du, núi đá vôi.'],
+['Địa hình Tây Bắc?','Cao nhất cả nước, hiểm trở; các dãy núi cao chạy hướng tây bắc – đông nam (Hoàng Liên Sơn có đỉnh Phan-xi-păng khoảng 3 143 m), xen sơn nguyên, cao nguyên.'],
+['Khí hậu Đông Bắc?','Mùa đông lạnh, có sương muối, mưa phùn; chịu ảnh hưởng mạnh của gió mùa Đông Bắc.'],
+['Khí hậu Tây Bắc?','Mùa đông ít lạnh hơn do dãy Hoàng Liên Sơn chắn gió; có gió phơn Tây Nam khô nóng vào đầu mùa hạ.'],
+['Sông ngòi và thuỷ điện?','Sông Đà có tiềm năng thuỷ điện lớn: Hoà Bình (1 920 MW), Sơn La (2 400 MW), Lai Châu (1 200 MW).'],
+['Khoáng sản tiêu biểu?','Than (Quảng Ninh), sắt, thiếc, chì – kẽm, bô xít, apatit (Lào Cai), đồng, đất hiếm (Tây Bắc).'],
+['Công nghiệp thế mạnh?','Khai thác khoáng sản, nhiệt điện (than), thuỷ điện, luyện kim (Thái Nguyên), chế biến nông – lâm sản.'],
+['Nông nghiệp thế mạnh?','Cây công nghiệp (chè, hồi, quế), cây dược liệu, cây ăn quả cận nhiệt và ôn đới (mận, lê, cam, bưởi), chăn nuôi trâu, bò, lợn.'],
+['Lâm nghiệp và thuỷ sản?','Rừng, trồng rừng, bảo vệ rừng đầu nguồn; nuôi cá nước lạnh (cá tầm) và nuôi cá lồng trên hồ thuỷ điện, đánh bắt ở Quảng Ninh.'],
+['Du lịch thế mạnh?','Vịnh Hạ Long, Sa Pa, cao nguyên đá Đồng Văn, hồ Ba Bể, thác Bản Giốc, Mộc Châu, Điện Biên Phủ; văn hoá nhiều dân tộc.']
+]),
+L('Mẹo nhớ nhanh: Đông Bắc – Tây Bắc','Đông Bắc: cánh cung + lạnh + than (tả ngạn sông Hồng).\nTây Bắc: cao nhất + sông Đà + thuỷ điện (hữu ngạn sông Hồng).\nThuỷ điện sông Đà theo thứ tự công suất: Sơn La (2 400) > Hoà Bình (1 920) > Lai Châu (1 200). Mẹo: "Sơn – Hoà – Lai" từ lớn đến nhỏ.\nChè nổi tiếng: Thái Nguyên, Mộc Châu, Hà Giang. Mẹo: "Thái – Mộc – Hà".',[
+G('Xếp đặc điểm vào đúng tiểu vùng',['Đông Bắc','Tây Bắc'],[['Dãy núi hình cánh cung',0],['Dãy Hoàng Liên Sơn',1],['Mùa đông lạnh, có sương muối',0],['Tiềm năng thuỷ điện lớn trên sông Đà',1],['Địa hình cao nhất cả nước',1],['Than ở Quảng Ninh',0]],'Đông Bắc: cánh cung, lạnh, than. Tây Bắc: cao, sông Đà, thuỷ điện.'),
+O('Sắp xếp các nhà máy thuỷ điện sông Đà theo công suất giảm dần',['Sơn La','Hoà Bình','Lai Châu'],'Sơn La 2 400 MW; Hoà Bình 1 920 MW; Lai Châu 1 200 MW.'),
+P('Ghép loại khoáng sản với địa phương',[['Than','Quảng Ninh'],['Apatit','Lào Cai'],['Quặng sắt','Yên Bái'],['Thiếc','Cao Bằng (Tĩnh Túc)']],'Gắn loại khoáng sản với địa phương nổi bật.')
+]),
+L('Vị trí địa lí và phạm vi lãnh thổ','Vùng nằm ở phía bắc nước ta, có diện tích lớn nhất cả nước. Phía bắc giáp Trung Quốc, phía tây giáp Lào, phía nam giáp Đồng bằng sông Hồng và Bắc Trung Bộ, phía đông có vịnh Bắc Bộ. Gồm hai tiểu vùng Đông Bắc và Tây Bắc, lấy sông Hồng làm ranh giới. Ý nghĩa: giao lưu với Trung Quốc, Lào; có biên giới, cửa khẩu quan trọng; vị trí chiến lược về an ninh quốc phòng.',[
+M('Vùng Trung du và miền núi phía Bắc có đặc điểm nổi bật về diện tích là',['lớn nhất cả nước','nhỏ nhất cả nước','chỉ bằng Đồng bằng sông Hồng','chỉ nằm ven biển'],'Diện tích lớn nhất trong các vùng.'),
+M('Phía bắc vùng giáp',['Trung Quốc','Lào','Cam-pu-chia','Thái Lan'],'Có đường biên giới dài với Trung Quốc.'),
+M('Phía tây vùng giáp',['Lào','Trung Quốc','Cam-pu-chia','Mi-an-ma'],'Giáp Thượng Lào.'),
+M('Vùng gồm hai tiểu vùng là',['Đông Bắc và Tây Bắc','Bắc Bộ và Nam Bộ','Duyên hải và Tây Nguyên','Trung du và đồng bằng'],'Hai tiểu vùng Đông Bắc, Tây Bắc.'),
+M('Ranh giới giữa tiểu vùng Đông Bắc và Tây Bắc là',['sông Hồng','sông Đà','sông Mã','sông Cả'],'Đông Bắc ở tả ngạn, Tây Bắc ở hữu ngạn sông Hồng.'),
+M('Vùng có đường bờ biển ở',['Quảng Ninh','Lào Cai','Sơn La','Điện Biên'],'Quảng Ninh giáp vịnh Bắc Bộ.'),
+M('Ý nghĩa vị trí địa lí của vùng là',['thuận lợi giao lưu với Trung Quốc và Lào, có nhiều cửa khẩu','không giáp nước nào','chỉ giao lưu đường biển','xa các vùng khác'],'Nhiều cửa khẩu, thuận lợi thương mại và an ninh quốc phòng.'),
+TF('Về vị trí và phạm vi:',[['Vùng giáp Trung Quốc và Lào.',true],['Phía đông giáp biển Đông ở Quảng Ninh qua vịnh Bắc Bộ.',true],['Vùng nằm ở cực nam đất nước.',false],['Sông Hồng là ranh giới giữa Đông Bắc và Tây Bắc.',true]],'Vùng nằm ở phía bắc của nước ta.')
+]),
+L('Phân hoá thiên nhiên: Đông Bắc và Tây Bắc','Đông Bắc: núi thấp và trung bình, nhiều cánh cung; mùa đông lạnh, có sương muối, mưa phùn; sông Cầu, Thương, Lục Nam, Kì Cùng; khoáng sản: than, sắt, thiếc, chì – kẽm, bô xít. Tây Bắc: địa hình cao nhất nước, hiểm trở với Hoàng Liên Sơn; mùa đông ít lạnh hơn do dãy núi chắn gió, có gió phơn khô nóng; sông Đà, sông Mã có tiềm năng thuỷ điện lớn; khoáng sản: đồng, đất hiếm, apatit. Nguyên nhân: tác động của địa hình và hướng núi, gió mùa.',[
+M('Địa hình đặc trưng của Đông Bắc là',['núi thấp, nhiều cánh cung','núi cao nhất cả nước','đồng bằng rộng','cao nguyên bazan'],'Nhiều dãy núi hình cánh cung.'),
+M('Địa hình đặc trưng của Tây Bắc là',['núi cao, hiểm trở','chỉ có đồng bằng','núi thấp, cánh cung','chủ yếu đồi trung du'],'Địa hình cao nhất nước.'),
+M('Dãy núi cao nhất Tây Bắc là',['Hoàng Liên Sơn','Bạch Mã','Trường Sơn Nam','Ngân Sơn'],'Hoàng Liên Sơn có đỉnh Phan-xi-păng.'),
+M('Vì sao mùa đông ở Tây Bắc ít lạnh hơn Đông Bắc?',['Dãy Hoàng Liên Sơn chắn gió mùa Đông Bắc','Nằm gần biển hơn','Nằm gần xích đạo hơn','Không có núi'],'Núi chắn bớt gió lạnh.'),
+M('Gió phơn Tây Nam khô nóng ảnh hưởng chủ yếu tới',['Tây Bắc','Đồng bằng sông Cửu Long','Tây Nguyên','Đồng bằng sông Hồng'],'Gió phơn xuất hiện ở Tây Bắc.'),
+M('Sông nào ở Tây Bắc có tiềm năng thuỷ điện lớn nhất?',['Sông Đà','Sông Cầu','Sông Thương','Sông Lục Nam'],'Sông Đà dốc, nhiều nước.'),
+M('Khoáng sản nổi bật của Đông Bắc là',['than, sắt, thiếc, chì – kẽm','dầu khí','bô xít Tây Nguyên','đất hiếm biển'],'Đông Bắc giàu than và kim loại.'),
+M('Khoáng sản nổi bật của Tây Bắc là',['đồng, đất hiếm, apatit','chỉ than đá','chỉ dầu mỏ','chỉ cát thuỷ tinh'],'Tây Bắc có đồng, đất hiếm, apatit.'),
+M('Than đá tập trung nhiều ở',['Quảng Ninh','Sơn La','Lai Châu','Điện Biên'],'Quảng Ninh là bể than lớn nhất nước.'),
+TF('Về phân hoá tự nhiên:',[['Đông Bắc có mùa đông lạnh hơn Tây Bắc.',true],['Tây Bắc có địa hình thấp nhất cả nước.',false],['Sông Đà có tiềm năng thuỷ điện lớn.',true],['Đông Bắc có nhiều dãy núi hình cánh cung.',true]],'Tây Bắc có địa hình cao nhất nước.')
+]),
+L('Thế mạnh: công nghiệp, nông – lâm – thuỷ sản, du lịch','Công nghiệp: khai thác khoáng sản (than, sắt, apatit…), nhiệt điện, thuỷ điện (Hoà Bình, Sơn La, Lai Châu), luyện kim, chế biến. Nông – lâm – thuỷ sản: cây công nghiệp (chè), dược liệu, cây ăn quả cận nhiệt và ôn đới, chăn nuôi trâu bò, lâm nghiệp, nuôi cá nước lạnh. Du lịch: cảnh quan đặc sắc (Hạ Long, Sa Pa, Đồng Văn, Ba Bể…), văn hoá nhiều dân tộc.',[
+M('Nhà máy thuỷ điện lớn nhất trong ba nhà máy trên sông Đà là',['Sơn La','Hoà Bình','Lai Châu','Thác Bà'],'Sơn La công suất 2 400 MW.'),
+M('Trung tâm luyện kim lớn của vùng là',['Thái Nguyên','Hà Giang','Điện Biên','Lai Châu'],'Khu công nghiệp gang thép Thái Nguyên.'),
+M('Cây công nghiệp đặc trưng của vùng là',['chè','cà phê','cao su','hồ tiêu'],'Chè (Thái Nguyên, Mộc Châu, Hà Giang).'),
+M('Cây ăn quả cận nhiệt và ôn đới của vùng gồm',['mận, lê, đào','dừa, chuối','sầu riêng, măng cụt','sầu riêng, chôm chôm'],'Mận, lê, đào ở vùng núi cao.'),
+M('Vật nuôi thế mạnh của vùng là',['trâu, bò, lợn','gà vịt công nghiệp','tôm hùm','cá basa'],'Chăn nuôi trâu, bò, lợn.'),
+M('Nuôi cá nước lạnh (cá tầm) phát triển ở',['vùng núi cao như Sa Pa','đồng bằng ven biển','Tây Nguyên','Đồng bằng sông Cửu Long'],'Khí hậu lạnh, nước sạch.'),
+M('Hồ thuỷ điện ngoài phát điện còn thuận lợi cho',['nuôi trồng thuỷ sản và du lịch','trồng lúa nước','khai thác dầu','làm muối'],'Tạo mặt nước nuôi cá lồng, du lịch.'),
+M('Vịnh Hạ Long thuộc tỉnh',['Quảng Ninh','Hà Giang','Lào Cai','Phú Thọ'],'Di sản thiên nhiên thế giới.'),
+M('Sa Pa thuộc',['Lào Cai','Điện Biên','Lai Châu','Cao Bằng'],'Sa Pa nổi tiếng với khí hậu mát, Phan-xi-păng.'),
+M('Cao nguyên đá Đồng Văn thuộc',['Hà Giang','Cao Bằng','Lạng Sơn','Yên Bái'],'Công viên địa chất toàn cầu.'),
+M('Điểm du lịch lịch sử nổi tiếng của vùng là',['Điện Biên Phủ','Cố đô Huế','Phố cổ Hội An','Địa đạo Củ Chi'],'Chiến trường Điện Biên Phủ.'),
+TF('Về hai tiểu vùng:',[['Tây Bắc có Hoàng Liên Sơn với đỉnh Phan-xi-păng.',true],['Quảng Ninh có than đá nổi tiếng.',true],['Sơn La là nhà máy thuỷ điện nhỏ nhất trên sông Đà.',false],['Gió phơn khô nóng ảnh hưởng tới Tây Bắc.',true]],'Sơn La có công suất lớn nhất (2 400 MW) trong ba nhà máy.'),
+TF('Thế mạnh của vùng:',[['Khai thác khoáng sản, thuỷ điện.',true],['Nuôi cá nước lạnh ở vùng núi cao.',true],['Trồng cà phê là thế mạnh số một.',false],['Du lịch kết hợp cảnh quan và văn hoá các dân tộc.',true]],'Cà phê là thế mạnh của Tây Nguyên, vùng này nổi bật về chè.')
+])
+]});
+
+/* ---------------- ĐỀ THỬ ---------------- */
+const sh=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const pool=(units,t)=>units.flatMap(u=>u.lessons.filter(l=>!l.fc).flatMap(l=>l.qs.filter(q=>q.t===t)));
+const take=(a,n,from)=>{ const r=[]; for(let i=0;i<n;i++) r.push(a[(from+i)%a.length]); return r; };
+const EXAM=n=>{
+  const su=[...take(sh(pool(LS.slice(0,2),'mc')),16,0),...take(sh(pool(LS.slice(0,2),'tf')),4,(n-1)*4)];
+  const dia=[...take(sh(pool(LS.slice(2,4),'mc')),16,0),...take(sh(pool(LS.slice(2,4),'tf')),4,(n-1)*4)];
+  return {...L(`Đề thử số ${n} · 40 câu · 60 phút`,'Theo phạm vi hướng dẫn ôn tập cuối HK I: 20 câu Lịch sử (Bài 6, 7) + 20 câu Địa lí (Bài 10, 12), 100% trắc nghiệm gồm chọn đáp án và đúng/sai. Câu hỏi lấy từ các bài đã học, xáo trộn mỗi lần mở. Tự canh 60 phút; app chữa ngay và lặp câu sai.',
+    [...su.map(q=>({...q,q:'Lịch sử · '+q.q})),...dia.map(q=>({...q,q:'Địa lí · '+q.q}))],'Đề thử'),exam:1};
+};
+LS.push({free:1,t:'Đề thử cuối HK I',s:'2 đề · 40 câu/đề · 20 Sử + 20 Địa',c:'#A46B28',gl:'60 phút',lessons:[EXAM(1),EXAM(2)]});
+
+/* Đề cương lí thuyết (hỏi – đáp) bám đúng các ý của hướng dẫn ôn tập */
+window.LSDL_DC2=[
+{t:'Lịch sử · Bài 6: Hoạt động của Nguyễn Ái Quốc và sự thành lập Đảng Cộng sản Việt Nam',qa:[
+['Hoạt động của Nguyễn Ái Quốc từ 1918 đến 1930','1919: gửi Bản yêu sách của nhân dân An Nam tới Hội nghị Véc-xây. 7/1920: đọc Luận cương của Lê-nin, tìm thấy con đường cứu nước. 12/1920: dự Đại hội Tua, tham gia sáng lập Đảng Cộng sản Pháp. 1921: Hội Liên hiệp các dân tộc thuộc địa; 1922: báo Người cùng khổ; 1925: Bản án chế độ thực dân Pháp. 1923–1924: Liên Xô, dự Đại hội V Quốc tế Cộng sản. 11/1924: Quảng Châu; 6/1925: Hội Việt Nam Cách mạng Thanh niên, báo Thanh niên; 1927: Đường Kách mệnh.'],
+['Sự thành lập Đảng Cộng sản Việt Nam','Năm 1929 có ba tổ chức cộng sản: Đông Dương Cộng sản Đảng, An Nam Cộng sản Đảng, Đông Dương Cộng sản Liên đoàn. Từ 6/1 đến 7/2/1930, Nguyễn Ái Quốc chủ trì Hội nghị hợp nhất tại Hương Cảng, thống nhất thành Đảng Cộng sản Việt Nam, thông qua Cương lĩnh chính trị đầu tiên (Chánh cương vắn tắt, Sách lược vắn tắt, Điều lệ vắn tắt). Tháng 10/1930 đổi tên thành Đảng Cộng sản Đông Dương, Trần Phú làm Tổng Bí thư.'],
+['Ý nghĩa của việc thành lập Đảng','Chấm dứt khủng hoảng về đường lối và tổ chức lãnh đạo của cách mạng; là bước ngoặt vĩ đại, tạo điều kiện bảo đảm thắng lợi của cách mạng Việt Nam.']]},
+{t:'Lịch sử · Bài 7: Phong trào cách mạng Việt Nam thời kì 1930–1939',qa:[
+['Phong trào cách mạng 1930–1931','Nguyên nhân: khủng hoảng kinh tế thế giới, Pháp tăng thuế, bóc lột; Đảng lãnh đạo. Diễn biến: 2/1930 Phú Riềng; 1/5/1930 mít tinh; đỉnh cao Nghệ – Tĩnh với biểu tình Hưng Nguyên 12/9/1930; Xô viết Nghệ – Tĩnh. Kết quả: Pháp đàn áp, phong trào tạm lắng giữa 1931. Ý nghĩa: khẳng định quyền lãnh đạo của Đảng, khối liên minh công – nông, cuộc tập dượt đầu tiên.'],
+['Phong trào cách mạng 1936–1939','Bối cảnh: phát xít, Mặt trận Nhân dân Pháp (1936), Đại hội VII Quốc tế Cộng sản (1935). Chủ trương của Đảng: kẻ thù trước mắt là phản động thuộc địa; đòi tự do, dân sinh, dân chủ, cơm áo, hoà bình; hình thức công khai, nửa công khai, hợp pháp, nửa hợp pháp. Hoạt động: Đông Dương Đại hội, đón Gô-đa, mít tinh 1/5/1938, đấu tranh nghị trường, báo chí. Ý nghĩa: cuộc tập dượt thứ hai cho Cách mạng tháng Tám.']]},
+{t:'Địa lí · Bài 10: Dịch vụ',qa:[
+['Phân tích vai trò của các nhân tố quan trọng ảnh hưởng đến sự phát triển và phân bố các ngành dịch vụ nước ta','Vị trí địa lí: nằm trên tuyến giao thông quốc tế, thuận lợi giao thông, thương mại, du lịch. Tự nhiên và tài nguyên: bờ biển dài, cảnh quan, di sản tạo thế mạnh du lịch, cảng biển. Dân cư: dân đông, trẻ, đô thị hoá làm thị trường lớn và lao động dồi dào; dịch vụ tập trung nơi dân đông. Kinh tế – xã hội: kinh tế, khoa học công nghệ, hạ tầng, chính sách mở cửa làm dịch vụ đa dạng, hiện đại, tập trung ở nơi kinh tế phát triển.'],
+['Kể tên các tuyến đường bộ huyết mạch, các tuyến đường sắt, các cảng biển lớn và các sân bay quốc tế ở nước ta','Đường bộ: Quốc lộ 1, đường Hồ Chí Minh, cao tốc Bắc – Nam phía Đông. Đường sắt: tuyến Thống Nhất Hà Nội – TP. Hồ Chí Minh và các tuyến toả ra từ Hà Nội (Hải Phòng, Lào Cai, Đồng Đăng, Thái Nguyên…). Cảng biển: Hải Phòng, Cái Lân, Đà Nẵng, Sài Gòn, Cái Mép – Thị Vải. Sân bay quốc tế: Nội Bài, Tân Sơn Nhất, Đà Nẵng, Cam Ranh, Cát Bi, Phú Quốc.']]},
+{t:'Địa lí · Bài 12: Vùng Trung du và miền núi phía Bắc',qa:[
+['Đặc điểm vị trí địa lí và phạm vi lãnh thổ của vùng','Ở phía bắc nước ta, diện tích lớn nhất cả nước; giáp Trung Quốc ở phía bắc, Lào ở phía tây, Đồng bằng sông Hồng và Bắc Trung Bộ ở phía nam, có vịnh Bắc Bộ ở phía đông (Quảng Ninh). Gồm hai tiểu vùng Đông Bắc và Tây Bắc, ranh giới là sông Hồng.'],
+['Đặc điểm phân hoá thiên nhiên giữa Đông Bắc và Tây Bắc','Đông Bắc: núi thấp, cánh cung, mùa đông lạnh, sương muối, than, sắt, thiếc, chì – kẽm. Tây Bắc: núi cao hiểm trở (Hoàng Liên Sơn), mùa đông ít lạnh hơn, gió phơn khô nóng, sông Đà thuỷ điện lớn, đồng, đất hiếm, apatit.'],
+['Thế mạnh về tài nguyên thiên nhiên để phát triển công nghiệp, nông – lâm – thuỷ sản, du lịch','Công nghiệp: khoáng sản, nhiệt điện, thuỷ điện (Hoà Bình, Sơn La, Lai Châu), luyện kim. Nông nghiệp: chè, dược liệu, cây ăn quả cận nhiệt và ôn đới, chăn nuôi trâu, bò, lợn. Lâm nghiệp: rừng, trồng rừng. Thuỷ sản: nuôi cá nước lạnh, cá lồng trên hồ thuỷ điện, đánh bắt ở Quảng Ninh. Du lịch: Hạ Long, Sa Pa, Đồng Văn, Ba Bể, Bản Giốc, Điện Biên Phủ.']]}
+];
+window.LSDL_CK=LS;
+})();
+
+/* ===== KHTN 9 · cuối HK I · Vật lí Bài 8 (Thấu kính) · Hóa học Bài 20 (Tách kim loại, hợp kim) · Sinh học Bài 38 (Nucleic acid và gene) ===== */
+(()=>{
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pk=a=>a[Math.floor(Math.random()*a.length)];
+const sh=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const nf=(x,d=2)=>String(+(+x).toFixed(d)).replace('.',',');
+const nv=(x,d=2)=>{ const c=nf(x,d); return [c,c.replace(',','.')]; };
+const mc=(q,correct,cands,w)=>{ const o=[String(correct)]; for(const c of cands){ const s=String(c); if(!o.includes(s)) o.push(s); if(o.length===4) break; } let k=1; while(o.length<4){ o.push(String(correct).replace(/\d+/,m=>String(+m+k*7))); k++; } return {t:'mc',q,o,a:0,w}; };
+const ty=(q,a,w)=>({t:'type',q,a,w});
+const tf=(q,items,w)=>({t:'tf',q,items,w});
+const M=(q,o,w)=>({t:'mc',q,o,a:0,w});
+const TF=(q,items,w)=>({t:'tf',q,items:items.map(([s,a])=>({s,a})),w});
+const Ty=(q,a,w)=>({t:'type',q,a,w});
+const F=(q,code,bank,a,w)=>({t:'fill',q,code,bank,a,w,prose:1});
+const O=(q,lines,w)=>({t:'order',q,lines,w});
+const P=(q,pairs,w)=>({t:'match',q,pairs,w});
+const G=(q,cats,items,w)=>({t:'grp',q,cats,items:items.map(([s,c])=>({s,c})),w});
+const L=(h,p,qs,gen,o={})=>({card:{h,p,...(o.svg?{svg:o.svg}:{}),...(o.k?{k:o.k}:{})},qs,gen:gen||[],...(o.min?{min:o.min}:{})});
+const FC=(h,cards)=>({fc:cards.map(([f,b])=>({f,b})),card:{h,p:'Tự trả lời trong đầu rồi mới lật thẻ. Chưa nhớ thì thẻ quay lại cuối lượt.',k:'Thẻ ghi nhớ'},qs:[]});
+
+/* ---------- Hình vẽ tia sáng qua thấu kính (SVG tự tính) ---------- */
+const lensSVG=(kind,f,d,h=34,cap)=>{
+  const X=180,Y=90,hc=kind==='ht'; const fS=f, dd=d;
+  const imD= hc ? dd*fS/(dd-fS) : -dd*fS/(dd+fS);   // d' có dấu: > 0 ảnh thật (bên phải), < 0 ảnh ảo
+  const bx=X-dd, by=Y-h, ix=X+imD, iy=Y+h*imD/dd;
+  const real= hc && dd>fS;
+  const ln=(x1,y1,x2,y2,c,dash,w=1.6)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${w}"${dash?' stroke-dasharray="4 3"':''}/>`;
+  const arr=(x,y1,y2,c)=>`<line x1="${x.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="2.4"/><path d="M${(x-4).toFixed(1)},${(y2+(y2<y1?7:-7)).toFixed(1)} L${x.toFixed(1)},${y2.toFixed(1)} L${(x+4).toFixed(1)},${(y2+(y2<y1?7:-7)).toFixed(1)}" fill="none" stroke="${c}" stroke-width="2.4"/>`;
+  const tx=(x,y,t,c='currentColor',a='middle')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="11" font-weight="700" fill="${c}" text-anchor="${a}">${t}</text>`;
+  const R1='#E0592F', R2='#2E7FC1', OB='#7C4DDB', IM='#12955F';
+  let s=`<svg viewBox="0 0 360 180" class="lens" role="img" aria-label="Sơ đồ tia sáng qua thấu kính ${hc?'hội tụ':'phân kì'}" style="width:100%;max-width:420px;display:block;margin:10px auto"><rect x="0" y="0" width="360" height="180" rx="12" fill="none"/>`;
+  s+=ln(8,Y,352,Y,'currentColor',false,1)+`<path d="M${X-4},${Y-7} L${X},${Y} L${X-4},${Y+7}" fill="none" stroke="none"/>`;
+  s+= hc ? `<path d="M${X},18 Q${X+15},${Y} ${X},162 Q${X-15},${Y} ${X},18Z" fill="rgba(80,150,220,.16)" stroke="currentColor" stroke-width="1.6"/>` : `<path d="M${X-9},18 L${X+9},18 Q${X-3},${Y} ${X+9},162 L${X-9},162 Q${X+3},${Y} ${X-9},18Z" fill="rgba(80,150,220,.16)" stroke="currentColor" stroke-width="1.6"/>`;
+  for(const [x,t] of [[X-fS,'F'],[X+fS,'F′']]) s+=`<circle cx="${x}" cy="${Y}" r="2.6" fill="currentColor"/>`+tx(x,Y+15,t);
+  s+=tx(X,Y+15,'O')+tx(X+10,34,'Δ','currentColor','start').replace('Δ','');
+  // vật
+  s+=arr(bx,Y,by,OB)+tx(bx,Y+14,'A',OB)+tx(bx-2,by-6,'B',OB);
+  // tia 1: song song trục -> sau thấu kính
+  const dir1= hc ? [fS,h] : [fS,-h];            // hướng sau thấu kính
+  const endX=352, t1=(endX-X)/dir1[0];
+  s+=ln(bx,by,X,by,R1);
+  if(hc){
+    if(real){ const sl1=(iy-by)/(ix-X), ex=Math.min(endX,ix+22); s+=ln(X,by,ix,iy,R1)+ln(ix,iy,ex,iy+sl1*(ex-ix),R1,false,1.2); }
+    else { s+=ln(X,by,endX,by+dir1[1]*t1,R1)+ln(X,by,ix,iy,R1,true); }
+  } else { s+=ln(X,by,endX,by+dir1[1]*t1,R1)+ln(X,by,ix,iy,R1,true)+ln(X-0.01,by,X-fS,Y,R1,true); }
+  // tia 2: qua quang tâm
+  const sl=(Y-by)/(X-bx); s+=ln(bx,by,X,Y,R2)+ln(X,Y,endX,Y+sl*(endX-X),R2);
+  if(!real) s+=ln(bx,by,ix,iy,R2,true);
+  // ảnh
+  const ic= real?IM:IM;
+  if(Math.abs(iy-Y)>1) s+=(real?arr(ix,Y,iy,ic):`<g opacity=".85">${arr(ix,Y,iy,ic).replace(/stroke-width="2.4"/g,'stroke-width="2.4" stroke-dasharray="4 3"')}</g>`)+tx(ix,Y+(iy>Y?-6:15),'A′',ic)+tx(ix-2,iy+(iy>Y?14:-6),'B′',ic);
+  if(cap) s+=`<text x="180" y="176" font-size="10.5" fill="currentColor" text-anchor="middle" opacity=".8">${cap}</text>`;
+  return s+`</svg>`;
+};
+window.lensSVG=lensSVG;
+const nature=(kind,d,f)=>{ if(kind==='pk') return 'ảnh ảo, cùng chiều, nhỏ hơn vật'; if(d>2*f) return 'ảnh thật, ngược chiều, nhỏ hơn vật'; if(d===2*f) return 'ảnh thật, ngược chiều, bằng vật'; if(d>f) return 'ảnh thật, ngược chiều, lớn hơn vật'; return 'ảnh ảo, cùng chiều, lớn hơn vật'; };
+const NAT=['ảnh thật, ngược chiều, nhỏ hơn vật','ảnh thật, ngược chiều, bằng vật','ảnh thật, ngược chiều, lớn hơn vật','ảnh ảo, cùng chiều, lớn hơn vật','ảnh ảo, cùng chiều, nhỏ hơn vật'];
+
+/* ---------- Bộ sinh câu hỏi số liệu ---------- */
+const LP=[[10,15],[20,30],[12,18],[15,20],[10,20],[20,40],[15,30],[12,24],[10,12],[8,12],[6,9],[30,45],[20,25],[18,24],[16,20]];
+const DNAV=()=>({A:ri(3,9)*100,G:ri(4,12)*100});
+Object.assign(GEN,{
+ ck_lens_img(){ const kind=pk(['ht','ht','ht','pk']); const f=pk([40,50]); let d; if(kind==='ht') d=pk([Math.round(f*2.6),f*2,Math.round(f*1.5),Math.round(f*.55)]); else d=pk([Math.round(f*1.5),f*2,Math.round(f*.8)]);
+   const ans=nature(kind,d,f); return {t:'mc',svg:lensSVG(kind,f,d,32),q:`Quan sát hình: vật AB đặt trước thấu kính ${kind==='ht'?'hội tụ':'phân kì'}. Ảnh A′B′ của vật là`,o:[ans,...sh(NAT.filter(x=>x!==ans)).slice(0,3)],a:0,w:`Thấu kính ${kind==='ht'?'hội tụ':'phân kì'}, vật ${kind==='pk'?'ở bất kì vị trí nào':d>2*f?'ngoài 2f':d===2*f?'đúng 2f':d>f?'trong khoảng f đến 2f':'trong tiêu cự'}: ${ans}.`}; },
+ ck_lens_d(){ const [f,d]=pk(LP), h=pk([2,3,4,5,6,8]); const dp=d*f/(d-f); return ty(`Vật sáng AB cao ${h} cm đặt vuông góc với trục chính của một thấu kính hội tụ (A nằm trên trục chính), cách thấu kính ${d} cm. Thấu kính có tiêu cự ${f} cm. Tính khoảng cách từ ảnh A′B′ đến thấu kính (cm).`,nv(dp),`1/f = 1/d + 1/d′ ⇒ 1/d′ = 1/${f} − 1/${d} ⇒ d′ = ${nf(dp)} cm. Hoặc dùng tam giác đồng dạng: d′/d = (d′ − f)/f.`); },
+ ck_lens_h(){ const [f,d]=pk(LP), h=pk([2,3,4,5,6,8,10]); const dp=d*f/(d-f), hp=h*dp/d; return ty(`Vật sáng AB cao ${h} cm đặt vuông góc với trục chính của thấu kính hội tụ tiêu cự ${f} cm, cách thấu kính ${d} cm (d > f). Tính chiều cao của ảnh A′B′ (cm).`,nv(hp),`d′ = d.f/(d − f) = ${nf(dp)} cm. A′B′/AB = d′/d ⇒ A′B′ = ${h} . ${nf(dp)} / ${d} = ${nf(hp)} cm.`); },
+ ck_lens_tf(){ const [f,d]=pk(LP.filter(x=>x[1]>x[0]*1.2)), h=pk([3,4,5,6]); const dp=d*f/(d-f), hp=h*dp/d; const wrongP=dp+pk([5,10,15]); const big=hp>h;
+   return tf(`Vật sáng AB cao ${h} cm vuông góc trục chính của thấu kính hội tụ, A nằm trên trục, cách thấu kính ${d} cm; tiêu cự ${f} cm. Các nhận định sau đúng hay sai?`,sh([
+    {s:'Ảnh A′B′ là ảnh thật.',a:true},{s:`Ảnh cách thấu kính ${nf(dp)} cm.`,a:true},{s:'Ảnh cùng chiều với vật.',a:false},{s:`Ảnh cao ${nf(big?hp-pk([1,2]):hp+pk([1,2]))} cm.`,a:false}]),
+    `Vật ngoài tiêu cự nên ảnh thật, ngược chiều. d′ = ${nf(dp)} cm; A′B′ = ${nf(hp)} cm.`); },
+ ck_lens_f(){ const f=pk([10,12,15,18,20,25,30]); const kind=pk(['pk','ht']);
+   if(kind==='pk') return ty(`Tia tới song song với trục chính của một thấu kính phân kì, cho tia ló có đường kéo dài cắt trục chính tại một điểm cách quang tâm O của thấu kính ${f} cm. Độ lớn tiêu cự của thấu kính là bao nhiêu cm?`,[String(f)],`Đường kéo dài của tia ló đi qua tiêu điểm F nên f = OF = ${f} cm.`);
+   return ty(`Một thấu kính phân kì có tiêu cự ${f} cm. Khoảng cách giữa hai tiêu điểm F và F′ là bao nhiêu cm?`,[String(2*f)],`FF′ = 2f = ${2*f} cm.`); },
+ ck_alloy_c(){ const n=pk([0.005,0.006,0.007,0.008,0.009,0.01]), m=10, pc=+(n*12/m*100).toFixed(2), V=+(n*24.79).toFixed(5);
+   return ty(`Nung một mẫu thép thường có khối lượng ${m} gam trong O2 dư, thu được ${nf(V,5)} lít khí CO2 (ở đkc, 1 mol khí chiếm 24,79 lít). Tính thành phần phần trăm theo khối lượng của carbon trong mẫu thép (làm tròn 2 chữ số thập phân).`,nv(pc),`n(CO2) = ${nf(V,5)} : 24,79 = ${nf(n,3)} mol = n(C). m(C) = ${nf(n*12,3)} g. %C = ${nf(n*12,3)} / ${m} . 100 = ${nf(pc)}%.`); },
+ ck_gang_kg(){ const x=pk([60,70,80,90]), T=pk([1,2,5]), y=pk([94,95,96]); const fe2o3=T*1000*x/100, fe=fe2o3*112/160, gang=fe/(y/100);
+   const sub=Math.random()<.4; if(sub) return ty(`Một loại quặng hematite chứa ${x}% Fe2O3 về khối lượng (các tạp chất còn lại không chứa sắt). Tính khối lượng (kg) Fe2O3 có trong ${T} tấn quặng trên.`,[String(fe2o3)],`${T} tấn = ${T*1000} kg. m(Fe2O3) = ${T*1000} . ${x}% = ${fe2o3} kg.`);
+   return ty(`Một loại quặng hematite chứa ${x}% Fe2O3 về khối lượng. Từ ${T} tấn quặng trên điều chế được bao nhiêu kg gang chứa ${y}% Fe về khối lượng (giả sử hiệu suất phản ứng đạt 100%)? Kết quả làm tròn đến hàng phần mười.`,nv(gang,1),`m(Fe2O3) = ${fe2o3} kg. Trong Fe2O3, Fe chiếm 112/160 = 70% ⇒ m(Fe) = ${nf(fe,2)} kg. m(gang) = ${nf(fe,2)} : ${y}% ≈ ${nf(gang,1)} kg.`); },
+ ck_dna_N(){ const {A,G}=DNAV(); return ty(`Một phân tử DNA có ${A} nucleotide loại A và ${G} nucleotide loại G. Tính tổng số nucleotide của phân tử DNA.`,[String(2*(A+G))],`A = T = ${A}; G = C = ${G}. N = 2A + 2G = ${2*(A+G)}.`); },
+ ck_dna_T(){ const {A,G}=DNAV(); return ty(`Một phân tử DNA có ${A} nucleotide loại A và ${G} nucleotide loại G. Tính số nucleotide loại T.`,[String(A)],`Theo nguyên tắc bổ sung, T = A = ${A}.`); },
+ ck_dna_L(){ const {A,G}=DNAV(), N=2*(A+G), L=N/2*3.4; return ty(`Một phân tử DNA có ${A} nucleotide loại A và ${G} nucleotide loại G. Tính chiều dài của phân tử DNA (đơn vị Å, mỗi nucleotide cao 3,4 Å trên một mạch).`,nv(L,0),`N = ${N}; mỗi mạch có ${N/2} nucleotide ⇒ L = ${N/2} . 3,4 = ${nf(L,0)} Å.`); },
+ ck_dna_H(){ const {A,G}=DNAV(); return ty(`Một phân tử DNA có ${A} nucleotide loại A và ${G} nucleotide loại G. Tính số liên kết hydrogen giữa hai mạch của phân tử DNA.`,[String(2*A+3*G)],`A–T có 2 liên kết H, G–C có 3 liên kết H: H = 2A + 3G = ${2*A} + ${3*G} = ${2*A+3*G}.`); },
+ ck_dna_cycle(){ const c=ri(50,300); return ty(`Một gene có ${c} chu kì xoắn (mỗi chu kì xoắn gồm 10 cặp nucleotide). Tính tổng số nucleotide của gene.`,[String(c*20)],`Số cặp nucleotide = ${c}.10 = ${c*10}; N = 2 . ${c*10} = ${c*20}.`); },
+ ck_gene_len(){ const N=pk([1200,1500,1800,2000,2400,3000,3600]); const L=N/2*3.4; return mc(`Một gene có ${N} nucleotide. Chiều dài của gene là`,`${nf(L,0)} Å`,[`${nf(N*3.4,0)} Å`,`${nf(N*1.7+340,0)} Å`,`${nf(N/2*3.4+100,0)} Å`],`L = (N/2) . 3,4 = ${nf(L,0)} Å.`); },
+ ck_gene_N(){ const N=pk([1200,1500,2000,2400,3000,3600]); const L=N/2*3.4; return ty(`Một gene dài ${nf(L,0)} Å. Tổng số nucleotide của gene đó là bao nhiêu?`,[String(N)],`N = 2L/3,4 = 2 . ${nf(L,0)} / 3,4 = ${N}.`); },
+ ck_dna_pct(){ const a=pk([15,20,22,25,28,30,35]); return ty(`Một gene có nucleotide loại A chiếm ${a}% tổng số nucleotide. Tính phần trăm số nucleotide loại G (%).`,[String(50-a)],`%A + %G = 50% ⇒ %G = 50% − ${a}% = ${50-a}%.`); },
+ ck_dna_tf(){ const {A,G}=DNAV(), N=2*(A+G), H=2*A+3*G, L=N/2*3.4; const bad=(v)=>v+pk([100,200,300]);
+   const f=[{s:`Tổng số nucleotide là ${N}.`,a:true},{s:`Số nucleotide loại T là ${A}.`,a:true},{s:`Số liên kết hydrogen là ${bad(H)}.`,a:false},{s:`Chiều dài phân tử là ${nf(L+340,0)} Å.`,a:false}];
+   return tf(`Một phân tử DNA có ${A} nucleotide loại A và ${G} nucleotide loại G. Nhận định nào đúng, sai?`,sh(f),`N = ${N}; T = A = ${A}; H = 2A + 3G = ${H}; L = ${nf(L,0)} Å.`); },
+ ck_dna_mach(){ const n=ri(5,7); const S=Array.from({length:n},()=>pk(['A','T','G','C'])).join(''); const c={A:'T',T:'A',G:'C',C:'G'}; const out=S.split('').map(x=>c[x]).join('');
+   return ty(`Một đoạn mạch đơn của phân tử DNA có trình tự − ${S.split('').join(' − ')} −. Viết trình tự mạch bổ sung (gõ liền các chữ cái, ví dụ ATGC).`,[out,out.toLowerCase()],`Áp dụng nguyên tắc bổ sung: A–T, G–C ⇒ ${out.split('').join(' − ')}.`); },
+ ck_rna_kind(){ const it=pk([['vận chuyển amino acid đến ribosome','tRNA'],['làm khuôn để tổng hợp chuỗi polypeptide','mRNA'],['là thành phần cấu tạo nên ribosome','rRNA'],['mang thông tin di truyền từ DNA ra tế bào chất','mRNA']]); return mc(`Loại RNA có chức năng ${it[0]} là`,it[1],['tRNA','mRNA','rRNA','DNA'].filter(x=>x!==it[1]),`${it[1]}: ${it[0]}.`); }
+});
+
+/* ========= VẬT LÍ BÀI 8 ========= */
+const KH=[];
+KH.push({free:1,t:'Lí 8 · Thấu kính',s:'hội tụ · phân kì · tia đặc biệt · dựng ảnh · d′ và A′B′',c:'#2F6FDB',gl:'f',lessons:[
+FC('Thẻ nhớ thấu kính',[
+['Thấu kính là gì?','Khối chất trong suốt (thuỷ tinh, nhựa) giới hạn bởi hai mặt cong, hoặc một mặt cong và một mặt phẳng.'],
+['Nhận biết thấu kính hội tụ?','Phần rìa mỏng hơn phần giữa.'],
+['Nhận biết thấu kính phân kì?','Phần rìa dày hơn phần giữa.'],
+['Chùm tia tới song song trục chính qua thấu kính hội tụ cho gì?','Chùm tia ló hội tụ tại tiêu điểm chính F của thấu kính.'],
+['Chùm tia tới song song trục chính qua thấu kính phân kì cho gì?','Chùm tia ló phân kì; đường kéo dài của các tia ló gặp nhau tại tiêu điểm chính F.'],
+['Quang tâm O là gì?','Điểm chính giữa của thấu kính; tia sáng qua O truyền thẳng.'],
+['Trục chính Δ là gì?','Đường thẳng đi qua quang tâm O và vuông góc với mặt thấu kính.'],
+['Tiêu điểm chính F, F′?','Hai điểm trên trục chính, nằm hai bên thấu kính, cách đều quang tâm O.'],
+['Tiêu cự f?','f = OF = OF′. Khoảng cách giữa hai tiêu điểm là 2f.'],
+['Hai tia sáng đặc biệt qua thấu kính hội tụ?','(1) Tia tới qua quang tâm O: truyền thẳng. (2) Tia tới song song trục chính: tia ló qua tiêu điểm F′.'],
+['Hai tia sáng đặc biệt qua thấu kính phân kì?','(1) Tia qua quang tâm O: truyền thẳng. (2) Tia tới song song trục chính: tia ló có đường kéo dài qua tiêu điểm F.'],
+['Cách vẽ ảnh của điểm sáng S?','Vẽ hai tia đặc biệt xuất phát từ S; giao điểm của hai tia ló (hoặc đường kéo dài) là ảnh S′.'],
+['Cách vẽ ảnh của vật AB vuông góc trục chính, A nằm trên trục?','Vẽ ảnh B′ của B bằng hai tia đặc biệt; từ B′ hạ đường vuông góc xuống trục chính cắt tại A′; A′B′ là ảnh.'],
+['Ảnh thật khác ảnh ảo thế nào?','Ảnh thật: hứng được trên màn, ngược chiều vật. Ảnh ảo: không hứng được trên màn, cùng chiều vật.'],
+['Thấu kính hội tụ, vật ngoài tiêu cự (d > f)?','Ảnh thật, ngược chiều. d > 2f: nhỏ hơn vật; d = 2f: bằng vật; f < d < 2f: lớn hơn vật.'],
+['Thấu kính hội tụ, vật trong tiêu cự (d < f)?','Ảnh ảo, cùng chiều, lớn hơn vật (như kính lúp).'],
+['Thấu kính phân kì cho ảnh thế nào?','Luôn cho ảnh ảo, cùng chiều, nhỏ hơn vật và nằm trong khoảng tiêu cự.'],
+['Công thức tính nhanh (thấu kính hội tụ, ảnh thật)?','A′B′/AB = d′/d và 1/f = 1/d + 1/d′. Với d = OA, d′ = OA′.']
+]),
+L('Mẹo nhớ nhanh: "Mỏng rìa là Hội, dày rìa là Phân"','Hội tụ: rìa mỏng, giữa dày. Phân kì: rìa dày, giữa mỏng.\nHội tụ: ảnh thật (ngoài tiêu cự) ngược chiều; vào trong tiêu cự thì ảnh ảo, cùng chiều, lớn. Phân kì: lúc nào cũng ảnh ảo, cùng chiều, nhỏ.\nCâu thần chú: "Thật thì ngược, ảo thì xuôi". (Thật = ngược chiều, ảo = cùng chiều.)\nTia đặc biệt: "Qua O thì thẳng; song song thì đi qua tiêu điểm" (phân kì thì kéo dài mới qua tiêu điểm).',[
+G('Xếp mỗi mô tả vào đúng loại thấu kính',['Thấu kính hội tụ','Thấu kính phân kì'],[['Rìa mỏng hơn phần giữa',0],['Luôn cho ảnh ảo nhỏ hơn vật',1],['Có thể cho ảnh thật',0],['Chùm tia ló có đường kéo dài qua F',1],['Dùng làm kính lúp',0],['Tia song song cho tia ló hội tụ tại F′',0]],'Hội tụ: rìa mỏng, có ảnh thật. Phân kì: rìa dày, chỉ ảnh ảo.'),
+P('Ghép "thật/ảo" với đặc điểm',[['Ảnh thật','Hứng được trên màn, ngược chiều'],['Ảnh ảo','Không hứng được trên màn, cùng chiều'],['Thấu kính phân kì','Luôn ảnh ảo, nhỏ hơn vật'],['Vật trong tiêu cự (hội tụ)','Ảnh ảo, lớn hơn vật']],'"Thật thì ngược, ảo thì xuôi".'),
+F('Điền vào chỗ trống','Thấu kính hội tụ có phần rìa ___ hơn phần giữa; thấu kính phân kì có phần rìa ___ hơn phần giữa.',['mỏng','dày','nhẹ','nặng'],['mỏng','dày'],'Hội tụ: rìa mỏng. Phân kì: rìa dày.')
+],[['ck_lens_img',1]],{min:6}),
+L('Cấu tạo, phân loại, quang tâm, trục chính, tiêu điểm','Thấu kính làm bằng vật liệu trong suốt (thuỷ tinh, nhựa), giới hạn bởi hai mặt cong hoặc một mặt cong và một mặt phẳng. Có hai loại: hội tụ (rìa mỏng) và phân kì (rìa dày). Quang tâm O là điểm giữa thấu kính, tia qua O truyền thẳng. Trục chính Δ qua O, vuông góc với mặt thấu kính. Tiêu điểm chính F và F′ nằm trên trục chính, hai bên thấu kính, cách đều O. Tiêu cự f = OF = OF′.',[
+M('Thấu kính hội tụ có đặc điểm nào sau đây?',['Phần rìa mỏng hơn phần giữa','Phần rìa dày hơn phần giữa','Hai mặt đều phẳng','Luôn làm bằng kim loại'],'Hội tụ: rìa mỏng, giữa dày.'),
+M('Thấu kính phân kì có đặc điểm nào sau đây?',['Phần rìa dày hơn phần giữa','Phần rìa mỏng hơn phần giữa','Chỉ có một mặt phẳng','Luôn cho ảnh thật'],'Phân kì: rìa dày, giữa mỏng.'),
+M('Tia tới đi qua quang tâm của thấu kính hội tụ cho tia ló',['truyền thẳng theo phương của tia tới','đi qua tiêu điểm','song song với trục chính','có đường kéo dài đi qua tiêu điểm'],'Tia qua quang tâm không bị đổi hướng.'),
+M('Trục chính của thấu kính là đường thẳng',['đi qua quang tâm và vuông góc với mặt thấu kính','đi qua tiêu điểm và song song mặt thấu kính','đi qua rìa thấu kính','nằm trên mặt thấu kính'],'Trục chính Δ đi qua O, vuông góc với mặt thấu kính.'),
+M('Tiêu điểm chính F và F′ của thấu kính',['nằm trên trục chính, hai bên thấu kính, cách đều quang tâm','nằm trên mặt thấu kính','cùng một phía thấu kính','nằm ngoài trục chính'],'F, F′ đối xứng nhau qua O.'),
+M('Một thấu kính có tiêu cự 15 cm. Khoảng cách giữa hai tiêu điểm F và F′ là',['30 cm','15 cm','7,5 cm','45 cm'],'FF′ = 2f = 30 cm.'),
+TF('Về thấu kính:',[['Thấu kính hội tụ có phần rìa mỏng hơn phần giữa.',true],['Tiêu cự f = OF = OF′.',true],['Quang tâm O là điểm bất kì trên mặt thấu kính.',false],['Tiêu điểm của thấu kính phân kì được xác định bằng đường kéo dài của tia ló.',true]],'O là điểm giữa thấu kính, không phải điểm bất kì.')
+],[['ck_lens_f',2]]),
+L('Hai tia sáng đặc biệt','Thấu kính hội tụ: (1) tia tới qua O truyền thẳng; (2) tia tới song song với trục chính cho tia ló qua tiêu điểm F′. Thấu kính phân kì: (1) tia qua O truyền thẳng; (2) tia tới song song với trục chính cho tia ló có đường kéo dài đi qua tiêu điểm F (cùng phía với tia tới). Dùng hai tia này để vẽ ảnh.',[
+M('Tia tới song song với trục chính của thấu kính hội tụ cho tia ló',['đi qua tiêu điểm','truyền thẳng','song song trục chính','có đường kéo dài qua tiêu điểm'],'Tia ló đi qua tiêu điểm F′.'),
+M('Tia tới song song với trục chính của thấu kính phân kì cho tia ló',['có đường kéo dài đi qua tiêu điểm','đi qua tiêu điểm','truyền thẳng','song song với trục chính'],'Tia ló phân kì, đường kéo dài qua F.'),
+M('Tia tới qua quang tâm của thấu kính phân kì cho tia ló',['truyền thẳng theo phương của tia tới','đi qua tiêu điểm','song song trục chính','bị phản xạ'],'Tia qua O truyền thẳng với mọi thấu kính.'),
+M('Phát biểu nào sau đây là SAI?',['Tia tới song song trục chính của thấu kính phân kì cho tia ló đi qua tiêu điểm','Tia sáng qua quang tâm truyền thẳng','Tia tới song song trục chính của thấu kính hội tụ cho tia ló qua tiêu điểm','Chùm tia song song qua thấu kính phân kì cho chùm phân kì'],'Ở thấu kính phân kì chỉ đường kéo dài của tia ló mới đi qua tiêu điểm.'),
+P('Ghép tia tới với tia ló của thấu kính hội tụ',[['Tia qua quang tâm O','Truyền thẳng'],['Tia song song trục chính','Đi qua tiêu điểm F′'],['Tia qua tiêu điểm F','Song song với trục chính']],'Ba tia đặc biệt của thấu kính hội tụ.'),
+O('Sắp xếp các bước vẽ ảnh của điểm sáng S qua thấu kính',['Vẽ tia tới từ S qua quang tâm O','Vẽ tia tới từ S song song với trục chính','Vẽ hai tia ló tương ứng','Tìm giao điểm của hai tia ló (hoặc đường kéo dài): đó là ảnh S′'],'Hai tia đặc biệt → hai tia ló → giao điểm là ảnh.')
+],[],{min:6}),
+L('Dựng ảnh và tính chất ảnh','Điểm sáng S: vẽ hai tia đặc biệt, giao của hai tia ló là S′. Vật AB vuông góc trục chính (A trên trục): vẽ ảnh B′ của B rồi hạ B′A′ vuông góc trục. Thấu kính hội tụ: vật ngoài tiêu cự cho ảnh thật, ngược chiều (d > 2f nhỏ hơn, d = 2f bằng, f < d < 2f lớn hơn); vật trong tiêu cự cho ảnh ảo, cùng chiều, lớn hơn. Thấu kính phân kì luôn cho ảnh ảo, cùng chiều, nhỏ hơn vật. Hình vẽ minh hoạ: tia đỏ song song trục chính, tia xanh qua quang tâm.',[
+M('Vật đặt ngoài tiêu cự của thấu kính hội tụ cho ảnh',['thật, ngược chiều với vật','ảo, cùng chiều với vật','ảo, ngược chiều với vật','thật, cùng chiều với vật'],'Ảnh thật luôn ngược chiều với vật.'),
+M('Vật đặt trong khoảng tiêu cự của thấu kính hội tụ cho ảnh',['ảo, cùng chiều và lớn hơn vật','thật, ngược chiều','ảo, ngược chiều','thật, nhỏ hơn vật'],'Dùng thấu kính hội tụ làm kính lúp.'),
+M('Dùng thấu kính phân kì quan sát dòng chữ, ta thấy',['dòng chữ nhỏ hơn so với khi nhìn bình thường','dòng chữ lớn hơn','dòng chữ bị ngược','không thấy chữ'],'Thấu kính phân kì cho ảnh ảo nhỏ hơn vật.'),
+M('Ảnh của vật qua thấu kính phân kì luôn',['ảo, cùng chiều, nhỏ hơn vật','thật, ngược chiều','ảo, lớn hơn vật','có thể hứng trên màn'],'Thấu kính phân kì không cho ảnh thật.'),
+M('Đặt ngón tay trước một thấu kính rồi đặt mắt sau thấu kính thấy ảnh cùng chiều và nhỏ hơn ngón tay. Ảnh đó là',['ảnh ảo, thấu kính phân kì','ảnh thật, thấu kính hội tụ','ảnh thật, thấu kính phân kì','ảnh ảo, thấu kính hội tụ'],'Cùng chiều ⇒ ảnh ảo; nhỏ hơn vật ⇒ phân kì.'),
+M('Ảnh thật của vật qua thấu kính có thể',['hứng được trên màn','chỉ quan sát bằng mắt, không hứng được','luôn cùng chiều','luôn nhỏ hơn vật'],'Ảnh thật hứng được trên màn.'),
+O('Sắp xếp các bước vẽ ảnh A′B′ của vật AB vuông góc trục chính (A trên trục)',['Vẽ tia từ B song song trục chính, vẽ tia ló tương ứng','Vẽ tia từ B qua quang tâm O','Xác định giao điểm B′ của hai tia ló (hoặc đường kéo dài)','Từ B′ hạ đường vuông góc xuống trục chính tại A′','Nối A′B′ là ảnh của vật AB'],'Dựng B′ trước, A′ là hình chiếu của B′ lên trục chính.'),
+G('Xếp từng vị trí vật (thấu kính hội tụ) vào đúng loại ảnh',['Ảnh thật, nhỏ hơn vật','Ảnh thật, lớn hơn vật','Ảnh ảo, lớn hơn vật'],[['d > 2f',0],['f < d < 2f',1],['d < f',2],['d = 3f',0],['d = 1,5f',1],['d = 0,5f',2]],'d > 2f: thật nhỏ; f < d < 2f: thật lớn; d < f: ảo lớn.'),
+TF('Về ảnh qua thấu kính:',[['Thấu kính hội tụ có thể tạo ảnh thật hoặc ảnh ảo tuỳ vị trí của vật so với tiêu cự.',true],['Ảnh của vật qua thấu kính phân kì luôn nhỏ hơn vật và nằm trong khoảng tiêu cự.',true],['Vật đặt trong tiêu cự của thấu kính hội tụ cho ảnh thật, ngược chiều, nhỏ hơn vật.',false],['Vật đặt trong tiêu cự của thấu kính phân kì cho ảnh thật, ngược chiều.',false]],'Trong tiêu cự: hội tụ cho ảnh ảo lớn hơn; phân kì không cho ảnh thật.')
+],[['ck_lens_img',3]],{svg:lensSVG('ht',60,120,32,'Thấu kính hội tụ, vật ở d = 2f: ảnh thật, ngược chiều, bằng vật'),min:8}),
+L('Tính toán: khoảng cách và độ cao của ảnh','Với vật AB vuông góc trục chính, A trên trục, qua thấu kính hội tụ cho ảnh thật: hai cặp tam giác đồng dạng cho A′B′/AB = d′/d = (d′ − f)/f ⇒ 1/f = 1/d + 1/d′. Từ đó d′ = d.f/(d − f) và A′B′ = AB.d′/d. Ví dụ d = 30, f = 20: d′ = 60 cm, ảnh cao gấp 2 lần vật.',[
+Ty('Vật sáng AB cao 6 cm, A nằm trên trục chính, cách thấu kính hội tụ 30 cm, tiêu cự 20 cm. Tính khoảng cách từ ảnh A′B′ đến thấu kính (cm).',['60'],'d′ = d.f/(d − f) = 30.20/10 = 60 cm.'),
+Ty('Với dữ kiện trên (AB = 6 cm, d = 30 cm, f = 20 cm), tính chiều cao của ảnh A′B′ (cm).',['12'],'A′B′ = AB . d′/d = 6 . 60/30 = 12 cm.'),
+M('Với dữ kiện trên, ảnh A′B′ có tính chất',['ảnh thật, ngược chiều, lớn hơn vật','ảnh ảo, cùng chiều, lớn hơn vật','ảnh thật, ngược chiều, nhỏ hơn vật','ảnh ảo, ngược chiều'],'f < d < 2f nên ảnh thật, ngược chiều, lớn hơn vật.')
+],[['ck_lens_d',3],['ck_lens_h',3],['ck_lens_tf',1]],{min:7})
+]});
+
+/* ========= HOÁ HỌC BÀI 20 ========= */
+KH.push({free:1,t:'Hoá 20 · Tách kim loại và hợp kim',s:'duralumin · gang · thép · inox · lò cao · luyện thép',c:'#B8641B',gl:'Fe–C',lessons:[
+FC('Thẻ nhớ hợp kim, gang, thép',[
+['Hợp kim là gì?','Vật liệu kim loại có chứa một kim loại cơ bản và một số kim loại hoặc phi kim khác.'],
+['Kim loại cơ bản là gì?','Kim loại chiếm thành phần chính (nhiều nhất) trong hợp kim, quyết định tính chất cơ bản.'],
+['Ưu điểm chung của hợp kim so với kim loại nguyên chất?','Thường cứng hơn, bền hơn, chống ăn mòn và gỉ sét tốt hơn; tính chất hoá học gần giống kim loại cơ bản.'],
+['Duralumin gồm những gì? Dùng làm gì?','Nhôm (Al) là chính, thêm Cu, Mg, Mn…; nhẹ, bền, dùng chế tạo vỏ máy bay, ô tô, tàu vũ trụ.'],
+['Gang là gì?','Hợp kim của Fe với C (2–5%) cùng một lượng nhỏ Si, Mn, S, P…; cứng, giòn.'],
+['Thép là gì?','Hợp kim của Fe với C (dưới 2%) cùng một lượng nhỏ Si, Mn…; cứng, bền, đàn hồi.'],
+['Inox (thép không gỉ) là gì?','Hợp kim của Fe với Cr, Ni (và C…); không gỉ, bền, sáng bóng.'],
+['Ứng dụng của gang?','Chế tạo nồi, ống nước, nắp cống, bệ máy, chi tiết máy đúc.'],
+['Ứng dụng của thép?','Xây dựng, cầu, đường ray, ô tô, chế tạo máy.'],
+['Ứng dụng của inox?','Đồ gia dụng, dụng cụ nhà bếp, thiết bị y tế… (cứng, không gỉ).'],
+['Nguyên liệu sản xuất gang?','Quặng sắt (hematite Fe2O3, magnetite Fe3O4), than cốc, chất chảy (CaCO3), không khí giàu oxygen.'],
+['Giai đoạn 1 trong lò cao?','Tạo khí CO: C + O2 →{t°} CO2; CO2 + C →{t°} 2CO.'],
+['Giai đoạn 2 trong lò cao?','CO khử oxide sắt ở nhiệt độ cao: Fe2O3 + 3CO →{t°} 2Fe + 3CO2.'],
+['Giai đoạn 3 trong lò cao?','Tạo xỉ: CaCO3 →{t°} CaO + CO2; CaO + SiO2 →{t°} CaSiO3 (xỉ nổi trên gang lỏng).'],
+['Nguyên liệu luyện thép?','Gang, thép phế liệu, khí oxygen (và CaO làm chất tạo xỉ).'],
+['Nguyên tắc luyện gang thành thép?','Oxygen hoá một phần tạp chất (C, Si, Mn, S, P) thành oxide để giảm hàm lượng của chúng.'],
+['Phân biệt gang và thép?','Gang: 2–5% C, cứng giòn. Thép: dưới 2% C, bền, dẻo hơn.']
+]),
+L('Mẹo nhớ nhanh: "Gang 2–5, thép dưới 2"','Cả hai là hợp kim Fe – C. Gang nhiều carbon (2–5%) nên cứng nhưng giòn; thép ít carbon (dưới 2%) nên bền, dẻo hơn.\nInox = thép + Cr + Ni: "không gỉ".\nDuralumin: "Nhôm nhẹ, máy bay bay" (Al chính, thêm Cu, Mg, Mn).\nLò cao 3 bước: "Tạo CO – Khử Fe – Làm xỉ". Luyện thép: "Oxi đốt bớt tạp chất".',[
+P('Ghép hợp kim với thành phần chính',[['Gang','Fe và C (2–5%)'],['Thép','Fe và C (dưới 2%)'],['Duralumin','Al, Cu, Mg, Mn'],['Inox','Fe, Cr, Ni']],'Nhớ kim loại cơ bản và nguyên tố thêm vào.'),
+G('Xếp ứng dụng vào đúng hợp kim',['Gang','Thép','Inox','Duralumin'],[['Vỏ máy bay',3],['Nắp cống, nồi',0],['Cầu, đường ray',1],['Dụng cụ y tế, đồ nhà bếp',2],['Ống nước',0],['Khung xây dựng',1]],'Gang: nồi, ống, nắp cống. Thép: xây dựng, cầu. Inox: y tế, nhà bếp. Duralumin: máy bay.'),
+F('Điền vào chỗ trống','Gang chứa từ ___ đến ___ carbon, còn thép chứa ___ 2% carbon.',['2%','5%','dưới','trên','10%'],['2%','5%','dưới'],'Gang 2–5% C; thép dưới 2% C.')
+]),
+L('Hợp kim: khái niệm, thành phần, tính chất, ứng dụng','Hợp kim là vật liệu kim loại chứa một kim loại cơ bản và một số kim loại hoặc phi kim khác. Hợp kim thường cứng, bền, chống ăn mòn tốt hơn kim loại nguyên chất. Duralumin (Al, Cu, Mg, Mn…) nhẹ và bền: máy bay, ô tô. Gang (Fe, 2–5% C): cứng, giòn. Thép (Fe, dưới 2% C): bền, đàn hồi. Inox (Fe, Cr, Ni): không gỉ, dùng làm đồ gia dụng, thiết bị y tế.',[
+M('Duyra (duralumin) là hợp kim của nhôm, nhẹ và bền. Thành phần là',['Al, Cu và một số nguyên tố khác như Mn, Mg…','Al2O3 và Mn, Fe, Si','Al, Ag, Mn, Fe, Si','Al2O3, K2O và Mn, Fe, Si'],'Duralumin: Al là chính, thêm Cu, Mg, Mn…'),
+M('Hợp kim nào thường dùng làm đồ gia dụng, thiết bị y tế vì cứng và khó bị gỉ?',['Inox','Gang','Thép thường','Duralumin'],'Inox (thép không gỉ) có thêm Cr, Ni.'),
+M('Gang là hợp kim của sắt với',['carbon (2–5%)','đồng','nhôm','chì'],'Gang chứa 2–5% carbon.'),
+M('Thép là hợp kim của sắt với carbon, hàm lượng carbon',['dưới 2%','từ 2% đến 5%','trên 5%','luôn bằng 0'],'Thép: dưới 2% C.'),
+M('Hợp kim được dùng chế tạo vỏ máy bay, tàu vũ trụ vì nhẹ và bền là',['duralumin','gang','inox','thép xây dựng'],'Duralumin nhẹ (nhôm) và bền.'),
+M('Điểm nào sau đây KHÔNG đúng với hợp kim?',['Luôn có tính chất giống hệt kim loại cơ bản','Chứa kim loại cơ bản và các nguyên tố khác','Thường bền hơn kim loại nguyên chất','Có nhiều ứng dụng trong đời sống'],'Hợp kim thường có tính chất ưu việt hơn, không giống hệt kim loại cơ bản.'),
+M('Gang khác thép chủ yếu ở',['hàm lượng carbon','kim loại cơ bản','màu sắc','khối lượng riêng'],'Cả hai đều là hợp kim Fe – C; gang 2–5% C, thép dưới 2% C.'),
+TF('Về hợp kim:',[['Kim loại cơ bản là kim loại chiếm thành phần chủ yếu trong hợp kim.',false],['Hợp kim thường có nhiều ưu điểm vượt trội về độ cứng, độ bền, khả năng chống ăn mòn.',true],['Hợp kim luôn dẫn điện, dẫn nhiệt tốt hơn kim loại cơ bản.',false],['Tính chất hoá học của hợp kim gần giống tính chất hoá học của kim loại cơ bản.',true]],'Kim loại cơ bản là kim loại chiếm thành phần chính, không phải cứng nhất; hợp kim thường dẫn điện, nhiệt kém hơn kim loại cơ bản.')
+]),
+L('Sản xuất gang trong lò cao','Nguyên liệu: quặng sắt (hematite Fe2O3), than cốc, chất chảy (CaCO3), không khí giàu oxygen. Giai đoạn 1: C + O2 →{t°} CO2; CO2 + C →{t°} 2CO. Giai đoạn 2: Fe2O3 + 3CO →{t°} 2Fe + 3CO2 (sắt nóng chảy hoà tan carbon thành gang). Giai đoạn 3: CaCO3 →{t°} CaO + CO2; CaO + SiO2 →{t°} CaSiO3 (xỉ nổi lên trên gang lỏng, được tháo ra ngoài).',[
+O('Sắp xếp các giai đoạn sản xuất gang',['Đốt than cốc tạo khí CO','CO khử oxide sắt thành sắt','Tạo xỉ từ chất chảy và tạp chất','Tháo gang lỏng và xỉ ra ngoài'],'CO → khử Fe → xỉ → tháo gang.'),
+M('Chất khử oxide sắt trong lò cao là',['CO','O2','CaO','SiO2'],'Fe2O3 + 3CO → 2Fe + 3CO2.'),
+M('Nguyên liệu nào KHÔNG dùng để sản xuất gang?',['Nước vôi trong','Quặng sắt','Than cốc','Chất chảy CaCO3'],'Gang cần quặng sắt, than cốc, chất chảy, không khí.'),
+M('Phản ứng nào là phản ứng khử oxide sắt trong lò cao?',['Fe2O3 + 3CO →{t°} 2Fe + 3CO2','C + O2 →{t°} CO2','CaCO3 →{t°} CaO + CO2','CaO + SiO2 →{t°} CaSiO3'],'CO lấy oxygen của Fe2O3.'),
+M('Vai trò của chất chảy CaCO3 trong lò cao là',['tạo xỉ để loại tạp chất như SiO2','làm chất khử','làm nhiên liệu','làm chất xúc tác'],'CaCO3 → CaO; CaO + SiO2 → CaSiO3 (xỉ).'),
+F('Hoàn thành phương trình khử oxide sắt','Fe2O3 + ___CO →{t°} ___Fe + ___CO2',['3','2','1','4'],['3','2','3'],'Fe2O3 + 3CO → 2Fe + 3CO2.'),
+TF('Về lò cao luyện gang:',[['Than cốc vừa là nhiên liệu vừa tạo CO.',true],['Xỉ nổi trên gang lỏng.',true],['Gang được tạo ra từ quặng nhôm.',false],['CO khử oxide sắt ở nhiệt độ cao.',true]],'Gang được luyện từ quặng sắt, không phải quặng nhôm.')
+]),
+L('Sản xuất thép từ gang','Nguyên liệu: gang, thép phế liệu, khí oxygen (và CaO). Nguyên tắc: oxygen hoá một phần các tạp chất (C, Si, Mn, S, P) thành oxide để giảm hàm lượng của chúng; thêm một số nguyên tố khác để thép có tính chất mong muốn. Ví dụ: C + O2 →{t°} CO2; Si + O2 →{t°} SiO2. Gang có 2–5% C → thép dưới 2% C.',[
+M('Nguyên tắc luyện thép từ gang là',['oxygen hoá một phần tạp chất (C, Si, Mn, S, P) thành oxide để giảm hàm lượng của chúng','dùng khí CO để khử oxide sắt thành sắt','tăng hàm lượng carbon trong gang','dùng CaO hoặc CaCO3 để loại tạp chất'],'Luyện thép là loại bớt tạp chất bằng oxygen hoá.'),
+M('Để luyện gang thành thép cần giảm hàm lượng',['carbon và các tạp chất','sắt','nhôm','oxygen'],'Giảm C, Si, Mn, S, P.'),
+M('Khí cần thổi vào gang lỏng khi luyện thép là',['oxygen','hydrogen','nitrogen','chlorine'],'Oxygen oxi hoá tạp chất.'),
+M('Sau khi luyện, hàm lượng carbon trong thép',['nhỏ hơn 2%','từ 2–5%','lớn hơn gang','bằng 10%'],'Thép dưới 2% C.'),
+M('Phản ứng nào mô tả việc loại bớt carbon khỏi gang khi luyện thép?',['C + O2 →{t°} CO2','Fe2O3 + 3CO →{t°} 2Fe + 3CO2','CaCO3 →{t°} CaO + CO2','CaO + SiO2 →{t°} CaSiO3'],'Carbon bị oxygen hoá thành CO2.'),
+P('Ghép nguyên liệu với quá trình',[['Quặng sắt, than cốc','Sản xuất gang'],['Gang, khí O2','Sản xuất thép'],['CaCO3','Chất chảy tạo xỉ'],['CO','Chất khử oxide sắt']],'Phân biệt nguyên liệu gang và thép.'),
+TF('Về luyện thép:',[['Nguyên liệu gồm gang và khí oxygen.',true],['Mục đích là tăng hàm lượng carbon.',false],['Tạp chất bị oxygen hoá thành oxide.',true],['Thép có hàm lượng carbon thấp hơn gang.',true]],'Mục đích luyện thép là giảm carbon và tạp chất.')
+]),
+L('Tính toán: carbon trong thép, sắt trong quặng','Bài toán hay gặp: (1) Nung thép trong O2 dư, đo CO2 (24,79 L/mol ở đkc) ⇒ n(C) = n(CO2) ⇒ %C = 12.n/m_thép . 100. (2) Quặng chứa x% Fe2O3: m(Fe2O3) = m quặng . x%; Fe chiếm 112/160 = 70% khối lượng Fe2O3; m(gang) = m(Fe) : %Fe trong gang.',[
+Ty('Nung một mẫu thép thường có khối lượng 10 gam trong O2 dư, thu được 0,17353 lít khí CO2 (đkc, 24,79 L/mol). Tính thành phần phần trăm theo khối lượng của carbon (làm tròn 2 chữ số thập phân).',['0,84','0.84'],'n(CO2) = 0,17353/24,79 = 0,007 mol = n(C); m(C) = 0,084 g ⇒ %C = 0,84%.'),
+Ty('Một loại quặng hematite chứa 80% Fe2O3 về khối lượng. Tính khối lượng (kg) Fe2O3 có trong 1 tấn quặng.',['800'],'1 tấn = 1000 kg; m(Fe2O3) = 1000 . 80% = 800 kg.'),
+Ty('Từ 800 kg Fe2O3 (hiệu suất 100%) thu được bao nhiêu kg gang chứa 95% Fe? (làm tròn đến hàng phần mười)',['589,5','589.5'],'m(Fe) = 800 . 112/160 = 560 kg ⇒ m(gang) = 560 : 95% ≈ 589,5 kg.')
+],[['ck_alloy_c',3],['ck_gang_kg',3]],{min:7})
+]});
+
+/* ========= SINH HỌC BÀI 38 ========= */
+KH.push({free:1,t:'Sinh 38 · Nucleic acid và gene',s:'DNA · RNA · nucleotide · nguyên tắc bổ sung · gene',c:'#1E8A5E',gl:'DNA',lessons:[
+FC('Thẻ nhớ nucleic acid và gene',[
+['Nucleic acid gồm những loại nào?','DNA (deoxyribonucleic acid) và RNA (ribonucleic acid).'],
+['Nucleic acid cấu tạo theo nguyên tắc nào? Đơn phân là gì?','Nguyên tắc đa phân; đơn phân là nucleotide.'],
+['Nucleotide gồm mấy thành phần?','3 thành phần: đường pentose (deoxyribose ở DNA, ribose ở RNA), nhóm phosphate, base nitrogen.'],
+['Các loại base nitrogen trong DNA?','A (adenine), T (thymine), G (guanine), C (cytosine).'],
+['Các loại base nitrogen trong RNA?','A, U (uracil), G, C: không có T, thay bằng U.'],
+['Cấu trúc không gian của DNA?','Hai mạch polynucleotide song song, ngược chiều, xoắn đều quanh một trục (xoắn kép).'],
+['Nguyên tắc bổ sung?','A liên kết với T (2 liên kết hydrogen); G liên kết với C (3 liên kết hydrogen).'],
+['Kích thước một chu kì xoắn của DNA?','Gồm 10 cặp nucleotide, dài 34 Å (3,4 nm); đường kính 20 Å; một nucleotide cao 3,4 Å.'],
+['Chức năng của DNA?','Lưu trữ, bảo quản và truyền đạt thông tin di truyền.'],
+['Gene là gì?','Một đoạn của phân tử DNA mang thông tin quy định một sản phẩm nhất định (chuỗi polypeptide hoặc RNA).'],
+['Quan hệ số lượng giữa các nucleotide?','A = T; G = C; N = A + T + G + C = 2A + 2G; %A + %G = 50%.'],
+['Chiều dài DNA và số chu kì xoắn?','L = (N/2) . 3,4 Å; số chu kì xoắn = N/20.'],
+['Số liên kết hydrogen?','H = 2A + 3G.'],
+['Cấu trúc của RNA?','Một mạch đơn polynucleotide; đường ribose; bốn loại nucleotide A, U, G, C.'],
+['Ba loại RNA và chức năng?','mRNA: mang thông tin, làm khuôn tổng hợp protein. tRNA: vận chuyển amino acid. rRNA: cấu tạo nên ribosome (nơi tổng hợp protein).'],
+['Đổi đơn vị chiều dài?','1 nm = 10 Å; 1 μm = 10 000 Å.']
+]),
+L('Mẹo nhớ nhanh: "A–T hai tay, G–C ba tay"','A với T nắm tay bằng 2 liên kết hydrogen, G với C nắm tay bằng 3 liên kết. Nhớ nhanh H = 2A + 3G.\nDNA có T, RNA có U: "RNA thay T bằng U".\nBa RNA: m = mang tin (messenger), t = tải amino acid (transfer), r = ribosome.\nChiều dài: lấy N chia đôi rồi nhân 3,4.',[
+G('Xếp đặc điểm vào DNA hoặc RNA',['DNA','RNA'],[['Hai mạch xoắn kép',0],['Có base U',1],['Có base T',0],['Đường ribose',1],['Đường deoxyribose',0],['Thường là một mạch đơn',1]],'DNA: 2 mạch, T, deoxyribose. RNA: 1 mạch, U, ribose.'),
+P('Ghép loại RNA với chức năng',[['mRNA','Làm khuôn tổng hợp protein'],['tRNA','Vận chuyển amino acid'],['rRNA','Cấu tạo nên ribosome']],'m = messenger, t = transfer, r = ribosome.'),
+P('Ghép cặp base với số liên kết hydrogen',[['A – T','2 liên kết'],['G – C','3 liên kết']],'A–T 2 liên kết, G–C 3 liên kết.'),
+F('Điền vào chỗ trống','Nguyên tắc bổ sung: A liên kết với ___ bằng 2 liên kết hydrogen, G liên kết với ___ bằng 3 liên kết hydrogen.',['T','C','U','A'],['T','C'],'A–T và G–C.')
+],[['ck_rna_kind',1]],{min:6}),
+L('Khái niệm nucleic acid và nucleotide','Nucleic acid gồm DNA và RNA, cấu tạo theo nguyên tắc đa phân, đơn phân là nucleotide. Mỗi nucleotide gồm đường pentose, nhóm phosphate và base nitrogen. DNA có A, T, G, C; RNA có A, U, G, C. Các nguyên tố hoá học cấu tạo nên nucleic acid là C, H, O, N, P.',[
+M('Nucleic acid gồm',['DNA và RNA','DNA và protein','RNA và lipid','protein và carbohydrate'],'Hai loại nucleic acid: DNA và RNA.'),
+M('Đơn phân cấu tạo nên nucleic acid là',['nucleotide','amino acid','glucose','fatty acid'],'Nucleotide.'),
+M('Mỗi nucleotide gồm các thành phần',['đường pentose, nhóm phosphate, base nitrogen','amino acid, đường, lipid','glucose, phosphate','base nitrogen, protein'],'3 thành phần.'),
+M('Các nguyên tố hoá học tham gia cấu tạo nên phân tử DNA là',['C, H, O, N, P','C, H, O, Na, S','C, H, O, P','C, H, N, P, Mg'],'DNA gồm C, H, O, N, P.'),
+M('Base nitrogen có trong DNA nhưng KHÔNG có trong RNA là',['T (thymine)','U (uracil)','A (adenine)','G (guanine)'],'DNA có T; RNA có U.'),
+M('Base nitrogen có trong RNA nhưng KHÔNG có trong DNA là',['U (uracil)','T (thymine)','C (cytosine)','A (adenine)'],'RNA thay T bằng U.'),
+TF('Khi nói về nucleic acid ở sinh vật nhân thực:',[['Gồm hai loại là DNA và RNA đều cấu tạo theo nguyên tắc đa phân.',true],['DNA là vật chất di truyền ở cấp độ phân tử.',true],['Cấu trúc DNA gồm 1 mạch đơn có một số vùng bắt cặp theo nguyên tắc bổ sung.',false],['Cả DNA và RNA đều mang các gene quy định tính trạng của cơ thể.',false]],'DNA có 2 mạch xoắn kép; gene là đoạn của DNA nên chỉ DNA mang gene.')
+]),
+L('Cấu trúc và chức năng của DNA; khái niệm gene','DNA gồm hai mạch polynucleotide song song, ngược chiều, xoắn kép quanh trục. Các nucleotide trên hai mạch liên kết theo nguyên tắc bổ sung: A–T (2 liên kết hydrogen), G–C (3 liên kết). Một chu kì xoắn gồm 10 cặp nucleotide, dài 34 Å. Chức năng: lưu trữ, bảo quản, truyền đạt thông tin di truyền. Gene là đoạn DNA mang thông tin quy định một sản phẩm (chuỗi polypeptide hoặc RNA). Vận dụng nguyên tắc bổ sung: biết mạch này suy ra mạch kia.',[
+M('Nguyên tắc bổ sung trong cấu trúc DNA là',['A liên kết T, G liên kết C','A liên kết G, T liên kết C','A liên kết C, T liên kết G','A liên kết U, G liên kết C'],'A–T, G–C.'),
+M('Liên kết giữa hai mạch của DNA là liên kết',['hydrogen','ion','kim loại','peptide'],'Hai mạch liên kết với nhau bằng liên kết hydrogen giữa các base.'),
+M('Nếu trên một đoạn mạch đơn của phân tử DNA có trình tự − A − T − G − C − A − thì trình tự của đoạn mạch bổ sung tại vị trí đó là',['− T − A − C − G − T −','− T − A − C − A − T −','− A − T − G − X − A −','− A − C − G − T − A −'],'A→T, T→A, G→C, C→G, A→T.'),
+M('Chức năng của DNA là',['lưu trữ, bảo quản và truyền đạt thông tin di truyền','vận chuyển amino acid','xúc tác phản ứng sinh hoá','cung cấp năng lượng cho tế bào'],'Chức năng của DNA.'),
+M('Gene là',['một đoạn của phân tử DNA mang thông tin quy định một sản phẩm nhất định','toàn bộ phân tử RNA','một amino acid','một loại protein'],'Gene là đoạn DNA.'),
+M('Một chu kì xoắn của DNA có chiều dài và gồm',['34 Å, 10 cặp nucleotide','20 Å, 10 cặp nucleotide','34 Å, 20 cặp nucleotide','3,4 Å, 10 cặp nucleotide'],'34 Å, 10 cặp nucleotide.'),
+O('Sắp xếp đúng thứ tự từ nhỏ đến lớn',['Nucleotide','Gene','DNA','Nhiễm sắc thể'],'Nucleotide → gene (đoạn DNA) → DNA → nhiễm sắc thể (chứa DNA).')
+],[['ck_dna_mach',3]]),
+L('Cấu trúc và các loại RNA','RNA là một mạch đơn polynucleotide gồm bốn loại nucleotide A, U, G, C (đường ribose). Có 3 loại: mRNA mang thông tin di truyền từ DNA ra tế bào chất làm khuôn tổng hợp protein; tRNA vận chuyển amino acid đến ribosome; rRNA cùng protein cấu tạo nên ribosome, nơi tổng hợp protein.',[
+M('Chức năng của rRNA là',['cấu tạo nên ribosome – nơi tổng hợp protein','vận chuyển amino acid đến nơi tổng hợp chuỗi polypeptide','truyền đạt thông tin di truyền từ nhân ra tế bào chất để tổng hợp protein','lưu trữ và truyền đạt ổn định thông tin di truyền qua các thế hệ'],'rRNA: thành phần của ribosome.'),
+M('Loại RNA vận chuyển amino acid đến ribosome là',['tRNA','mRNA','rRNA','DNA'],'tRNA.'),
+M('Loại RNA làm khuôn để tổng hợp chuỗi polypeptide là',['mRNA','tRNA','rRNA','DNA'],'mRNA.'),
+M('RNA khác DNA ở điểm nào?',['Thường có một mạch và có base U','Có hai mạch xoắn kép','Có base T','Đường deoxyribose'],'RNA: một mạch, có U, đường ribose.'),
+M('Cấu trúc của RNA có',['một mạch polynucleotide','hai mạch xoắn kép','ba mạch','không có nucleotide'],'RNA thường chỉ có một mạch.'),
+TF('Về RNA:',[['mRNA truyền thông tin di truyền từ nhân ra tế bào chất.',true],['tRNA cấu tạo nên ribosome.',false],['RNA cấu tạo theo nguyên tắc đa phân.',true],['RNA có base T.',false]],'rRNA cấu tạo nên ribosome; RNA có U thay cho T.')
+],[['ck_rna_kind',2]]),
+L('Tính toán trên DNA và gene','Công thức: A = T, G = C. N = A + T + G + C = 2A + 2G. %A + %G = 50%. Chiều dài L = (N/2) . 3,4 Å (hay N = 2L/3,4). Số chu kì xoắn = N/20. Số liên kết hydrogen H = 2A + 3G. Ví dụ A = 800, G = 1 200: N = 4 000; T = 800; L = 6 800 Å; H = 5 200.',[
+Ty('Một phân tử DNA có 800 nucleotide loại A và 1200 nucleotide loại G. Tính tổng số nucleotide của phân tử DNA.',['4000'],'N = 2(A + G) = 2(800 + 1200) = 4000.'),
+Ty('Với DNA trên (A = 800, G = 1200), số nucleotide loại T là bao nhiêu?',['800'],'T = A = 800.'),
+Ty('Với DNA trên, chiều dài của phân tử DNA là bao nhiêu Å?',['6800'],'L = (4000/2) . 3,4 = 6800 Å.'),
+Ty('Với DNA trên, số liên kết hydrogen giữa hai mạch là bao nhiêu?',['5200'],'H = 2A + 3G = 1600 + 3600 = 5200.'),
+M('Một gene dài 4250 Å. Số lượng nucleotide của gene đó là',['2500','1250','425','120'],'N = 2L/3,4 = 2 . 4250/3,4 = 2500.')
+],[['ck_dna_N',2],['ck_dna_T',1],['ck_dna_L',2],['ck_dna_H',2],['ck_dna_cycle',1],['ck_gene_len',1],['ck_gene_N',1],['ck_dna_pct',1],['ck_dna_tf',1]],{min:9})
+]});
+
+/* ========= ĐỀ THỬ CUỐI HK I ========= */
+KH.push({free:1,t:'Đề thử cuối học kì I',s:'60 phút · 100% trắc nghiệm · 3 dạng',c:'#B6791C',gl:'Đề',lessons:[
+L('Đề thử số 1 (câu hỏi mẫu của đề cương)','Cấu trúc như đề thật: nhiều lựa chọn, đúng/sai, trả lời ngắn. Phần số liệu ở các câu tự luận ngắn được máy đổi mới mỗi lần mở.',[
+M('Tia tới đi qua quang tâm của thấu kính hội tụ cho tia ló',['truyền thẳng theo phương của tia tới','đi qua tiêu điểm','song song với trục chính','có đường kéo dài đi qua tiêu điểm'],'Tia qua quang tâm truyền thẳng.'),
+M('Tia tới song song với trục chính một thấu kính phân kì, cho tia ló có đường kéo dài cắt trục chính tại một điểm cách quang tâm O của thấu kính 15 cm. Độ lớn tiêu cự của thấu kính này là',['15 cm','20 cm','25 cm','30 cm'],'Tiêu cự bằng khoảng cách từ O đến điểm cắt: f = 15 cm.'),
+M('Một thấu kính phân kì có tiêu cự 25 cm. Khoảng cách giữa 2 tiêu điểm F và F′ là',['50 cm','12,5 cm','25 cm','37,5 cm'],'FF′ = 2f = 50 cm.'),
+M('Đặt ngón tay trước một thấu kính, rồi đặt mắt sau thấu kính ta thấy một ảnh cùng chiều và nhỏ hơn chính ngón tay đó. Ảnh đó là ảnh thật hay ảnh ảo? Thấu kính là hội tụ hay phân kì?',['Ảnh ảo, thấu kính phân kì','Ảnh thật, thấu kính hội tụ','Ảnh thật, thấu kính phân kì','Ảnh ảo, thấu kính hội tụ'],'Cùng chiều ⇒ ảnh ảo; nhỏ hơn vật ⇒ thấu kính phân kì.'),
+M('Dùng thấu kính phân kì quan sát dòng chữ, ta thấy',['dòng chữ nhỏ hơn so với khi nhìn bình thường','dòng chữ lớn hơn so với khi nhìn bình thường','dòng chữ như khi nhìn bình thường','không nhìn được dòng chữ'],'Ảnh ảo nhỏ hơn vật.'),
+M('Hợp kim nào sau đây thường được dùng làm đồ gia dụng, thiết bị y tế… do cứng và khó bị gỉ?',['Inox','Gang','Thép','Duralumin'],'Inox: Fe, Cr, Ni, không gỉ.'),
+M('Nguyên tắc luyện thép từ gang là',['oxygen hoá một phần tạp chất (C, Si, Mn, S, P) thành oxide để giảm hàm lượng của chúng','dùng khí CO để khử oxide của iron thành iron ở nhiệt độ cao','dùng CaO hoặc CaCO3 để loại bỏ tạp chất trong gang','tăng thêm hàm lượng carbon trong gang để thu được thép'],'Luyện thép là giảm tạp chất bằng oxygen hoá.'),
+M('Nung một mẫu thép thường có khối lượng 10 gam trong O2 dư thu được 0,17353 lít khí CO2 (đkc). Thành phần phần trăm theo khối lượng của carbon trong mẫu thép đó là',['0,84%','0,82%','0,85%','0,86%'],'n(C) = 0,17353/24,79 = 0,007 mol ⇒ 0,084 g ⇒ 0,84%.'),
+M('Nếu trên một đoạn mạch đơn của phân tử DNA có trình tự − A − T − G − C − A − thì trình tự của đoạn mạch bổ sung tại vị trí đó là',['− T − A − C − G − T −','− T − A − C − A − T −','− A − T − G − X − A −','− A − C − G − T − A −'],'A–T, T–A, G–C, C–G, A–T.'),
+M('Các nguyên tố hoá học tham gia trong thành phần của phân tử DNA là',['C, H, O, N, P','C, H, O, Na, S','C, H, O, P','C, H, N, P, Mg'],'DNA: C, H, O, N, P.'),
+M('Chức năng của rRNA là',['cấu tạo nên ribosome – nơi tổng hợp protein','lưu trữ và truyền đạt ổn định thông tin di truyền qua các thế hệ','truyền đạt thông tin di truyền từ nhân ra tế bào chất để tổng hợp protein','vận chuyển amino acid đến nơi tổng hợp chuỗi polypeptide'],'rRNA tạo nên ribosome.'),
+M('Một gene dài 4250 Å, số lượng nucleotide của gene đó là',['2500','1250','425','120'],'N = 2 . 4250/3,4 = 2500.'),
+TF('Nhận định về thấu kính là đúng hay sai?',[['Thấu kính hội tụ có thể tạo ra ảnh thật hoặc ảnh ảo tuỳ thuộc vào vị trí của vật so với tiêu cự.',true],['Ảnh của vật qua thấu kính phân kì luôn nhỏ hơn vật và nằm trong khoảng tiêu cự.',true],['Vật đặt trong tiêu cự của thấu kính hội tụ cho ảnh thật, ngược chiều và nhỏ hơn vật.',false],['Vật đặt trong tiêu cự của thấu kính phân kì cho ảnh thật, ngược chiều với vật.',false]],'Trong tiêu cự: hội tụ cho ảnh ảo lớn hơn vật; phân kì luôn ảnh ảo.'),
+TF('Hợp kim là vật liệu kim loại có chứa ít nhất một kim loại cơ bản và một số kim loại hoặc phi kim khác.',[['Kim loại cơ bản là kim loại có tính cứng nhất trong các kim loại tạo nên hợp kim.',false],['Hợp kim thường có nhiều ưu điểm vượt trội so với kim loại nguyên chất về độ cứng, độ bền, khả năng chống ăn mòn và gỉ sét.',true],['Hợp kim có tính dẫn điện, dẫn nhiệt tốt hơn kim loại cơ bản trong hợp kim.',false],['Nhìn chung hợp kim có những tính chất hoá học gần giống tính chất của kim loại cơ bản trong hợp kim.',true]],'Kim loại cơ bản là kim loại có thành phần chính; hợp kim thường dẫn điện, nhiệt kém hơn.'),
+TF('Khi nói về nucleic acid ở sinh vật nhân thực:',[['Gồm hai loại là DNA và RNA đều cấu tạo theo nguyên tắc đa phân.',true],['DNA là vật chất di truyền ở cấp độ phân tử.',true],['Cấu trúc DNA gồm 1 mạch đơn có một số vùng bắt cặp theo nguyên tắc bổ sung.',false],['Cả DNA và RNA đều mang các gene qui định tính trạng của cơ thể.',false]],'DNA có 2 mạch; gene là đoạn của DNA.')
+],[['ck_lens_d',1],['ck_lens_h',1],['ck_alloy_c',1],['ck_gang_kg',1],['ck_dna_N',1],['ck_dna_L',1],['ck_dna_H',1]],{k:'Đề thử',min:22}),
+L('Đề thử số 2 (máy tạo đề mới)','Toàn bộ câu được sinh ngẫu nhiên theo đúng dạng đề cương. Làm nhiều lần để quen tay.',[],[['ck_lens_img',2],['ck_lens_f',1],['ck_rna_kind',1],['ck_gene_len',1],['ck_lens_tf',1],['ck_dna_tf',1],['ck_dna_cycle',1],['ck_lens_d',1],['ck_lens_h',1],['ck_alloy_c',1],['ck_gang_kg',1],['ck_dna_L',1],['ck_dna_H',1],['ck_dna_pct',1],['ck_dna_mach',1],['ck_gene_N',1]],{k:'Đề thử',min:17})
+]});
+
+window.KHTN_CK=KH;
+window.KHTN_DC2=[
+{t:'Vật lí · Bài 8: Thấu kính',qa:[
+['Trình bày cấu tạo và phân loại thấu kính','Thấu kính là khối chất trong suốt (thuỷ tinh, nhựa) giới hạn bởi hai mặt cong hoặc một mặt cong và một mặt phẳng. Thấu kính hội tụ có rìa mỏng hơn phần giữa; thấu kính phân kì có rìa dày hơn phần giữa.'],
+['Nêu khái niệm quang tâm O, trục chính Δ, tiêu điểm chính F và tiêu cự f','Quang tâm O: điểm giữa thấu kính, tia qua O truyền thẳng. Trục chính Δ: đường thẳng qua O vuông góc với mặt thấu kính. Tiêu điểm chính F, F′: hai điểm trên trục chính, hai bên thấu kính, cách đều O. Tiêu cự f = OF = OF′.'],
+['Trình bày và vẽ hình 2 đường truyền tia sáng đặc biệt qua thấu kính','Tia tới qua O: truyền thẳng. Tia tới song song trục chính: thấu kính hội tụ cho tia ló qua tiêu điểm F′; thấu kính phân kì cho tia ló có đường kéo dài qua tiêu điểm F.'],
+['Các bước vẽ ảnh của một vật qua thấu kính','a) Vật là một điểm sáng S: vẽ hai tia đặc biệt từ S; giao điểm của hai tia ló (hoặc đường kéo dài) là S′. b) Vật phẳng AB vuông góc trục chính tại A: vẽ ảnh B′ của B bằng hai tia đặc biệt, từ B′ hạ đường vuông góc xuống trục chính tại A′; A′B′ là ảnh của AB.'],
+['Tính chất ảnh của vật phẳng tạo bởi thấu kính','Hội tụ: vật ngoài tiêu cự cho ảnh thật, ngược chiều (d > 2f nhỏ hơn vật, d = 2f bằng vật, f < d < 2f lớn hơn vật); vật trong tiêu cự cho ảnh ảo, cùng chiều, lớn hơn vật. Phân kì: luôn cho ảnh ảo, cùng chiều, nhỏ hơn vật, nằm trong khoảng tiêu cự.']]},
+{t:'Hoá học · Bài 20: Tách kim loại và việc sử dụng hợp kim',qa:[
+['Nêu khái niệm hợp kim; thành phần, tính chất cơ bản, ứng dụng của duralumin, gang, thép, inox','Hợp kim: vật liệu kim loại chứa một kim loại cơ bản và một số kim loại hoặc phi kim khác. Duralumin: Al, Cu, Mg, Mn; nhẹ, bền, dùng làm vỏ máy bay, ô tô. Gang: Fe và 2–5% C; cứng, giòn; làm nồi, ống nước, nắp cống. Thép: Fe và dưới 2% C; cứng, bền; dùng trong xây dựng, chế tạo máy. Inox: Fe, Cr, Ni; không gỉ; dùng làm đồ gia dụng, thiết bị y tế.'],
+['Sản xuất gang, thép: nguyên liệu, nguyên tắc, các giai đoạn chính','Gang: nguyên liệu quặng sắt, than cốc, chất chảy, không khí giàu oxygen; các giai đoạn: tạo CO (C + O2 → CO2; CO2 + C → 2CO), khử oxide sắt (Fe2O3 + 3CO → 2Fe + 3CO2), tạo xỉ (CaCO3 → CaO + CO2; CaO + SiO2 → CaSiO3). Thép: nguyên liệu gang, thép phế liệu, oxygen; nguyên tắc oxygen hoá một phần tạp chất (C, Si, Mn, S, P) thành oxide để giảm hàm lượng của chúng.']]},
+{t:'Sinh học · Bài 38: Nucleic acid và gene',qa:[
+['Khái niệm nucleic acid; kể tên các loại nucleic acid','Nucleic acid là phân tử sinh học lớn, cấu tạo theo nguyên tắc đa phân với đơn phân là nucleotide. Gồm hai loại: DNA và RNA.'],
+['Cấu trúc DNA (cấu tạo hoá học và cấu trúc không gian); chức năng DNA, khái niệm gene; nguyên tắc bổ sung','Cấu tạo hoá học: nucleotide gồm đường deoxyribose, nhóm phosphate, base A, T, G, C. Cấu trúc không gian: hai mạch song song, ngược chiều, xoắn kép; một chu kì xoắn gồm 10 cặp nucleotide, dài 34 Å. Nguyên tắc bổ sung: A–T (2 liên kết hydrogen), G–C (3 liên kết hydrogen). Chức năng: lưu trữ, bảo quản, truyền đạt thông tin di truyền. Gene: đoạn DNA mang thông tin quy định một sản phẩm nhất định.'],
+['Cấu trúc RNA; phân biệt các loại RNA dựa vào chức năng','RNA là một mạch đơn, đường ribose, base A, U, G, C. mRNA làm khuôn tổng hợp protein; tRNA vận chuyển amino acid; rRNA cấu tạo nên ribosome.'],
+['Công thức tính toán trên DNA, gene','A = T; G = C; N = 2A + 2G; %A + %G = 50%; L = (N/2) . 3,4 Å; số chu kì xoắn = N/20; H = 2A + 3G.']]}
+];
+})();
+</script>
+<script>
 (() => {
 const $=id=>document.getElementById(id);
 const app=$('app');
@@ -2755,8 +3345,10 @@ S.eq=Object.assign({skin:'indigo',hat:null,glasses:null,neck:null},S.eq||{}); S.
 const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
 S.flash=S.flash||{}; if(S.lvSeen==null) S.lvSeen=levelOf(S.total||0);
 const COURSES={
-  ls:{id:'ls',n:'Lịch sử & Địa lí 9',s:'Ôn thi giữa kì I',units:LSDL_HK,chem:false,plain:true,mode:'lsdl',pfx:'ls:',ic:'book',cdh:'Giữa học kì I · Năm học 2026–2027',cds:'THCS Giảng Võ · Sử Bài 2, 3; Địa Bài 3, 5. Đề 60 phút, 40 câu: 20 Sử + 20 Địa, gồm chọn đáp án và đúng/sai. Chọn chủ đề rồi học lần lượt.',note:'Theo đề cương trường và số liệu Địa lí 2024 của giáo viên. Mỗi chủ đề có thẻ nhớ, bài luyện và đề cương hỏi–đáp. Đề thử do app biên soạn, tự canh 60 phút; app chữa và lặp câu sai để học, không chấm theo thang điểm thi chính thức.'},
-  hk:{id:'hk',n:'KHTN 9',s:'Ôn thi học kì',units:KHTN_HK,chem:true,plain:true,mode:'khtn',pfx:'hk:',ic:'atom',cdh:'Giữa học kì I · Năm học 2026 – 2027',cds:'Theo đề cương ôn tập KHTN 9: Bài 4, 5, 19, 37. Mở sẵn tất cả, học theo thứ tự em thích.',note:'Đề thi: 60 phút, 100% trắc nghiệm theo 3 dạng (nhiều lựa chọn, đúng/sai, trả lời ngắn). Lí thuyết và bài tập soạn theo đề cương; số liệu bài tập được máy đổi mới mỗi lần.'},
+  ls2:{id:'ls2',n:'Lịch sử & Địa lí 9',lb:'Sử Địa · cuối kì I',s:'Ôn thi cuối kì I',units:LSDL_CK,chem:false,plain:true,mode:'lsdl',pfx:'ls2:',ic:'book',cdh:'Cuối học kì I · Năm học 2026–2027',cds:'THCS Giảng Võ · Sử Bài 6, 7; Địa Bài 10, 12. Đề 60 phút, 100% trắc nghiệm. Mỗi chủ đề có thẻ nhớ, mẹo nhớ nhanh và bài luyện nhiều dạng; học lần lượt từ trên xuống.',note:'Soạn theo hướng dẫn ôn tập cuối HK I của trường, nội dung bám sách Kết nối tri thức. Số liệu và tên địa danh nên đối chiếu thêm với sách giáo khoa và vở ghi. Đề thử do app biên soạn, tự canh 60 phút; app chữa và lặp câu sai để học, không chấm theo thang điểm thi chính thức.',greet:'Ôn Sử và Địa cho kì thi cuối kì nào!',sub:'Mốc lịch sử, bản đồ giao thông và vùng núi phía Bắc · cuối HK I.',dcv:'LSDL_DC2',dct:'Đề cương cuối HK I · Lịch sử & Địa lí 9',dci:'THCS Giảng Võ · 2026–2027. Thời gian 60 phút, 100% trắc nghiệm (chọn đáp án đúng và đúng/sai). Phạm vi: Sử Bài 6, 7; Địa Bài 10, 12.',dcn:'Thẻ nhớ đầu mỗi chủ đề nhắc lại mốc và số liệu trọng tâm; các bài luyện có phần giải thích.',subj:'Lịch sử & Địa lí 9 (Kết nối tri thức), ôn cuối HK I: Sử Bài 6 hoạt động của Nguyễn Ái Quốc và sự thành lập Đảng Cộng sản Việt Nam (1918–1930), Bài 7 phong trào cách mạng Việt Nam 1930–1939; Địa Bài 10 dịch vụ, Bài 12 vùng Trung du và miền núi phía Bắc. Hướng dẫn từng bước, không làm hộ'},
+  hk2:{id:'hk2',n:'KHTN 9',lb:'KHTN · cuối kì I',s:'Ôn thi cuối kì I',units:KHTN_CK,chem:true,plain:true,mode:'khtn',pfx:'hk2:',ic:'atom',cdh:'Cuối học kì I · Năm học 2026 – 2027',cds:'Theo hướng dẫn ôn tập KHTN 9: Lí Bài 8 (Thấu kính), Hoá Bài 20 (Hợp kim, gang, thép), Sinh Bài 38 (Nucleic acid và gene). Mở sẵn tất cả, học theo thứ tự em thích.',note:'Đề thi: 60 phút, 100% trắc nghiệm theo 3 dạng (nhiều lựa chọn, đúng/sai, trả lời ngắn). Câu hỏi tính toán được máy đổi số mỗi lần; các bài đều có thẻ nhớ và mẹo nhớ nhanh. Hãy đối chiếu thêm với sách giáo khoa và vở ghi.',greet:'Vào phòng ôn KHTN cuối kì nào!',sub:'Thấu kính, hợp kim – gang – thép, DNA và gene · cuối HK I.',dcv:'KHTN_DC2',dct:'Đề cương cuối HK I · KHTN 9',dci:'Thời gian 60 phút. 100% trắc nghiệm theo 3 dạng: nhiều lựa chọn, đúng/sai, trả lời ngắn. Phạm vi: Vật lí Bài 8; Hoá học Bài 20; Sinh học Bài 38.',dck:'Thấu kính hội tụ: 1/f = 1/d + 1/d′ · A′B′/AB = d′/d · FF′ = 2f\nGang: 2–5% C · Thép: dưới 2% C · Fe2O3 + 3CO → 2Fe + 3CO2\nDNA: A = T, G = C · N = 2A + 2G · L = (N/2).3,4 Å · H = 2A + 3G · chu kì xoắn = N/20',dcn:'Mỗi câu lí thuyết cũng có trong bộ thẻ ghi nhớ ở đầu từng chặng.',subj:'Khoa học tự nhiên 9 (Kết nối tri thức), ôn cuối HK I: Vật lí Bài 8 thấu kính, Hoá học Bài 20 tách kim loại và hợp kim (gang, thép), Sinh học Bài 38 nucleic acid và gene. Hướng dẫn từng bước, không làm hộ'},
+  ls:{id:'ls',n:'Lịch sử & Địa lí 9',lb:'Sử Địa · giữa kì I',s:'Ôn thi giữa kì I',units:LSDL_HK,chem:false,plain:true,mode:'lsdl',pfx:'ls:',ic:'book',cdh:'Giữa học kì I · Năm học 2026–2027',cds:'THCS Giảng Võ · Sử Bài 2, 3; Địa Bài 3, 5. Đề 60 phút, 40 câu: 20 Sử + 20 Địa, gồm chọn đáp án và đúng/sai. Chọn chủ đề rồi học lần lượt.',note:'Theo đề cương trường và số liệu Địa lí 2024 của giáo viên. Mỗi chủ đề có thẻ nhớ, bài luyện và đề cương hỏi–đáp. Đề thử do app biên soạn, tự canh 60 phút; app chữa và lặp câu sai để học, không chấm theo thang điểm thi chính thức.'},
+  hk:{id:'hk',n:'KHTN 9',lb:'KHTN · giữa kì I',s:'Ôn thi học kì',units:KHTN_HK,chem:true,plain:true,mode:'khtn',pfx:'hk:',ic:'atom',cdh:'Giữa học kì I · Năm học 2026 – 2027',cds:'Theo đề cương ôn tập KHTN 9: Bài 4, 5, 19, 37. Mở sẵn tất cả, học theo thứ tự em thích.',note:'Đề thi: 60 phút, 100% trắc nghiệm theo 3 dạng (nhiều lựa chọn, đúng/sai, trả lời ngắn). Lí thuyết và bài tập soạn theo đề cương; số liệu bài tập được máy đổi mới mỗi lần.'},
   py:{id:'py',n:'Python',s:'Tin học 10',units:UNITS,chem:false,plain:false,mode:'py',pfx:'',ic:'term',gl:['>_','x = 5','input()','if :','for i','while','[ ]','def'],note:'Nội dung bám phần lập trình Python của Tin học 10.'},
   hoa:{id:'hoa',n:'Hoá học 9',s:'KHTN 9',units:HOA,chem:true,plain:true,mode:'chem',pfx:'hoa:',ic:'flask',note:'Nội dung bám phần Hoá học của Khoa học tự nhiên 9 (chương trình 2018).'},
   van:{id:'van',n:'Ngữ văn 9',s:'Kết nối tri thức',units:VAN,chem:false,plain:true,mode:'van',pfx:'van:',ic:'quill',note:'Bám các thể loại, tác phẩm và kiến thức tiếng Việt trọng tâm của Ngữ văn 9 cùng dạng bài thi vào lớp 10. Ngữ liệu trích dẫn là ca dao và văn học trung đại.'},
@@ -2908,7 +3500,8 @@ function home(t){
 function learnView(){
   const NODES=nodesOf(), ST=nodeStates().st, fr=frontier(), d=dueC().length, anyDone=lessonsDone()>0, st=streakNow(), tc=todayCoins();
   let greet, sub='';
-  if(C.id==='ls'){ greet=anyDone?'Cùng ôn Sử và Địa tiếp nhé!':'Khám phá lịch sử và địa lí nào!'; sub='Mốc thời gian, số liệu và bản đồ kiến thức · giữa HK I.'; }
+  if(C.id==='ls'||C.id==='ls2'){ greet=anyDone?'Cùng ôn Sử và Địa tiếp nhé!':(C.greet||'Khám phá lịch sử và địa lí nào!'); sub=C.sub||'Mốc thời gian, số liệu và bản đồ kiến thức · giữa HK I.'; }
+  else if(C.id==='hk2'&&fr===0){ greet=C.greet; sub=C.sub; }
   else if(fr===0){ greet= C.chem?'Vào phòng thí nghiệm nào!':C.mode==='van'?'Cùng khám phá văn chương nào!':'Chào em! Mình là Trăn.'; sub='Học xong mỗi bài sẽ có vàng để sắm đồ cho mình đấy.'; }
   else if(fr>=NODES.length){ greet='Em đã đi hết bản đồ!'; sub='Ôn tập đều đặn để nhớ thật lâu nhé.'; }
   else if(d){ greet='Có vài câu sắp quên rồi.'; sub='Ôn nhanh trước, rồi học bài mới nhé!'; }
@@ -2929,13 +3522,14 @@ function learnView(){
     units+=`<section class="unit${u.free?' free':''}" style="--uc:${u.c}"><div class="ub"><span class="gl" aria-hidden="true">${esc(u.gl||(C.gl&&C.gl[ui])||'')}</span><small>${u.free?'Chuyên đề':'Chặng '+(ui+1)}</small><h2>${esc(u.t)}</h2><p>${tx(u.s)}</p></div><div class="path">${nodes}</div></section>`;
   });
   const crd=(c,nm)=>`<button class="crs${c===C?' on':''}" data-c="${c.id}" title="${esc(c.n+' · '+c.s)}"><span class="ci">${I[c.ic](30)}</span><span><b>${nm}</b><small>${lessonsDone(c)}/${lessonsTotal(c)} bài</small></span></button>`;
-  const sw=`<div class="cgrp"><div class="cgh">Học trên lớp</div><div class="courses">${Object.values(COURSES).filter(c=>!c.g10).map(c=>crd(c,c.n)).join('')}</div></div>`
+  const sw=`<div class="cgrp"><div class="cgh">Học trên lớp</div><div class="courses">${Object.values(COURSES).filter(c=>!c.g10).map(c=>crd(c,c.lb||c.n)).join('')}</div></div>`
     +`<div class="cgrp g10"><div class="cgh">${I.exam(18)} Ôn thi vào 10</div><div class="courses">${Object.values(COURSES).filter(c=>c.g10).map(c=>crd(c,c.s)).join('')}<a class="crs crs-ext" href="chuyen-tin/bai-giang/index.html" title="Ôn chuyên Tin vào 10 · bài giảng và đề thi"><span class="ci">${I.term(30)}</span><span><b>Chuyên Tin</b><small>Bài giảng · đề</small></span></a></div></div>`;
   const hbc= C.mode==='van' ? `<button class="hbcard" id="openHB"><span class="ci">${I.book(30)}</span><span><b>Sổ tay lí thuyết Ngữ văn</b><small>${HANDBOOK.length} chuyên đề: sơ đồ, bảng, công thức trả lời</small></span></button>` : '';
   const lv=levelOf(S.total), nx=LV[lv+1], pct= nx ? Math.round(100*(S.total-LV[lv])/(nx-LV[lv])) : 100;
   const fb=lessonsDone()>=2 ? `<button class="flashcard" id="flash"><span class="fi">${I.bolt(30)}</span><span><b>Tia chớp 60 giây</b><small>Trả lời thật nhanh, sai bị trừ 3 giây · Kỷ lục ${S.flash[C.id]||0}</small></span></button>` : '';
-  const dcb= (C.id==='hk'||C.id==='ls') ? `<button class="review dcbtn" id="openDC"><span class="ri">${I.book(26)}</span><span><b>Đề cương & đáp án lí thuyết</b><small>Trả lời đủ các câu hỏi lí thuyết trong hướng dẫn ôn tập giữa HK I</small></span></button>` : '';
-  const kis= (C.id==='hk'||C.id==='ls') ? `<div class="kis"><b>Các kì ôn tập tiếp theo</b>${['Cuối học kì I','Giữa học kì II','Cuối học kì II'].map(k=>`<div class="ki">${I.lock(20)}<span>${k}<small>Gửi ảnh đề cương khi có để Trăn tạo phần ôn</small></span></div>`).join('')}</div>` : '';
+  const hasDC=['hk','ls','hk2','ls2'].includes(C.id);
+  const dcb= hasDC ? `<button class="review dcbtn" id="openDC"><span class="ri">${I.book(26)}</span><span><b>Đề cương & đáp án lí thuyết</b><small>Trả lời đủ các câu hỏi lí thuyết trong hướng dẫn ôn tập ${C.id==='hk2'||C.id==='ls2'?'cuối':'giữa'} HK I</small></span></button>` : '';
+  const kis= hasDC ? `<div class="kis"><b>Các kì ôn tập tiếp theo</b>${['Giữa học kì II','Cuối học kì II'].map(k=>`<div class="ki">${I.lock(20)}<span>${k}<small>Gửi ảnh đề cương khi có để Trăn tạo phần ôn</small></span></div>`).join('')}</div>` : '';
   return `${sw}${dcb}${C.id==='on10'?hbc:''}<div class="lvcard"><div class="lvm">${mascot(tc>=GOAL?'joy':'happy')}</div><div class="lvb"><div class="lvt"><span class="lvchip">Cấp ${lv+1}</span><b>${LVN[lv]}</b></div><div class="pbar lvbar"><i style="width:${pct}%"></i></div><small>${nx?`${S.total}/${nx} kinh nghiệm · còn ${nx-S.total} để lên cấp`:'Cấp tối đa: Rồng Trăn!'}</small><div class="lvg">${esc(greet)} <span>${esc(sub)}</span></div></div></div>${fb}
     ${anyDone?`<button class="review${d?' due':''}" id="review"><span class="ri">${I.loop(26)}</span><span><b>${d?'Ôn tập':'Luyện trộn'}</b><small>${d?`${Math.min(d,8)} câu sắp quên, ôn ngay cho nhớ lâu`:'8 câu ngẫu nhiên từ các bài đã học'}</small></span></button>`:''}
     ${C.id==='van'?hbc:''}${units}${kis}<p class="note">${esc(C.note)}</p>`;
@@ -3116,12 +3710,12 @@ function deckDone(){
 function openDC(){
   document.querySelector('.hbov')?.remove();
   const ov=document.createElement('div'); ov.className='hbov';
-  const ls=C.id==='ls';
-  const sec=((ls?window.LSDL_DC:window.HK_DC)||[]).map((s,si)=>`<div class="hbpart">${esc(s.t)}</div>${s.qa.map(([q,a],k)=>`<details class="dcq"${si===0&&k===0?' open':''}><summary><span class="dcn">${k+1}</span>${tx(q)}</summary><div class="dca">${rich(a)}</div></details>`).join('')}`).join('');
-  ov.innerHTML=`<div class="hbsheet" role="dialog" aria-label="Đề cương ôn tập"><div class="ltop"><button class="x" id="dcClose" aria-label="Đóng">${I.close(26)}</button><div class="btitle">Đề cương giữa HK I · ${ls?'Lịch sử & Địa lí 9':'KHTN 9'}</div></div>
-    <div class="lbody"><div class="hb-box"><b>Hướng ra đề</b><p>${ls?'THCS Giảng Võ · 2026–2027. Thời gian 60 phút, 40 câu: 20 Lịch sử + 20 Địa lí, gồm chọn đáp án và đúng/sai. Phạm vi: Sử Bài 2, 3; Địa Bài 3, 5. Số liệu Địa lí theo giáo viên, năm 2024.':'Thời gian 60 phút. 100% trắc nghiệm theo 3 dạng: nhiều lựa chọn, đúng/sai, trả lời ngắn. Phạm vi: Bài 4, 5, 19, 37.'}</p></div>
-    ${ls?'':`<div class="hb-box key"><b>Công thức cần nhớ</b><p>${rich('A = F.s    P = A/t\nsin i / sin r = n21 = n2/n1    n = c/v (c = 3.10⁸ m/s)\nGóc với mặt phân cách = 90° − r\nFe + CuSO4: khối lượng thanh tăng 8 g ứng với 1 mol Fe')}</p></div>`}${sec}
-    <p class="note">${ls?'Thẻ nhớ đầu mỗi chủ đề nhắc lại mốc và số liệu trọng tâm; các bài luyện có phần giải thích.':'Mỗi câu lí thuyết cũng có trong bộ thẻ ghi nhớ ở đầu từng chặng.'}</p></div></div>`;
+  const ls=C.id==='ls'||C.id==='ls2', v2=!!C.dcv;
+  const sec=((v2?window[C.dcv]:ls?window.LSDL_DC:window.HK_DC)||[]).map((s,si)=>`<div class="hbpart">${esc(s.t)}</div>${s.qa.map(([q,a],k)=>`<details class="dcq"${si===0&&k===0?' open':''}><summary><span class="dcn">${k+1}</span>${tx(q)}</summary><div class="dca">${rich(a)}</div></details>`).join('')}`).join('');
+  ov.innerHTML=`<div class="hbsheet" role="dialog" aria-label="Đề cương ôn tập"><div class="ltop"><button class="x" id="dcClose" aria-label="Đóng">${I.close(26)}</button><div class="btitle">${v2?C.dct:'Đề cương giữa HK I · '+(ls?'Lịch sử & Địa lí 9':'KHTN 9')}</div></div>
+    <div class="lbody"><div class="hb-box"><b>Hướng ra đề</b><p>${v2?C.dci:ls?'THCS Giảng Võ · 2026–2027. Thời gian 60 phút, 40 câu: 20 Lịch sử + 20 Địa lí, gồm chọn đáp án và đúng/sai. Phạm vi: Sử Bài 2, 3; Địa Bài 3, 5. Số liệu Địa lí theo giáo viên, năm 2024.':'Thời gian 60 phút. 100% trắc nghiệm theo 3 dạng: nhiều lựa chọn, đúng/sai, trả lời ngắn. Phạm vi: Bài 4, 5, 19, 37.'}</p></div>
+    ${v2?(C.dck?`<div class="hb-box key"><b>Công thức cần nhớ</b><p>${rich(C.dck)}</p></div>`:''):ls?'':`<div class="hb-box key"><b>Công thức cần nhớ</b><p>${rich('A = F.s    P = A/t\nsin i / sin r = n21 = n2/n1    n = c/v (c = 3.10⁸ m/s)\nGóc với mặt phân cách = 90° − r\nFe + CuSO4: khối lượng thanh tăng 8 g ứng với 1 mol Fe')}</p></div>`}${sec}
+    <p class="note">${v2?C.dcn:ls?'Thẻ nhớ đầu mỗi chủ đề nhắc lại mốc và số liệu trọng tâm; các bài luyện có phần giải thích.':'Mỗi câu lí thuyết cũng có trong bộ thẻ ghi nhớ ở đầu từng chặng.'}</p></div></div>`;
   document.body.appendChild(ov); ov.querySelector('#dcClose').onclick=()=>ov.remove();
 }
 /* ---------- lightning round ---------- */
@@ -3187,7 +3781,7 @@ function frame(){
 function top(){ const tb=$('tut'); if(tb) tb.hidden=!sample||!L.queue.length||$('go')!==null; $('bar').style.width=(100*L.done/L.total)+'%'; $('combo').innerHTML= L.combo>=3 ? `${I.flame(20)}${L.combo}` : ''; $('lcoin').innerHTML=I.coin(20)+(L.first*2); }
 function showCard(){
   const c=L.card;
-  $('lbody').innerHTML=`<div class="qwrap card">${mascot('happy')}<div class="kicker">${c.k||(L.deep?'Đào sâu':'Bí kíp mới')}</div><h2>${tx(c.h.replace(/^Đào sâu: (.)/,(m,x)=>x.toUpperCase()))}</h2><p>${tx(c.p)}</p>${codeBlock(c.code)}${C.units[L.u].hb?`<button class="btn ghost hbbtn" id="hbBtn">${I.book(20)} Xem sơ đồ trong sổ tay</button>`:''}</div>`;
+  $('lbody').innerHTML=`<div class="qwrap card">${mascot('happy')}<div class="kicker">${c.k||(L.deep?'Đào sâu':'Bí kíp mới')}</div><h2>${tx(c.h.replace(/^Đào sâu: (.)/,(m,x)=>x.toUpperCase()))}</h2><p>${tx(c.p).replace(/\n/g,'<br>')}</p>${c.svg||''}${codeBlock(c.code)}${C.units[L.u].hb?`<button class="btn ghost hbbtn" id="hbBtn">${I.book(20)} Xem sơ đồ trong sổ tay</button>`:''}</div>`;
   $('foot').innerHTML=`<button class="btn" id="go">Luyện ngay</button>`;
   $('go').onclick=()=>{ tone('tap'); step(); };
   $('hbBtn')&&($('hbBtn').onclick=()=>openHB(C.units[L.u].hb));
@@ -3240,7 +3834,7 @@ const T={
     answer:q=>C.chem?`<b>${q.lines.map(tx).join(' → ')}</b>`:C.plain?`<div class="olist">${q.lines.map((l,i)=>`<div><b>${i+1}.</b> ${tx(l)}</div>`).join('')}</div>`:codeBlock(q.lines.join('\n')), plain:q=>q.lines.join(C.plain?' → ':'\n'), given:q=>Q.ans.map(i=>q.lines[i]).join('\n')
   },
   type:{
-    norm:s=>{ let v=String(s||'').trim().replace(/\s+/g,' ').replace(/^["']|["']$/g,'').replace(/[₀-₉]/g,d=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(d)); if(C.mode==='khtn'){ let w=v.toLowerCase().replace(/\s+/g,'').replace(/−/g,'-').replace(/,/g,'.'); const st=w.replace(/(°|độ|%|kj|j|w|gam|g|lít|l|km\/s|m\/s|n)$/,''); return /^-?\d+(\.\d+)?(\/\d+)?$/.test(st)?String(st.includes('/')?st:+st):w; }
+    norm:s=>{ let v=String(s||'').trim().replace(/\s+/g,' ').replace(/^["']|["']$/g,'').replace(/[₀-₉]/g,d=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(d)); if(C.mode==='khtn'){ let w=v.toLowerCase().replace(/\s+/g,'').replace(/−/g,'-').replace(/,/g,'.'); const st=w.replace(/(°|độ|%|kj|j|w|gam|kg|g|lít|l|km\/s|m\/s|cm|å|nu|n)$/,''); return /^-?\d+(\.\d+)?(\/\d+)?$/.test(st)?String(st.includes('/')?st:+st):w; }
     return C.mode==='math'?v.replace(/\s+/g,'').replace(/−/g,'-').replace(/,/g,'.').replace(/^[a-z]+=/i,'').replace(/%$/,'').toLowerCase():C.mode==='en'?v.toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?;:]+$/,''):C.chem?v.replace(/ /g,'').toLowerCase():C.plain?v.toLowerCase().replace(/[.,!?;:]+$/,''):v; },
     render(q){ return codeBlock(q.code)+`<input class="tin${C.plain?' ct':''}" id="tin" placeholder="${C.mode==='khtn'?'Gõ đáp số, ví dụ 1,12':C.chem?'Gõ câu trả lời, ví dụ H2O':C.plain?'Gõ câu trả lời':'Gõ kết quả vào đây'}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Câu trả lời"><div class="hinttxt" id="htxt"></div>`; },
     wire(q){ const i=$('tin'); i.oninput=()=>{ Q.val=i.value; ready(i.value.trim()!==''); if(C.chem&&!Q.hinted) $('htxt').innerHTML=/[A-Za-z)]\d/.test(i.value)?`<span style="color:var(--muted)">Xem trước: </span>${chem(i.value)}`:''; }; setTimeout(()=>{ if(matchMedia('(pointer:fine)').matches) i.focus(); },60); },
@@ -3328,7 +3922,7 @@ const codeOf=q=> q.t==='match' ? q.pairs.map(p=>p[0]+'  ↔  ?').join('\n')+'\nC
 function step(){
   const {q}=L.queue[0]; Q={}; top();
   const box=$('lbody');
-  box.innerHTML=`<div class="qwrap">${(L.kind==='review'||L.queue[0].tag)?`<span class="tag">${L.kind==='review'?'Ôn tập':L.queue[0].tag}</span>`:''}<h2 class="qh${q.q.length>130?' sm':''}">${tx(q.q)}</h2>${T[q.t].render(q)}</div>`;
+  box.innerHTML=`<div class="qwrap">${(L.kind==='review'||L.queue[0].tag)?`<span class="tag">${L.kind==='review'?'Ôn tập':L.queue[0].tag}</span>`:''}<h2 class="qh${q.q.length>130?' sm':''}">${tx(q.q)}</h2>${q.svg||''}${T[q.t].render(q)}</div>`;
   box.scrollTop=0; T[q.t].wire(q,box);
   footCheck(); top(); if(q.t==='bal') ready(true);
   if(sample&&!S.tipTutor){ S.tipTutor=1; save(); toast('Bí chỗ nào thì chạm biểu tượng trò chuyện ở góc trên để hỏi gia sư nhé','chat'); }
@@ -3479,7 +4073,7 @@ const CHATS=new Map(); let TU=null;
 const TNAME={match:'ghép đôi',grp:'phân loại vào nhóm',tf:'đúng/sai 4 ý',bal:'cân bằng phương trình (em chỉnh hệ số)',mc:'trắc nghiệm',fill:'điền vào chỗ trống',order:'sắp xếp theo thứ tự',type:'tự gõ đáp án',bug:'tìm dòng lỗi'};
 const mdx=t=>{ const h=md(t); return C.chem ? h.split(/(<[^>]+>)/).map(p=>p.startsWith('<')?p:p.replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>')).join('') : h; };
 function tutorCtx(){
-  const subj= C.mode==='lsdl' ? 'Lịch sử & Địa lí 9 (Kết nối tri thức), ôn giữa HK I: Sử Bài 2 châu Âu và Mỹ 1918–1945, Bài 3 châu Á 1918–1945; Địa Bài 3 lao động và việc làm, Bài 5 nông nghiệp. Ưu tiên số liệu giáo viên năm 2024 trong câu hỏi và lời giải; không tự thay bằng số liệu năm khác, không suy diễn mức tăng 13,8% hoặc hệ số 3,5 lần còn chưa rõ. Hướng dẫn từng bước, không làm hộ' : C.mode==='khtn' ? 'Khoa học tự nhiên 9 (Kết nối tri thức): Vật lí, Hoá học, Sinh học — ôn thi giữa học kì I (công và công suất, khúc xạ ánh sáng, dãy hoạt động hoá học, quy luật Mendel). Hướng dẫn từng bước, không làm hộ' : C.mode==='math' ? 'Toán 9 (chương trình 2018), ôn thi vào 10' : C.mode==='en' ? 'Tiếng Anh 9, ôn thi vào 10 (giải thích bằng tiếng Việt, ví dụ bằng tiếng Anh)' : C.mode==='van' ? 'Ngữ văn 9 (chương trình 2018, bộ sách Kết nối tri thức)' : C.chem ? 'Hoá học lớp 9 (Khoa học tự nhiên 9, chương trình 2018; dùng tên chất theo IUPAC như sách giáo khoa mới, ví dụ ethylic alcohol, acetic acid)' : 'Lập trình Python (Tin học 10)';
+  const subj= C.subj ? C.subj : C.mode==='lsdl' ? 'Lịch sử & Địa lí 9 (Kết nối tri thức), ôn giữa HK I: Sử Bài 2 châu Âu và Mỹ 1918–1945, Bài 3 châu Á 1918–1945; Địa Bài 3 lao động và việc làm, Bài 5 nông nghiệp. Ưu tiên số liệu giáo viên năm 2024 trong câu hỏi và lời giải; không tự thay bằng số liệu năm khác, không suy diễn mức tăng 13,8% hoặc hệ số 3,5 lần còn chưa rõ. Hướng dẫn từng bước, không làm hộ' : C.mode==='khtn' ? 'Khoa học tự nhiên 9 (Kết nối tri thức): Vật lí, Hoá học, Sinh học — ôn thi giữa học kì I (công và công suất, khúc xạ ánh sáng, dãy hoạt động hoá học, quy luật Mendel). Hướng dẫn từng bước, không làm hộ' : C.mode==='math' ? 'Toán 9 (chương trình 2018), ôn thi vào 10' : C.mode==='en' ? 'Tiếng Anh 9, ôn thi vào 10 (giải thích bằng tiếng Việt, ví dụ bằng tiếng Anh)' : C.mode==='van' ? 'Ngữ văn 9 (chương trình 2018, bộ sách Kết nối tri thức)' : C.chem ? 'Hoá học lớp 9 (Khoa học tự nhiên 9, chương trình 2018; dùng tên chất theo IUPAC như sách giáo khoa mới, ví dụ ethylic alcohol, acetic acid)' : 'Lập trình Python (Tin học 10)';
   const base=`Bạn là "Trăn", gia sư ${subj} thân thiện của một học sinh lớp 9–10 ở Việt Nam, đang trò chuyện ngay trong app luyện tập. Xưng "mình", gọi học sinh là "em". Trả lời bằng tiếng Việt, ngắn gọn (khoảng 40–90 từ), dễ hiểu, khích lệ. Không dùng tiêu đề markdown. ${C.chem?'Viết công thức hoá học dạng thường như H2O, CO2. ':''}Chỉ bàn về nội dung học tập; nếu em hỏi chuyện ngoài lề thì vui vẻ kéo về bài.`;
   if(TU.kind==='boss'){
     const draft=($('ed')?.value||'').trim();
