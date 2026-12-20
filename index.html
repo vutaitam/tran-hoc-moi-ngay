@@ -6,7 +6,11 @@
 <title>Trăn — Học mỗi ngày, lớn mỗi ngày</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#4F5BD5">
+<meta name="color-scheme" content="light dark">
+<!-- phông chữ nạp không chặn hiển thị: chữ hệ thống hiện ngay, phông Baloo thay vào khi tải xong -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --bg:#EEF1F8; --surface:#FFFFFF; --ink:#1B2340; --muted:#5E6785; --line:#D7DCEB;
@@ -196,8 +200,10 @@ textarea#ed:focus{outline:none}
 .ub::after{content:""; position:absolute; inset:0; background:radial-gradient(circle at 90% -20%,rgba(255,255,255,.28),transparent 55%); pointer-events:none}
 .node svg{width:32px; height:32px}
 .node.boss svg{width:38px; height:38px}
-.node.cur{animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{50%{outline-offset:8px; outline-color:color-mix(in srgb,var(--uc) 12%,transparent)}}
+/* vòng nhấp nháy bài hiện tại: chỉ animate transform + opacity (chạy trên GPU, không vẽ lại) */
+.node.cur{position:relative}
+.node.cur::after{content:""; position:absolute; inset:-9px; border-radius:50%; border:4px solid var(--uc); opacity:.5; pointer-events:none; animation:ringp 2s ease-in-out infinite}
+@keyframes ringp{0%{transform:scale(.94); opacity:.55}60%,100%{transform:scale(1.2); opacity:0}}
 .review .ri{color:#5A3B00}
 .review .ri svg{width:26px; height:26px}
 
@@ -612,6 +618,53 @@ a.crs-ext{color:inherit; text-decoration:none; border-style:dashed; border-botto
 @keyframes lensIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
 svg.lens{color:var(--ink)}
 svg.lens>*{animation:lensIn .55s ease both}
+/* ===== v2: tài khoản · khóa học thu gọn · công cụ ôn tập · hiệu năng ===== */
+.chip.prof{padding:0; width:42px; height:42px; justify-content:center; flex:none}
+.avt{width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(135deg,var(--primary),#8C5BFF); color:#fff; font-weight:800; font-size:17px; flex:none; box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.avt .ic{width:20px; height:20px}
+.avt.big{width:60px; height:60px; font-size:28px} .avt.big .ic{width:34px; height:34px}
+.cursel{margin-bottom:12px}
+.curbar{display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:var(--surface); border:2px solid var(--line); border-bottom-width:4px; border-radius:16px; padding:8px 12px; transition:border-color .2s, transform .08s}
+.curbar:active{transform:translateY(2px)}
+.cursel.open .curbar{border-color:var(--primary)}
+.curbar .ci{width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background:var(--bg); flex:none; color:var(--ink)}
+.cinfo{flex:1; min-width:0} .cinfo small{display:block; color:var(--muted); font-size:12px; font-weight:700; line-height:1}
+.cinfo b{display:block; font-size:17px; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pbar.mini{height:7px; margin-top:4px}
+.cnum{font-weight:800; font-size:15px; text-align:right; line-height:1.1; flex:none} .cnum small{display:block; font-size:11px; color:var(--muted); font-weight:700}
+.chev{width:9px; height:9px; border-right:3px solid var(--muted); border-bottom:3px solid var(--muted); transform:rotate(45deg); transition:transform .25s; margin:0 4px 4px 2px; flex:none}
+.cursel.open .chev{transform:rotate(-135deg); margin-bottom:-3px}
+.curwrap{display:grid; grid-template-rows:0fr; transition:grid-template-rows .32s cubic-bezier(.3,.9,.4,1)}
+.cursel.open .curwrap{grid-template-rows:1fr}
+.curin{overflow:hidden; min-height:0; visibility:hidden; transition:visibility 0s .32s}
+.cursel.open .curin{visibility:visible; transition-delay:0s; padding-top:10px}
+.tools{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; margin-bottom:14px}
+.tools:not(:has(button)){display:none}
+.tools .review,.tools .flashcard{margin:0; padding:8px 10px; gap:8px; border-radius:14px; border-bottom-width:4px; min-width:0}
+.tools .flashcard{box-shadow:0 4px 0 #3B1F9E}
+.tools .review .ri,.tools .flashcard .fi{width:36px; height:36px; border-radius:11px}
+.tools b{font-size:15px; line-height:1.2} .tools small{display:none}
+.lvcard{padding:6px 12px 8px 4px; margin-bottom:10px}
+.lvm .mascot{width:70px; height:82px}
+.acard{max-width:380px; text-align:left; max-height:92vh; overflow:auto}
+.atabs{display:grid; grid-template-columns:1fr 1fr; gap:6px; background:var(--bg); padding:4px; border-radius:14px}
+.atabs button{border:0; background:transparent; border-radius:11px; padding:8px; font-weight:800; color:var(--muted); transition:background .2s,color .2s}
+.atabs button.on{background:var(--surface); color:var(--primary); box-shadow:0 2px 0 var(--line)}
+.afl{display:grid; gap:4px; font-weight:700; font-size:14px; color:var(--muted)}
+.afl .tin{font-size:17px; padding:11px 14px; color:var(--ink)}
+.achk{display:flex; gap:8px; align-items:flex-start; font-size:14px; font-weight:600}
+.aerr{min-height:1.2em; color:var(--bad); font-weight:700; font-size:14px}
+.anote{margin:0; font-size:13px; color:var(--muted); line-height:1.35}
+.phead{display:flex; gap:12px; align-items:center} .phead b{font-size:20px; display:block; line-height:1.2} .phead small{color:var(--muted); font-size:13px}
+.pstats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.pstats div{background:var(--bg); border-radius:12px; padding:8px 4px; text-align:center} .pstats b{display:block; font-size:15px; line-height:1.15} .pstats small{color:var(--muted); font-size:11.5px; font-weight:700}
+.plist{display:grid; gap:8px} .prow b{font-size:14.5px} .prow small{color:var(--muted); margin-left:6px; font-size:12.5px}
+.pbtns{display:grid; gap:8px} .pbtns .btn{padding:10px 14px; font-size:16px}
+.linkbtn.dang{color:var(--bad)}
+/* hiệu năng: tạm dừng mọi hiệu ứng lặp khi tab bị ẩn */
+html.idle *,html.idle *::before,html.idle *::after{animation-play-state:paused !important}
+.rayz,.chestwrap{will-change:transform}
+.btn,.node,.opt{touch-action:manipulation}
 svg.lens>*:nth-child(n+4){animation-delay:.12s} svg.lens>*:nth-child(n+8){animation-delay:.3s} svg.lens>*:nth-child(n+12){animation-delay:.5s} svg.lens>*:nth-child(n+16){animation-delay:.7s}
 /* ===== đề cương ===== */
 .dcbtn .ri{background:color-mix(in srgb,var(--ok) 18%,var(--surface)); color:var(--ok)}
@@ -3170,6 +3223,7 @@ const inl=s=>C.chem?chem(s):C.plain?esc(s):hl(s);
 /* ---------- icons ---------- */
 const sv=(s,v,b)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${b}</svg>`;
 const I={
+  user:(s=24)=>sv(s,0,'<circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M4 21c.6-4.4 4-6.6 8-6.6s7.4 2.2 8 6.6z" fill="currentColor"/>'),
   coin:(s=20)=>sv(s,0,'<circle cx="12" cy="12.6" r="10.6" fill="#D98E04"/><circle cx="12" cy="11.4" r="10.2" fill="#FFC83D"/><circle cx="12" cy="11.4" r="6.8" fill="#FFD866" stroke="#E9A10B" stroke-width="1.5"/><path d="M12 7.4l1.2 2.5 2.7.4-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.4z" fill="#E9A10B"/><path d="M5.6 7.6a8 8 0 0 1 4.6-4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".75"/>'),
   flame:(s=22,off)=>sv(s,0,`<path d="M12 1.8c1.2 4 6.6 6.2 6.6 12.4a6.6 6.6 0 0 1-13.2 0c0-3.2 1.7-5.3 3.3-6.4 0 2.1 1 3.2 2.1 3.2-1-3.2 0-6.5 1.2-9.2z" fill="${off?'#B8BED3':'#FF8A1F'}"/><path d="M12 11.2c.7 2.1 3.2 3.2 3.2 6.2a3.2 3.2 0 0 1-6.4 0c0-1.7.9-2.8 1.7-3.4 0 1 .5 1.7 1.1 1.7-.4-1.6 0-3.1.4-4.5z" fill="${off?'#DADFEE':'#FFD23F'}"/>`),
   shield:(s=22)=>sv(s,0,'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#5BBBFF" stroke="#1F7FD1" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 7v10M7.7 9.5l8.6 5M16.3 9.5l-8.6 5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>'),
@@ -3317,7 +3371,13 @@ function mascot(mood='happy',look,vb){
 }
 
 /* ---------- state ---------- */
-const KEY='tran-code-v1', GOAL=40, H=3600000;
+/* ---------- tài khoản trên thiết bị: mỗi tài khoản một kho dữ liệu riêng ---------- */
+const BASE_KEY='tran-code-v1', ACC_KEY='tran-acc-v1', GOAL=40, H=3600000;
+let ACC={cur:null,users:{}}; try{ const a=JSON.parse(localStorage.getItem(ACC_KEY)||'null'); if(a&&a.users) ACC=a; }catch(e){}
+const accSave=()=>{ try{ localStorage.setItem(ACC_KEY,JSON.stringify(ACC)); }catch(e){} };
+const keyFor=n=>n?BASE_KEY+':u:'+n:BASE_KEY;
+const KEY= ACC.cur&&ACC.users[ACC.cur] ? keyFor(ACC.cur) : BASE_KEY;
+const curUser= KEY===BASE_KEY ? null : ACC.cur;
 const LV=[0,150,500,1200,2500,5000];
 const LVN=['Trăn con','Trăn tập sự','Trăn chăm chỉ','Trăn thông thái','Trăn Trạng nguyên','Rồng Trăn'];
 const LVD=['','Trăn bắt đầu lớn nhanh!','Trăn ngày càng chăm chỉ!','Trăn mọc sừng rồng!','Trăn có râu rồng oai phong!','Trăn hoá rồng, toả hào quang vàng!'];
@@ -3342,7 +3402,7 @@ try{ const old=JSON.parse(localStorage.getItem(KEY)||'{}');
   if(old.coins==null && old.xp!=null){ old.coins=old.xp; old.total=old.xp; old.todayCoins=old.todayXp||0; }
   Object.assign(S,old); }catch(e){}
 S.eq=Object.assign({skin:'indigo',hat:null,glasses:null,neck:null},S.eq||{}); S.days=S.days||[];
-const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
+const save=()=>{ if(window.__noSave) return; try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
 S.flash=S.flash||{}; if(S.lvSeen==null) S.lvSeen=levelOf(S.total||0);
 const COURSES={
   ls2:{id:'ls2',n:'Lịch sử & Địa lí 9',lb:'Sử Địa · cuối kì I',s:'Ôn thi cuối kì I',units:LSDL_CK,chem:false,plain:true,mode:'lsdl',pfx:'ls2:',ic:'book',cdh:'Cuối học kì I · Năm học 2026–2027',cds:'THCS Giảng Võ · Sử Bài 6, 7; Địa Bài 10, 12. Đề 60 phút, 100% trắc nghiệm. Mỗi chủ đề có thẻ nhớ, mẹo nhớ nhanh và bài luyện nhiều dạng; học lần lượt từ trên xuống.',note:'Soạn theo hướng dẫn ôn tập cuối HK I của trường, nội dung bám sách Kết nối tri thức. Số liệu và tên địa danh nên đối chiếu thêm với sách giáo khoa và vở ghi. Đề thử do app biên soạn, tự canh 60 phút; app chữa và lặp câu sai để học, không chấm theo thang điểm thi chính thức.',greet:'Ôn Sử và Địa cho kì thi cuối kì nào!',sub:'Mốc lịch sử, bản đồ giao thông và vùng núi phía Bắc · cuối HK I.',dcv:'LSDL_DC2',dct:'Đề cương cuối HK I · Lịch sử & Địa lí 9',dci:'THCS Giảng Võ · 2026–2027. Thời gian 60 phút, 100% trắc nghiệm (chọn đáp án đúng và đúng/sai). Phạm vi: Sử Bài 6, 7; Địa Bài 10, 12.',dcn:'Thẻ nhớ đầu mỗi chủ đề nhắc lại mốc và số liệu trọng tâm; các bài luyện có phần giải thích.',subj:'Lịch sử & Địa lí 9 (Kết nối tri thức), ôn cuối HK I: Sử Bài 6 hoạt động của Nguyễn Ái Quốc và sự thành lập Đảng Cộng sản Việt Nam (1918–1930), Bài 7 phong trào cách mạng Việt Nam 1930–1939; Địa Bài 10 dịch vụ, Bài 12 vùng Trung du và miền núi phía Bắc. Hướng dẫn từng bước, không làm hộ'},
@@ -3475,12 +3535,102 @@ function burst(el,n=14){
 /* ---------- home: learn / quests / shop ---------- */
 let tab='learn', SH={cat:'chest',sel:null};
 function cheapest(){ let m=120; for(const c of ['hat','glasses','neck']) ITEMS[c].forEach(([id,,p,ex])=>{ if(!ex&&!owns(c,id)) m=Math.min(m,p); }); Object.entries(SKINS).forEach(([id,s])=>{ if(!s.ex&&!owns('skin',id)) m=Math.min(m,s.p); }); Object.entries(THEMES).forEach(([id,t])=>{ if(!owns('theme',id)) m=Math.min(m,t.p); }); return m; }
+/* ---------- đăng nhập, hồ sơ, sao lưu ---------- */
+const cleanName=s=>String(s||'').trim().replace(/\s+/g,' ');
+const hashPin=async(name,pin,salt,scheme)=>{
+  const s=salt+'|'+name+'|'+pin;
+  if(scheme!=='fnv'){ try{ if(window.crypto&&crypto.subtle){ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)); return 'sha:'+[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); } }catch(e){} }
+  let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return 'fnv:'+(h>>>0).toString(16);
+};
+const userName=()=> curUser&&ACC.users[curUser] ? ACC.users[curUser].name : '';
+const avatarHTML=(n,big)=>`<span class="avt${big?' big':''}" aria-hidden="true">${n?esc(n.trim().charAt(0).toUpperCase()):I.user(big?34:20)}</span>`;
+function modalShell(inner,cls=''){
+  document.querySelector('.modal.auth')?.remove();
+  const m=document.createElement('div'); m.className='modal auth'; m.innerHTML=`<div class="mcard acard ${cls}" role="dialog" aria-modal="true">${inner}</div>`;
+  m.addEventListener('pointerdown',e=>{ if(e.target===m) m.remove(); });
+  document.body.appendChild(m); return m;
+}
+const reloadClean=()=>{ window.__noSave=true; location.reload(); };
+function openAuth(mode='in'){
+  const hasGuest=!!localStorage.getItem(BASE_KEY), up=mode==='up';
+  const m=modalShell(`<div class="atabs"><button data-m="in" class="${up?'':'on'}">Đăng nhập</button><button data-m="up" class="${up?'on':''}">Tạo tài khoản</button></div>
+    <label class="afl">Tên tài khoản<input id="aName" class="tin ct" autocomplete="username" maxlength="24" placeholder="ví dụ: minh_anh"></label>
+    <label class="afl">Mã PIN (ít nhất 4 ký tự)<input id="aPin" class="tin ct" type="password" autocomplete="${up?'new-password':'current-password'}" maxlength="32"></label>
+    ${up?`<label class="achk"><input type="checkbox" id="aMig" ${hasGuest?'checked':'disabled'}> Chuyển tiến độ đang có trên máy này vào tài khoản mới</label>`:''}
+    <div class="aerr" id="aErr" role="alert"></div>
+    <button class="btn" id="aGo">${up?'Tạo tài khoản':'Đăng nhập'}</button>
+    <p class="anote">Tài khoản được lưu ngay trên thiết bị này, mỗi tài khoản có tiến độ riêng. Muốn học tiếp trên máy khác, dùng "Sao lưu tiến độ" trong hồ sơ.</p>
+    <button class="linkbtn" id="aX">Đóng</button>`);
+  m.querySelectorAll('.atabs button').forEach(b=>b.onclick=()=>openAuth(b.dataset.m));
+  m.querySelector('#aX').onclick=()=>m.remove();
+  const err=t=>{ m.querySelector('#aErr').textContent=t; buzz&&buzz(20); };
+  const go=async()=>{
+    const name=cleanName(m.querySelector('#aName').value), pin=m.querySelector('#aPin').value, key=name.toLowerCase();
+    if(name.length<2||name.length>24||!/^[\p{L}\p{N} _.\-]+$/u.test(name)) return err('Tên dài 2–24 ký tự, chỉ gồm chữ, số, dấu cách, gạch dưới, gạch ngang hoặc dấu chấm.');
+    if(pin.length<4) return err('Mã PIN cần ít nhất 4 ký tự.');
+    const btn=m.querySelector('#aGo'); btn.disabled=true;
+    try{
+      if(!up){
+        const u=ACC.users[key]; if(!u){ btn.disabled=false; return err('Chưa có tài khoản này. Chọn "Tạo tài khoản" nhé.'); }
+        const h=await hashPin(name,pin,u.salt,u.hash.startsWith('fnv:')?'fnv':'sha');
+        if(h!==u.hash){ btn.disabled=false; return err('Sai mã PIN, thử lại nhé.'); }
+      } else {
+        if(ACC.users[key]){ btn.disabled=false; return err('Tên này đã có người dùng trên máy. Hãy đăng nhập hoặc chọn tên khác.'); }
+        const salt=Math.random().toString(36).slice(2)+Date.now().toString(36);
+        ACC.users[key]={name,salt,hash:await hashPin(name,pin,salt),created:Date.now()};
+        if(m.querySelector('#aMig')?.checked){ try{ const g=localStorage.getItem(BASE_KEY); if(g) localStorage.setItem(keyFor(key),g); }catch(e){} }
+      }
+      save(); ACC.cur=key; accSave(); try{ navigator.storage?.persist?.(); }catch(e){}
+      reloadClean();
+    }catch(e){ btn.disabled=false; err('Có lỗi khi lưu tài khoản, thử lại nhé.'); }
+  };
+  m.querySelector('#aGo').onclick=go;
+  m.querySelectorAll('input.tin').forEach(i=>i.onkeydown=e=>{ if(e.key==='Enter') go(); });
+  setTimeout(()=>m.querySelector('#aName').focus(),50);
+}
+function exportData(){
+  save();
+  const data={app:'tran',v:1,user:userName()||'khách',at:new Date().toISOString(),data:S};
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+  a.download='tran-tien-do-'+(curUser||'khach')+'-'+today()+'.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  toast('Đã tạo file sao lưu tiến độ','check');
+}
+function importData(file){
+  const fr=new FileReader();
+  fr.onload=()=>{ try{ const o=JSON.parse(fr.result); if(!(o&&o.app==='tran'&&o.data&&typeof o.data==='object'&&o.data.done)) throw 0;
+      if(!confirm('Thay toàn bộ tiến độ hiện tại bằng bản sao lưu'+(o.user?' của "'+o.user+'"':'')+'?')) return;
+      localStorage.setItem(KEY,JSON.stringify(o.data)); reloadClean();
+    }catch(e){ toast('File này không phải bản sao lưu của Trăn','lock'); } };
+  fr.readAsText(file);
+}
+function openProfile(){
+  const nm=userName(), lv=levelOf(S.total), rows=Object.values(COURSES).map(c=>[c,lessonsDone(c),lessonsTotal(c)]).filter(r=>r[1]>0);
+  const prog=rows.length?rows.map(([c,d,t])=>{ const p=Math.round(100*d/t); return `<div class="prow"><div><b>${esc(c.lb||c.n)}</b><small>${d}/${t} bài · ${p}%</small></div><div class="pbar mini${p>=100?' done':''}"><i style="width:${p}%"></i></div></div>`; }).join(''):'<p class="anote">Chưa học bài nào. Bắt đầu một bài để tiến độ hiện ở đây.</p>';
+  const m=modalShell(`<div class="phead">${avatarHTML(nm,true)}<div><b>${nm?esc(nm):'Khách'}</b><small>${nm?'Đã đăng nhập · dữ liệu lưu trên máy này':'Chưa đăng nhập · tiến độ vẫn được lưu trên máy này'}</small></div></div>
+    <div class="pstats"><div><b>${LVN[lv]}</b><small>Cấp ${lv+1}</small></div><div><b>${S.total}</b><small>Kinh nghiệm</small></div><div><b>${streakNow()}</b><small>Ngày liên tiếp</small></div></div>
+    <div class="plist">${prog}</div>
+    <div class="pbtns">${nm?'':'<button class="btn" id="pIn">Đăng nhập</button><button class="btn ghost" id="pUp">Tạo tài khoản</button>'}
+      <button class="btn ghost" id="pEx">Sao lưu tiến độ</button><button class="btn ghost" id="pIm">Khôi phục từ file</button>
+      ${nm?'<button class="btn ghost" id="pOut">Đăng xuất</button><button class="linkbtn dang" id="pDel">Xoá tài khoản này</button>':''}
+      <input type="file" id="pFile" accept="application/json,.json" hidden></div>
+    <button class="linkbtn" id="pX">Đóng</button>`,'pcard');
+  const on=(id,f)=>{ const e=m.querySelector('#'+id); e&&(e.onclick=f); };
+  on('pX',()=>m.remove()); on('pIn',()=>openAuth('in')); on('pUp',()=>openAuth('up')); on('pEx',exportData);
+  on('pIm',()=>m.querySelector('#pFile').click()); m.querySelector('#pFile').onchange=e=>{ if(e.target.files[0]) importData(e.target.files[0]); };
+  on('pOut',()=>{ save(); ACC.cur=null; accSave(); reloadClean(); });
+  on('pDel',()=>{ if(confirm('Xoá tài khoản "'+nm+'" và toàn bộ tiến độ của tài khoản này trên máy? Không thể hoàn tác.')){ delete ACC.users[curUser]; try{ localStorage.removeItem(KEY); }catch(e){} ACC.cur=null; accSave(); reloadClean(); } });
+}
+addEventListener('pagehide',()=>{ try{ save(); }catch(e){} });
+document.addEventListener('visibilitychange',()=>{ document.documentElement.classList.toggle('idle',document.hidden); if(document.hidden){ try{ save(); }catch(e){} } });
+if(curUser){ try{ navigator.storage?.persist?.(); }catch(e){} }
+
 function home(t){
   if(t) tab=t; screen='home'; applyTheme();
   if(S.pendingLv!=null){ const v=S.pendingLv; S.pendingLv=null; save(); setTimeout(()=>levelUp(v),500); }
   const st=streakNow(), tc=todayCoins();
   app.innerHTML=`<div class="screen home">
     <header class="hud">
+      <button class="chip prof" id="prof" aria-label="${userName()?'Hồ sơ của '+esc(userName()):'Đăng nhập hoặc hồ sơ'}" title="${userName()?esc(userName()):'Đăng nhập / hồ sơ'}">${avatarHTML(userName())}</button>
       <div class="chip fire" title="Chuỗi ngày học liên tiếp">${I.flame(24,!st)} <b style="color:${st?'#F07A1A':'var(--muted)'}">${st}</b></div>
       <div class="chip coin" title="Vàng">${I.coin(24)} <b>${S.coins}</b></div>
       <div class="ring" style="--p:${Math.min(1,tc/GOAL)}" title="Mục tiêu hôm nay: ${GOAL} vàng"><span>${Math.min(tc,999)}/${GOAL}</span></div>
@@ -3492,6 +3642,7 @@ function home(t){
       <button class="tabb${tab==='quests'?' on':''}" data-t="quests">${I.target(26)}Nhiệm vụ${S.spinDate!==today()&&tab!=='quests'?'<span class="dot"></span>':''}</button>
       <button class="tabb${tab==='shop'?' on':''}" data-t="shop">${I.bag(26)}Cửa hàng${S.coins>=cheapest()&&tab!=='shop'?'<span class="dot"></span>':''}</button>
     </nav></div>`;
+  $('prof').onclick=()=>{ tone('tap'); openProfile(); };
   $('snd').onclick=()=>{ S.sound=!S.sound; save(); $('snd').innerHTML=I.sound(24,S.sound); tone('tap'); };
   app.querySelectorAll('.tabb').forEach(b=>b.onclick=()=>{ if(b.dataset.t!==tab){ tone('tap'); home(b.dataset.t); } });
   if(tab==='learn') wireLearn(); else if(tab==='shop') wireShop();
@@ -3522,20 +3673,23 @@ function learnView(){
     units+=`<section class="unit${u.free?' free':''}" style="--uc:${u.c}"><div class="ub"><span class="gl" aria-hidden="true">${esc(u.gl||(C.gl&&C.gl[ui])||'')}</span><small>${u.free?'Chuyên đề':'Chặng '+(ui+1)}</small><h2>${esc(u.t)}</h2><p>${tx(u.s)}</p></div><div class="path">${nodes}</div></section>`;
   });
   const crd=(c,nm)=>`<button class="crs${c===C?' on':''}" data-c="${c.id}" title="${esc(c.n+' · '+c.s)}"><span class="ci">${I[c.ic](30)}</span><span><b>${nm}</b><small>${lessonsDone(c)}/${lessonsTotal(c)} bài</small></span></button>`;
-  const sw=`<div class="cgrp"><div class="cgh">Học trên lớp</div><div class="courses">${Object.values(COURSES).filter(c=>!c.g10).map(c=>crd(c,c.lb||c.n)).join('')}</div></div>`
+  const swBody=`<div class="cgrp"><div class="cgh">Học trên lớp</div><div class="courses">${Object.values(COURSES).filter(c=>!c.g10).map(c=>crd(c,c.lb||c.n)).join('')}</div></div>`
     +`<div class="cgrp g10"><div class="cgh">${I.exam(18)} Ôn thi vào 10</div><div class="courses">${Object.values(COURSES).filter(c=>c.g10).map(c=>crd(c,c.s)).join('')}<a class="crs crs-ext" href="chuyen-tin/bai-giang/index.html" title="Ôn chuyên Tin vào 10 · bài giảng và đề thi"><span class="ci">${I.term(30)}</span><span><b>Chuyên Tin</b><small>Bài giảng · đề</small></span></a></div></div>`;
+  const cDone=lessonsDone(), cTot=lessonsTotal(C), cPct=cTot?Math.round(100*cDone/cTot):0, swOpen=!!S.swOpen;
+  const swWrap=`<section class="cursel${swOpen?' open':''}"><button class="curbar" id="swTog" aria-expanded="${swOpen}" aria-controls="swBody"><span class="ci">${I[C.ic]?I[C.ic](30):''}</span><span class="cinfo"><small>Đang học</small><b>${esc(C.lb||C.n)}</b><span class="pbar mini${cPct>=100?' done':''}"><i style="width:${cPct}%"></i></span></span><span class="cnum">${cDone}/${cTot}<small>bài</small></span><span class="chev" aria-hidden="true"></span></button><div class="curwrap" id="swBody"><div class="curin">${swBody}</div></div></section>`;
   const hbc= C.mode==='van' ? `<button class="hbcard" id="openHB"><span class="ci">${I.book(30)}</span><span><b>Sổ tay lí thuyết Ngữ văn</b><small>${HANDBOOK.length} chuyên đề: sơ đồ, bảng, công thức trả lời</small></span></button>` : '';
   const lv=levelOf(S.total), nx=LV[lv+1], pct= nx ? Math.round(100*(S.total-LV[lv])/(nx-LV[lv])) : 100;
   const fb=lessonsDone()>=2 ? `<button class="flashcard" id="flash"><span class="fi">${I.bolt(30)}</span><span><b>Tia chớp 60 giây</b><small>Trả lời thật nhanh, sai bị trừ 3 giây · Kỷ lục ${S.flash[C.id]||0}</small></span></button>` : '';
   const hasDC=['hk','ls','hk2','ls2'].includes(C.id);
   const dcb= hasDC ? `<button class="review dcbtn" id="openDC"><span class="ri">${I.book(26)}</span><span><b>Đề cương & đáp án lí thuyết</b><small>Trả lời đủ các câu hỏi lí thuyết trong hướng dẫn ôn tập ${C.id==='hk2'||C.id==='ls2'?'cuối':'giữa'} HK I</small></span></button>` : '';
   const kis= hasDC ? `<div class="kis"><b>Các kì ôn tập tiếp theo</b>${['Giữa học kì II','Cuối học kì II'].map(k=>`<div class="ki">${I.lock(20)}<span>${k}<small>Gửi ảnh đề cương khi có để Trăn tạo phần ôn</small></span></div>`).join('')}</div>` : '';
-  return `${sw}${dcb}${C.id==='on10'?hbc:''}<div class="lvcard"><div class="lvm">${mascot(tc>=GOAL?'joy':'happy')}</div><div class="lvb"><div class="lvt"><span class="lvchip">Cấp ${lv+1}</span><b>${LVN[lv]}</b></div><div class="pbar lvbar"><i style="width:${pct}%"></i></div><small>${nx?`${S.total}/${nx} kinh nghiệm · còn ${nx-S.total} để lên cấp`:'Cấp tối đa: Rồng Trăn!'}</small><div class="lvg">${esc(greet)} <span>${esc(sub)}</span></div></div></div>${fb}
-    ${anyDone?`<button class="review${d?' due':''}" id="review"><span class="ri">${I.loop(26)}</span><span><b>${d?'Ôn tập':'Luyện trộn'}</b><small>${d?`${Math.min(d,8)} câu sắp quên, ôn ngay cho nhớ lâu`:'8 câu ngẫu nhiên từ các bài đã học'}</small></span></button>`:''}
+  return `${swWrap}${C.id==='on10'?hbc:''}<div class="lvcard"><div class="lvm">${mascot(tc>=GOAL?'joy':'happy')}</div><div class="lvb"><div class="lvt"><span class="lvchip">Cấp ${lv+1}</span><b>${LVN[lv]}</b></div><div class="pbar lvbar"><i style="width:${pct}%"></i></div><small>${nx?`${S.total}/${nx} kinh nghiệm · còn ${nx-S.total} để lên cấp`:'Cấp tối đa: Rồng Trăn!'}</small><div class="lvg">${esc(greet)} <span>${esc(sub)}</span></div></div></div><div class="tools">${dcb}${fb}
+    ${anyDone?`<button class="review${d?' due':''}" id="review"><span class="ri">${I.loop(26)}</span><span><b>${d?'Ôn tập':'Luyện trộn'}</b><small>${d?`${Math.min(d,8)} câu sắp quên, ôn ngay cho nhớ lâu`:'8 câu ngẫu nhiên từ các bài đã học'}</small></span></button>`:''}</div>
     ${C.id==='van'?hbc:''}${units}${kis}<p class="note">${esc(C.note)}</p>`;
 }
 function wireLearn(){
-  app.querySelectorAll('.crs[data-c]').forEach(b=>b.onclick=()=>{ if(b.dataset.c===C.id) return; C=COURSES[b.dataset.c]; S.course=C.id; save(); tone('tap'); home('learn'); });
+  $('swTog')&&($('swTog').onclick=()=>{ S.swOpen=!S.swOpen; save(); tone('tap'); document.querySelector('.cursel').classList.toggle('open',S.swOpen); $('swTog').setAttribute('aria-expanded',String(S.swOpen)); });
+  app.querySelectorAll('.crs[data-c]').forEach(b=>b.onclick=()=>{ if(b.dataset.c===C.id){ S.swOpen=false; save(); home('learn'); return; } C=COURSES[b.dataset.c]; S.course=C.id; S.swOpen=false; save(); tone('tap'); home('learn'); });
   $('review')&&($('review').onclick=startReview);
   $('openHB')&&($('openHB').onclick=()=>{ tone('tap'); openHB(); });
   $('flash')&&($('flash').onclick=()=>{ tone('tap'); startFlash(); });

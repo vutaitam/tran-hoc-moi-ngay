@@ -18,3 +18,10 @@
 
 Tiến độ lưu trong trình duyệt (localStorage). Gia sư AI chỉ chạy khi mở trong claude.ai.
 `nguon/` chứa đề cương ôn tập dùng để soạn khóa Lịch sử & Địa lí.
+
+## Tài khoản & lưu tiến độ
+
+- Nút hồ sơ ở đầu trang: tạo tài khoản bằng tên + mã PIN, mỗi tài khoản có tiến độ riêng (lưu trên trình duyệt của thiết bị).
+- Chuyển máy: Hồ sơ → Sao lưu tiến độ (file JSON) → Khôi phục ở máy mới.
+- Khóa học ở trang Học được thu gọn thành một thanh có thanh tiến độ; bấm để mở/đóng.
+
