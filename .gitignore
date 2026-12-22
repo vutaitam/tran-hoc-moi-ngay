@@ -1,0 +1,5 @@
+# tệp hệ thống / trình soạn thảo
+Thumbs.db
+.DS_Store
+.vscode/
+*.log
