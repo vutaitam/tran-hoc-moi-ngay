@@ -7,7 +7,7 @@
 
 | Khóa | Nội dung |
 |---|---|
-| Lịch sử & Địa lí 9 · cuối HK I | Sử Bài 6, 7; Địa Bài 10, 12; thẻ nhớ, mẹo nhớ nhanh, bài luyện nhiều dạng, đề cương hỏi–đáp, 6 đề thử (4 đề 40 câu Sử + Địa, 2 đề riêng từng môn), có diễn biến và ý nghĩa |
+| Lịch sử & Địa lí 9 · cuối HK I | Sử Bài 6, 7; Địa Bài 10, 12 (theo đúng đề cương của cô, đủ số liệu); thẻ nhớ, mẹo nhớ nhanh, bài luyện nhiều dạng, đề cương hỏi–đáp, 6 đề thử (4 đề 40 câu Sử + Địa, 2 đề riêng từng môn), có diễn biến và ý nghĩa |
 | KHTN 9 · cuối HK I | Lí Bài 8 (Thấu kính, có hình tia sáng), Hoá Bài 20 (hợp kim, gang, thép), Sinh Bài 38 (nucleic acid, gene); bài toán đổi số mỗi lần; 5 đề thử |
 | Lịch sử & Địa lí 9 · giữa HK I | Sử Bài 2, 3; Địa Bài 3, 5; thẻ nhớ, đề cương hỏi–đáp, 2 đề thử 40 câu |
 | KHTN 9 · giữa HK I | Bài 4, 5, 19, 37 |
