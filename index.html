@@ -2933,25 +2933,131 @@ P('Ghép thế mạnh với điều kiện thuận lợi',[['Thuỷ điện','S�
 ])
 ]});
 
-/* ---------------- ĐỀ THỬ ---------------- */
+/* ---------------- LUYỆN KHÓ: đáp án nhiễu rất gần đáp án đúng; đề thử chỉ lấy câu từ các bài này ---------------- */
+const HARD=(h,qs)=>({...L(h,'Thử thách: các đáp án rất gần nhau (sát số liệu, mốc thời gian, tiểu vùng, nhân tố). Đọc kĩ từng chữ, không đoán theo cảm giác.',qs,'Thử thách'),hard:1});
+LS[0].lessons.push(
+HARD('Luyện khó Bài 6 (phần 1): mốc và nơi chốn',[
+M('Nguyễn Ái Quốc gửi Bản yêu sách của nhân dân An Nam tới Hội nghị Véc-xây vào',['tháng 6/1919','tháng 6/1920','tháng 7/1919','tháng 12/1919'],'Tháng 6/1919 (ngày 18/6/1919).'),
+M('Nguyễn Ái Quốc đọc Sơ thảo lần thứ nhất những Luận cương của Lê-nin về vấn đề dân tộc và thuộc địa vào',['tháng 7/1920','tháng 12/1920','tháng 7/1919','tháng 6/1921'],'7/1920 đọc Luận cương; 12/1920 mới dự Đại hội Tua.'),
+M('Tại Đại hội Tua (12/1920), Nguyễn Ái Quốc',['bỏ phiếu tán thành gia nhập Quốc tế thứ ba và tham gia sáng lập Đảng Cộng sản Pháp','bỏ phiếu ở lại Quốc tế thứ hai và giữ tên Đảng Xã hội Pháp','tham gia sáng lập Đảng Cộng sản Liên Xô','thành lập Hội Liên hiệp các dân tộc thuộc địa'],'Tán thành Quốc tế thứ ba, sáng lập Đảng Cộng sản Pháp.'),
+M('Báo Người cùng khổ do Nguyễn Ái Quốc sáng lập ra đời năm',['1922','1921','1923','1925'],'1921 là năm lập Hội Liên hiệp các dân tộc thuộc địa; báo ra đời năm 1922.'),
+M('Hội Việt Nam Cách mạng Thanh niên được thành lập',['tháng 6/1925 ở Quảng Châu','tháng 11/1924 ở Quảng Châu','tháng 6/1925 ở Hương Cảng','tháng 6/1925 ở Pa-ri'],'Nguyễn Ái Quốc đến Quảng Châu 11/1924; Hội thành lập 6/1925.'),
+M('Hoạt động nào sau đây của Nguyễn Ái Quốc diễn ra tại Liên Xô?',['dự Đại hội V Quốc tế Cộng sản (1924)','dự Đại hội Tua (1920)','lập Hội Liên hiệp các dân tộc thuộc địa (1921)','mở lớp huấn luyện cán bộ (1925–1927)'],'1923–1924 Người ở Liên Xô và dự Đại hội V Quốc tế Cộng sản.'),
+TF('Về hoạt động của Nguyễn Ái Quốc (1919–1925):',[['Năm 1919 gửi Bản yêu sách tới Hội nghị Véc-xây.',true],['Đại hội Tua họp tháng 12/1920.',true],['Báo Người cùng khổ ra đời năm 1921.',false],['Hội Việt Nam Cách mạng Thanh niên thành lập ở Pa-ri.',false]],'Báo ra đời 1922; Hội thành lập ở Quảng Châu.')
+]),
+HARD('Luyện khó Bài 6 (phần 2): thành lập Đảng',[
+M('Thứ tự đúng của ba tổ chức cộng sản năm 1929 là',['Đông Dương Cộng sản Đảng (6) – An Nam Cộng sản Đảng (8) – Đông Dương Cộng sản Liên đoàn (9)','An Nam Cộng sản Đảng (6) – Đông Dương Cộng sản Đảng (8) – Đông Dương Cộng sản Liên đoàn (9)','Đông Dương Cộng sản Liên đoàn (6) – Đông Dương Cộng sản Đảng (8) – An Nam Cộng sản Đảng (9)','Đông Dương Cộng sản Đảng (6) – Đông Dương Cộng sản Liên đoàn (8) – An Nam Cộng sản Đảng (9)'],'6/1929 Bắc Kỳ; 8/1929 Nam Kỳ; 9/1929 Trung Kỳ.'),
+M('Hội nghị hợp nhất các tổ chức cộng sản họp',['từ 6/1 đến 7/2/1930 tại Hương Cảng','từ 3/2 đến 7/2/1930 tại Hương Cảng','từ 6/1 đến 7/2/1930 tại Quảng Châu','từ 6/1 đến 7/2/1931 tại Hương Cảng'],'Ngày 3/2/1930 là ngày kỉ niệm thành lập Đảng, không phải ngày khai mạc.'),
+M('Ngày 3/2/1930 được lấy làm',['ngày kỉ niệm thành lập Đảng','ngày bế mạc Hội nghị hợp nhất','ngày thành lập Hội Việt Nam Cách mạng Thanh niên','ngày Đảng đổi tên thành Đảng Cộng sản Đông Dương'],'Ngày kỉ niệm thành lập Đảng.'),
+M('Tổng Bí thư đầu tiên và thời điểm Đảng đổi tên thành Đảng Cộng sản Đông Dương là',['Trần Phú, tháng 10/1930','Trần Phú, tháng 2/1930','Nguyễn Ái Quốc, tháng 10/1930','Lê Hồng Phong, tháng 10/1930'],'Hội nghị Ban Chấp hành Trung ương tháng 10/1930.'),
+M('Đường Kách mệnh (1927) là',['tập hợp các bài giảng tại lớp huấn luyện ở Quảng Châu','tập hợp các bài báo đăng trên báo Người cùng khổ','văn kiện thông qua tại Hội nghị hợp nhất','bản yêu sách gửi Hội nghị Véc-xây'],'Đường Kách mệnh in từ các bài giảng cho cán bộ ở Quảng Châu.'),
+M('Ý nghĩa quan trọng nhất của việc thành lập Đảng Cộng sản Việt Nam là',['chấm dứt khủng hoảng về đường lối và giai cấp lãnh đạo cách mạng','mở đầu cuộc đấu tranh chống thực dân Pháp','giành độc lập hoàn toàn cho dân tộc','hoàn thành nhiệm vụ cách mạng tư sản dân quyền'],'Đảng ra đời chấm dứt khủng hoảng đường lối; chưa giành độc lập.'),
+TF('Về ba tổ chức cộng sản năm 1929:',[['Đông Dương Cộng sản Đảng ra đời ở Bắc Kỳ vào tháng 6/1929.',true],['An Nam Cộng sản Đảng ra đời ở Nam Kỳ vào tháng 8/1929.',true],['Đông Dương Cộng sản Liên đoàn ra đời ở Bắc Kỳ vào tháng 9/1929.',false],['Ba tổ chức phối hợp chặt chẽ nên không cần hợp nhất.',false]],'Liên đoàn ra đời ở Trung Kỳ; ba tổ chức hoạt động riêng rẽ nên cần hợp nhất.'),
+TF('Về Hội nghị hợp nhất và Cương lĩnh chính trị đầu tiên:',[['Do Nguyễn Ái Quốc chủ trì.',true],['Họp tại Hương Cảng, từ 6/1 đến 7/2/1930.',true],['Thông qua Luận cương chính trị.',false],['Ngày 3/2/1930 được lấy làm ngày kỉ niệm thành lập Đảng.',true]],'Luận cương chính trị được thông qua tháng 10/1930; hội nghị thông qua Chánh cương, Sách lược, Điều lệ vắn tắt.')
+])
+);
+LS[1].lessons.push(
+HARD('Luyện khó Bài 7 (phần 1): phong trào 1930–1931',[
+M('Công nhân đồn điền cao su Phú Riềng đình công vào',['tháng 2/1930','tháng 5/1930','tháng 9/1930','tháng 2/1931'],'Đầu năm 1930; tháng 5/1930 là mít tinh 1/5.'),
+M('Cuộc biểu tình của nông dân Hưng Nguyên (Nghệ An) kéo về thị xã Vinh diễn ra ngày',['12/9/1930','1/5/1930','12/10/1930','12/9/1931'],'12/9/1930, bị Pháp cho máy bay ném bom.'),
+M('Phong trào cách mạng 1930–1931 đạt đỉnh cao',['vào tháng 9 và 10/1930, ở Nghệ An và Hà Tĩnh','vào tháng 5/1930, ở Nghệ An và Hà Tĩnh','vào tháng 9 và 10/1930, ở Sài Gòn và Chợ Lớn','vào tháng 9 và 10/1931, ở Nghệ An và Hà Tĩnh'],'Đỉnh cao tháng 9–10/1930 ở Nghệ – Tĩnh.'),
+M('Biện pháp nào sau đây do chính quyền Xô viết Nghệ – Tĩnh thực hiện?',['chia ruộng đất công, giảm tô, xoá nợ','chia toàn bộ ruộng đất của địa chủ, bỏ mọi thuế','tăng tô, xoá nợ','chia ruộng đất công, tăng thuế'],'Chia ruộng đất công, giảm tô, xoá nợ, bỏ thuế vô lí, lập tự vệ đỏ.'),
+M('Sau khi bị Pháp khủng bố, phong trào 1930–1931',['tạm lắng xuống vào giữa năm 1931','chấm dứt hoàn toàn vào cuối năm 1930','giành thắng lợi hoàn toàn','chuyển thành chiến tranh du kích'],'Tạm lắng giữa 1931, lực lượng cách mạng được rèn luyện.'),
+M('Phong trào 1930–1931 và phong trào 1936–1939 lần lượt được coi là',['cuộc tập dượt lần thứ nhất và lần thứ hai cho Cách mạng tháng Tám','cuộc tập dượt lần thứ hai và lần thứ nhất cho Cách mạng tháng Tám','hai cuộc tập dượt lần thứ nhất','hai cuộc tổng khởi nghĩa'],'1930–1931 là tập dượt đầu tiên; 1936–1939 là tập dượt thứ hai.'),
+TF('Về diễn biến phong trào 1930–1931:',[['Phú Riềng đình công vào tháng 2/1930.',true],['Phong trào đạt đỉnh cao vào tháng 9 và 10/1930.',true],['Xô viết ra đời ở nhiều làng xã Nam Kỳ.',false],['Đoàn biểu tình Hưng Nguyên bị máy bay Pháp ném bom.',true]],'Xô viết ra đời ở Nghệ An, Hà Tĩnh.')
+]),
+HARD('Luyện khó Bài 7 (phần 2): phong trào 1936–1939 và so sánh',[
+M('Đại hội VII Quốc tế Cộng sản chủ trương lập Mặt trận nhân dân chống phát xít vào',['tháng 7/1935','tháng 7/1936','tháng 1/1935','tháng 7/1939'],'7/1935; Mặt trận Nhân dân Pháp lên cầm quyền năm 1936.'),
+M('Phong trào đón phái viên Gô-đa diễn ra vào năm',['1937','1936','1938','1939'],'Đông Dương Đại hội 1936; đón Gô-đa 1937.'),
+M('Cuộc mít tinh lớn nhân ngày Quốc tế Lao động 1/5/1938 diễn ra ở',['Hà Nội','Sài Gòn','Hải Phòng','Vinh'],'Mít tinh hàng chục nghìn người ở Hà Nội.'),
+M('Kẻ thù trước mắt của cách mạng Đông Dương giai đoạn 1936–1939 là',['bọn phản động thuộc địa và tay sai','toàn bộ thực dân Pháp và phong kiến','đế quốc Pháp và địa chủ phong kiến','phát xít Nhật'],'Đảng xác định bọn phản động thuộc địa và tay sai.'),
+M('Phong trào công khai 1936–1939 chấm dứt khi',['Chiến tranh thế giới thứ hai bùng nổ (9/1939)','Chiến tranh thế giới thứ nhất kết thúc','Nhật vào Đông Dương (9/1940)','Mặt trận Nhân dân Pháp lên cầm quyền (1936)'],'Chiến tranh thế giới thứ hai bùng nổ, Pháp đàn áp.'),
+M('Điểm khác nhau cơ bản về hình thức đấu tranh của hai phong trào là',['1930–1931 quyết liệt, chủ yếu bí mật; 1936–1939 công khai, hợp pháp kết hợp bí mật','1930–1931 công khai, hợp pháp; 1936–1939 chủ yếu bí mật','cả hai chủ yếu hợp pháp','cả hai chủ yếu khởi nghĩa vũ trang'],'Phù hợp từng hoàn cảnh lịch sử.'),
+M('Lực lượng tham gia chủ yếu của hai phong trào là',['1930–1931: công nhân, nông dân; 1936–1939: nhiều tầng lớp','1930–1931: nhiều tầng lớp; 1936–1939: công nhân, nông dân','cả hai chỉ có công nhân','cả hai chỉ có nông dân'],'1936–1939 tập hợp rộng rãi nhiều tầng lớp trong Mặt trận Dân chủ.'),
+TF('Về phong trào 1936–1939:',[['Đại hội VII Quốc tế Cộng sản (7/1935) chủ trương lập Mặt trận nhân dân chống phát xít.',true],['Phong trào đón Gô-đa diễn ra năm 1937.',true],['Hình thức đấu tranh chủ yếu là khởi nghĩa vũ trang.',false],['Phong trào chấm dứt khi Nhật vào Đông Dương năm 1940.',false]],'Chấm dứt khi Chiến tranh thế giới thứ hai bùng nổ (9/1939); hình thức chủ yếu công khai, hợp pháp.'),
+TF('So sánh hai phong trào 1930–1931 và 1936–1939:',[['1930–1931 quyết liệt, chủ yếu bí mật.',true],['1936–1939 công khai, hợp pháp kết hợp bí mật.',true],['Cả hai phong trào có lực lượng chủ yếu là công nhân và nông dân.',false],['Cả hai phong trào đều do Đảng Cộng sản lãnh đạo.',true]],'Phong trào 1936–1939 có nhiều tầng lớp tham gia.')
+])
+);
+LS[2].lessons.push(
+HARD('Luyện khó Bài 10 (phần 1): nhân tố ảnh hưởng',[
+M('Theo đề cương, nhân tố có ảnh hưởng QUYẾT ĐỊNH đến sự phát triển của ngành dịch vụ nước ta là',['sự phát triển kinh tế','vốn và khoa học công nghệ','dân cư và nguồn lao động','chính sách'],'Nhóm a: sự phát triển kinh tế.'),
+M('Việc kí kết các hiệp định thương mại với EU, Trung Quốc, Nhật Bản giúp mở rộng thị trường, thuộc nhóm nhân tố',['chính sách','vị trí địa lí','vốn và khoa học công nghệ','sự phát triển kinh tế'],'Nhóm e: chính sách.'),
+M('Thương mại điện tử, truyền thông số, giao thông thông minh phát triển chủ yếu nhờ nhân tố',['vốn và khoa học công nghệ','cơ sở hạ tầng','sự phát triển kinh tế','chính sách'],'Nhóm c: vốn và khoa học công nghệ.'),
+M('Số dân đông và mức sống ngày càng cao tác động đến dịch vụ nước ta chủ yếu bằng cách',['tạo thị trường tiêu thụ lớn, sức mua tăng và đa dạng hoá loại hình dịch vụ','tạo nguồn vốn và đổi mới công nghệ','làm hiện đại hoá cơ sở hạ tầng, thu hút đầu tư','mở rộng thị trường xuất nhập khẩu với khu vực'],'Đó là vai trò của nhóm b (dân cư); các đáp án còn lại là vai trò của nhóm khác.'),
+M('Nguồn vốn và đổi mới khoa học công nghệ có vai trò',['làm thay đổi toàn diện hoạt động dịch vụ, mở rộng loại hình mới','tạo thị trường tiêu thụ lớn','định hướng và tạo cơ hội phát triển','tạo điều kiện du lịch diễn ra quanh năm'],'Nhóm c.'),
+M('Hạn chế nào được đề cương nêu khi nói về chính sách và trình độ phát triển kinh tế đối với dịch vụ?',['trình độ phát triển kinh tế giữa các vùng chênh lệch, một số nơi dịch vụ còn hạn chế','thiếu hoàn toàn các hiệp định thương mại','thiếu nguồn lao động trên cả nước','số dân quá ít nên thị trường nhỏ'],'Chênh lệch giữa các vùng.'),
+M('Vị trí địa lí nước ta thuận lợi cho dịch vụ vì gần trung tâm',['Đông Nam Á, trong khu vực kinh tế năng động châu Á – Thái Bình Dương','Đông Á, trong khu vực kinh tế năng động châu Á – Thái Bình Dương','Đông Nam Á, trong khu vực kinh tế năng động châu Âu – châu Á','Nam Á, trong khu vực kinh tế năng động châu Á – Thái Bình Dương'],'Đề cương: gần trung tâm Đông Nam Á, khu vực châu Á – Thái Bình Dương.'),
+M('Yếu tố tự nhiên nào sau đây được đề cương xếp là KHÓ KHĂN (không phải thuận lợi) đối với ngành dịch vụ?',['địa hình nhiều đồi núi, chia cắt','khí hậu nhiệt đới, du lịch diễn ra quanh năm','sông ngòi dày đặc, du lịch sông nước','sông ngòi dày đặc, giao thông đường sông'],'Địa hình đồi núi chia cắt và thiên tai là khó khăn.'),
+M('Nhân tố nào sau đây KHÔNG thuộc 6 nhóm nhân tố trong đề cương?',['tài nguyên khoáng sản','chính sách','cơ sở hạ tầng','dân cư và nguồn lao động'],'6 nhóm: kinh tế; dân cư – lao động; vốn – khoa học công nghệ; hạ tầng; chính sách; vị trí – tự nhiên.'),
+M('Cơ sở hạ tầng được hiện đại hoá có tác dụng chủ yếu là',['thu hút đầu tư, nâng cao chất lượng và hiệu quả hoạt động dịch vụ','tạo thị trường tiêu thụ lớn','mở rộng thị trường xuất nhập khẩu','định hướng và tạo cơ hội phát triển'],'Nhóm d.'),
+TF('Về các nhân tố ảnh hưởng đến dịch vụ nước ta:',[['Sự phát triển kinh tế có ảnh hưởng quyết định.',true],['Hạ tầng được hiện đại hoá góp phần thu hút đầu tư.',true],['Mức sống ngày càng cao làm sức mua giảm và thu hẹp loại hình dịch vụ.',false],['Chất lượng lao động đang được nâng lên nên làm hạn chế chất lượng dịch vụ.',false]],'Mức sống cao làm sức mua tăng; lao động chất lượng cao thì nâng cao chất lượng dịch vụ.'),
+TF('Về chính sách, vị trí và điều kiện tự nhiên:',[['Hiệp định thương mại với EU, Trung Quốc, Nhật Bản giúp mở rộng thị trường.',true],['Vị trí gần trung tâm Đông Nam Á thuận lợi mở rộng thị trường xuất nhập khẩu.',true],['Chênh lệch phát triển giữa các vùng làm dịch vụ đồng đều ở mọi nơi.',false],['Địa hình đồi núi chia cắt và thiên tai là thuận lợi lớn của dịch vụ.',false]],'Chênh lệch làm một số nơi dịch vụ còn hạn chế; địa hình chia cắt, thiên tai là khó khăn.')
+]),
+HARD('Luyện khó Bài 10 (phần 2): giao thông và số liệu 2021',[
+M('Năm 2021, hai cảng biển đặc biệt trong 34 cảng biển của nước ta là',['Hải Phòng và Bà Rịa – Vũng Tàu','Hải Phòng và Quảng Ninh','Đà Nẵng và Bà Rịa – Vũng Tàu','Hải Phòng và TP Hồ Chí Minh'],'Đề cương: Hải Phòng và Bà Rịa – Vũng Tàu.'),
+M('Số cảng hàng không của nước ta năm 2021 là',['22, gồm 10 quốc tế và 12 nội địa','22, gồm 12 quốc tế và 10 nội địa','23, gồm 10 quốc tế và 13 nội địa','21, gồm 9 quốc tế và 12 nội địa'],'22 = 10 quốc tế + 12 nội địa.'),
+M('Ba cảng hàng không quốc tế quan trọng của nước ta là',['Nội Bài, Đà Nẵng, Tân Sơn Nhất','Nội Bài, Cát Bi, Tân Sơn Nhất','Nội Bài, Đà Nẵng, Cam Ranh','Vân Đồn, Đà Nẵng, Tân Sơn Nhất'],'Nội Bài, Đà Nẵng, Tân Sơn Nhất.'),
+M('Tuyến đường bộ nào sau đây KHÔNG nằm trong ba tuyến huyết mạch hướng Bắc – Nam của đề cương?',['Quốc lộ 5','Quốc lộ 1','Đường Hồ Chí Minh','Đường cao tốc Bắc – Nam phía Đông (CT.01)'],'Ba tuyến: Quốc lộ 1, đường Hồ Chí Minh, CT.01.'),
+M('Nhận định nào đúng về đường sắt của nước ta theo đề cương?',['Thống Nhất quan trọng nhất; Hà Nội – Hải Phòng, Hà Nội – Lào Cai là các tuyến khác','Hà Nội – Hải Phòng quan trọng nhất; Thống Nhất là tuyến khác','Hà Nội – Lào Cai quan trọng nhất; Thống Nhất chỉ là tuyến nhánh','Hà Nội – Hải Phòng và Hà Nội – Lào Cai là hai tuyến quan trọng nhất'],'Thống Nhất là tuyến quan trọng nhất.'),
+M('Các tuyến đường sông của nước ta phát triển chủ yếu trên',['hệ thống sông Hồng và hệ thống sông Cửu Long','hệ thống sông Hồng và sông Thái Bình','hệ thống sông Cửu Long và sông Đồng Nai','hệ thống sông Mã và sông Cả'],'Theo đề cương: sông Hồng và sông Cửu Long.'),
+M('Số cảng biển năm 2021 nhiều hơn số cảng hàng không năm 2021 là',['12 cảng','10 cảng','14 cảng','22 cảng'],'34 − 22 = 12.'),
+M('Số cảng hàng không quốc tế ít hơn số cảng hàng không nội địa là',['2 cảng','12 cảng','10 cảng','22 cảng'],'12 − 10 = 2.'),
+M('Cặp "cảng hàng không – địa phương" nào sau đây ĐÚNG?',['Nội Bài – Hà Nội','Nội Bài – Hải Phòng','Tân Sơn Nhất – Đà Nẵng','Đà Nẵng – TP Hồ Chí Minh'],'Nội Bài ở Hà Nội.'),
+M('Con số 22 trong đề cương Bài 10 chỉ',['tổng số cảng hàng không năm 2021','số cảng biển năm 2021','số cảng hàng không quốc tế','số tuyến đường sắt'],'22 cảng hàng không; 34 là cảng biển.'),
+TF('Về số liệu giao thông nước ta năm 2021:',[['Có 34 cảng biển.',true],['Trong 22 cảng hàng không có 10 cảng quốc tế.',true],['Hải Phòng và Đà Nẵng là hai cảng biển đặc biệt.',false],['Số cảng hàng không nội địa là 10.',false]],'Hai cảng đặc biệt: Hải Phòng, Bà Rịa – Vũng Tàu; nội địa là 12.'),
+TF('Về đường bộ, đường sắt, đường sông:',[['CT.01 là đường cao tốc Bắc – Nam phía Đông.',true],['Đường sắt Thống Nhất là tuyến quan trọng nhất.',true],['Quốc lộ 1 và đường Hồ Chí Minh có hướng Đông – Tây.',false],['Đường sông phát triển trên hệ thống sông Hồng và sông Mã.',false]],'Hai tuyến này hướng Bắc – Nam; đường sông: sông Hồng và sông Cửu Long.'),
+TF('Về các cảng hàng không quốc tế quan trọng:',[['Nội Bài ở Hà Nội.',true],['Tân Sơn Nhất ở TP Hồ Chí Minh.',true],['Đà Nẵng là cảng hàng không nội địa.',false],['Cả ba cảng đều ở miền Bắc.',false]],'Đà Nẵng là cảng quốc tế quan trọng ở miền Trung.')
+])
+);
+LS[3].lessons.push(
+HARD('Luyện khó Bài 12 (phần 1): vị trí, số liệu',[
+M('Diện tích vùng Trung du và miền núi phía Bắc khoảng 92,5 nghìn km², chiếm',['27,9% diện tích cả nước','29,7% diện tích cả nước','22,9% diện tích cả nước','72,9% diện tích cả nước'],'27,9%.'),
+M('Nhóm tỉnh nào sau đây đều thuộc vùng Trung du và miền núi phía Bắc?',['Cao Bằng, Lạng Sơn, Điện Biên','Cao Bằng, Lạng Sơn, Bắc Ninh','Lào Cai, Sơn La, Hà Nội','Thái Nguyên, Phú Thọ, Thanh Hoá'],'Các tỉnh của vùng: Cao Bằng, Tuyên Quang, Lào Cai, Thái Nguyên, Lạng Sơn, Phú Thọ, Điện Biên, Lai Châu, Sơn La.'),
+M('Số tỉnh của vùng Trung du và miền núi phía Bắc theo đề cương là',['9','8','10','11'],'9 tỉnh.'),
+M('Cặp cửa khẩu quốc tế nào sau đây đều được đề cương nêu cho vùng Trung du và miền núi phía Bắc?',['Hữu Nghị và Tây Trang','Hữu Nghị và Cầu Treo','Lao Bảo và Tây Trang','Mộc Bài và Lào Cai'],'Hữu Nghị, Lào Cai, Tây Trang.'),
+M('Phía nam và đông nam của vùng Trung du và miền núi phía Bắc giáp',['Đồng bằng sông Hồng và Bắc Trung Bộ','Đồng bằng sông Hồng và Duyên hải Nam Trung Bộ','Bắc Trung Bộ và Tây Nguyên','Đồng bằng sông Hồng và Đông Nam Bộ'],'Giáp Đồng bằng sông Hồng và Bắc Trung Bộ.'),
+M('Vùng Trung du và miền núi phía Bắc giáp Trung Quốc ở phía bắc và đông bắc, ở phía tây giáp',['Lào','Cam-pu-chia','Mi-an-ma','Thái Lan'],'Phía tây giáp Lào.'),
+M('Nếu vùng có diện tích 92,5 nghìn km² và chiếm 27,9% diện tích cả nước thì diện tích cả nước khoảng',['331 nghìn km²','259 nghìn km²','25,8 nghìn km²','1 000 nghìn km²'],'92,5 : 0,279 ≈ 331 nghìn km².'),
+TF('Về vị trí địa lí của vùng Trung du và miền núi phía Bắc:',[['Phía bắc và đông bắc giáp Trung Quốc.',true],['Phía nam và đông nam giáp Đồng bằng sông Hồng và Bắc Trung Bộ.',true],['Phía tây giáp Cam-pu-chia.',false],['Có đường bờ biển ở phía đông.',false]],'Phía tây giáp Lào; vùng không giáp biển.'),
+TF('Về số liệu của vùng Trung du và miền núi phía Bắc:',[['Diện tích khoảng 92,5 nghìn km².',true],['Chiếm 27,9% diện tích cả nước.',true],['Gồm 11 tỉnh.',false],['Diện tích khoảng 29,5 nghìn km².',false]],'92,5 nghìn km²; 27,9%; 9 tỉnh.')
+]),
+HARD('Luyện khó Bài 12 (phần 2): Đông Bắc – Tây Bắc và thế mạnh',[
+M('Đặc điểm địa hình nào ĐÚNG với tiểu vùng Đông Bắc?',['núi trung bình và núi thấp, các dãy núi hướng vòng cung','núi cao, đồ sộ, các dãy núi hướng tây bắc – đông nam','núi trung bình và núi cao, các dãy núi hướng vòng cung','núi thấp và đồi, các dãy núi hướng tây bắc – đông nam'],'Đông Bắc: núi trung bình, núi thấp, hướng vòng cung.'),
+M('Địa hình của tiểu vùng Tây Bắc là',['cao, đồ sộ, hiểm trở; núi hướng tây bắc – đông nam xen cao nguyên','cao, đồ sộ, hiểm trở; núi hướng vòng cung xen cao nguyên','thấp, nhiều đồi; núi hướng tây bắc – đông nam','núi trung bình và thấp; hướng tây bắc – đông nam xen cao nguyên'],'Tây Bắc: cao, đồ sộ, hiểm trở, tây bắc – đông nam.'),
+M('Cặp khoáng sản nào đều được đề cương nêu cho tiểu vùng Đông Bắc?',['a-pa-tít và than','đất hiếm và than','đồng và đá vôi','đất hiếm và đồng'],'Đông Bắc: a-pa-tít, sắt, chì – kẽm, đá vôi, than.'),
+M('Khoáng sản có trữ lượng lớn của tiểu vùng Tây Bắc là',['đất hiếm, đồng','a-pa-tít, đất hiếm','đồng, than','chì – kẽm, đồng'],'Tây Bắc: đất hiếm, đồng.'),
+M('Đầu mùa hạ, tiểu vùng Tây Bắc chịu ảnh hưởng mạnh của',['gió Tây khô nóng','gió mùa Đông Bắc lạnh khô','gió Đông Nam ẩm','bão từ biển Đông'],'Gió Tây khô nóng.'),
+M('Hai sông điển hình giàu tiềm năng thuỷ điện của tiểu vùng Tây Bắc là',['sông Đà và sông Mã','sông Đà và sông Cầu','sông Mã và sông Thương','sông Cầu và sông Thương'],'Sông Đà, sông Mã.'),
+M('Sông ngòi ở tiểu vùng Đông Bắc có đặc điểm',['dày đặc, có giá trị về giao thông và thuỷ lợi','dày đặc, có giá trị thuỷ điện lớn','thưa thớt, có giá trị giao thông và thuỷ lợi','dốc, nhiều nước, giàu tiềm năng thuỷ điện'],'Đông Bắc: sông dày đặc, giao thông và thuỷ lợi.'),
+M('Thế mạnh thuỷ điện của vùng dựa trên điều kiện',['sông ngòi nhiều nước và địa hình dốc','sông ngòi nhiều nước và địa hình bằng phẳng','sông ngòi ít nước nhưng địa hình dốc','hồ tự nhiên rộng và khí hậu mát'],'Sông nhiều nước, địa hình dốc.'),
+M('Khí hậu thuận lợi cho trồng chè, cây ăn quả, dược liệu, rau hoa của vùng là',['có mùa đông lạnh, phân hoá theo độ cao','nóng ẩm quanh năm, ít phân hoá','khô hạn kéo dài','mưa nhiều quanh năm, không có mùa đông lạnh'],'Khí hậu có mùa đông lạnh, phân hoá theo độ cao.'),
+M('Ba hồ lớn được đề cương nêu cho thế mạnh thuỷ sản của vùng là',['Hoà Bình, Sơn La, Thác Bà','Hoà Bình, Dầu Tiếng, Thác Bà','Sơn La, Trị An, Thác Bà','Hoà Bình, Sơn La, Dầu Tiếng'],'Hồ Hoà Bình, hồ Sơn La, hồ Thác Bà.'),
+M('Du lịch của vùng Trung du và miền núi phía Bắc thuận lợi nhờ',['địa hình đa dạng, khí hậu mát mẻ, cảnh quan đẹp, nước khoáng','địa hình đa dạng, khí hậu nóng, bãi biển đẹp','đồng bằng rộng, khí hậu mát mẻ, nhiều di tích','đảo và vịnh đẹp, khí hậu mát mẻ'],'Vùng không giáp biển: núi, rừng, khí hậu mát, nước khoáng.'),
+TF('Về tiểu vùng Đông Bắc:',[['Có mùa đông lạnh nhất cả nước.',true],['Các dãy núi hướng vòng cung.',true],['Sông ngòi dốc, giàu tiềm năng thuỷ điện hơn Tây Bắc.',false],['Đất hiếm và đồng là khoáng sản trữ lượng lớn.',false]],'Thuỷ điện, đất hiếm, đồng là của Tây Bắc.'),
+TF('Về tiểu vùng Tây Bắc:',[['Đầu mùa hạ chịu ảnh hưởng mạnh của gió Tây khô nóng.',true],['Sinh vật phân hoá tới ôn đới ở núi cao.',true],['Sông Đà, sông Mã giàu tiềm năng thuỷ điện.',true],['Địa hình chủ yếu là núi trung bình và núi thấp.',false]],'Tây Bắc cao, đồ sộ, hiểm trở.'),
+TF('Về thế mạnh phát triển kinh tế của vùng:',[['Đất feralit rộng thuận lợi cho nông nghiệp.',true],['Hồ lớn thuận lợi khai thác và nuôi trồng thuỷ sản nước ngọt.',true],['Chăn nuôi chủ yếu là gia cầm công nghiệp.',false],['Tài nguyên rừng lớn thuận lợi cho chế biến gỗ, lâm sản.',true]],'Vùng thuận lợi chăn nuôi gia súc lớn.')
+])
+);
+
+/* ---------------- ĐỀ THỬ (lấy câu từ các bài Luyện khó) ---------------- */
 const sh=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
-const pool=(units,t)=>units.flatMap(u=>u.lessons.filter(l=>!l.fc).flatMap(l=>l.qs.filter(q=>q.t===t)));
+const pool=(units,t)=>units.flatMap(u=>u.lessons.filter(l=>l.hard).flatMap(l=>l.qs.filter(q=>q.t===t)));
 const take=(a,n,from)=>{ const r=[]; for(let i=0;i<n;i++) r.push(a[(from+i)%a.length]); return r; };
 const EXAM=n=>{
   const su=[...take(sh(pool(LS.slice(0,2),'mc')),16,0),...take(sh(pool(LS.slice(0,2),'tf')),4,(n-1)*4)];
   const dia=[...take(sh(pool(LS.slice(2,4),'mc')),16,0),...take(sh(pool(LS.slice(2,4),'tf')),4,(n-1)*4)];
-  return {...L(`Đề thử số ${n} · 40 câu · 60 phút`,'Theo phạm vi hướng dẫn ôn tập cuối HK I: 20 câu Lịch sử (Bài 6, 7) + 20 câu Địa lí (Bài 10, 12), 100% trắc nghiệm gồm chọn đáp án và đúng/sai. Câu hỏi lấy từ các bài đã học, xáo trộn mỗi lần mở. Tự canh 60 phút; app chữa ngay và lặp câu sai.',
+  return {...L(`Đề thử số ${n} · 40 câu · 60 phút`,'Theo phạm vi hướng dẫn ôn tập cuối HK I: 20 câu Lịch sử (Bài 6, 7) + 20 câu Địa lí (Bài 10, 12), 100% trắc nghiệm gồm chọn đáp án và đúng/sai. Câu hỏi KHÓ lấy từ các bài Luyện khó (đáp án sai rất gần đáp án đúng), xáo trộn mỗi lần mở. Tự canh 60 phút; app chữa ngay và lặp câu sai.',
     [...su.map(q=>({...q,q:'Lịch sử · '+q.q})),...dia.map(q=>({...q,q:'Địa lí · '+q.q}))],'Đề thử'),exam:1};
 };
 /* Đề 3–6: bộ câu cố định theo "hạt giống" (làm lại vẫn đúng đề đó, câu sai được lưu để ôn), mỗi đề một bộ khác nhau */
 const rg=s=>()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
 const shS=(a,seed)=>{ a=a.slice(); const r=rg(seed); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const pick=(units,seed,nmc,ntf,tag)=>[...shS(pool(units,'mc'),seed).slice(0,nmc),...shS(pool(units,'tf'),seed+7).slice(0,ntf)].map(q=>({...q,q:tag+' · '+q.q}));
-const EXAMF=(n,seed)=>({...L(`Đề thử số ${n} · 40 câu · 60 phút`,'Đề cố định, khác các đề trước: 20 câu Lịch sử (Bài 6, 7) + 20 câu Địa lí (Bài 10, 12), gồm chọn đáp án và đúng/sai. Tự canh 60 phút; app chữa ngay và lặp câu sai.',
+const EXAMF=(n,seed)=>({...L(`Đề thử số ${n} · 40 câu · 60 phút`,'Đề cố định, câu khó, khác các đề trước: 20 câu Lịch sử (Bài 6, 7) + 20 câu Địa lí (Bài 10, 12), gồm chọn đáp án và đúng/sai. Tự canh 60 phút; app chữa ngay và lặp câu sai.',
   [...pick(LS.slice(0,2),seed,16,4,'Lịch sử'),...pick(LS.slice(2,4),seed+31,16,4,'Địa lí')],'Đề thử'),exam:1});
 const EXAMS=(n,seed,nm,from,tag,desc)=>({...L(`Đề thử số ${n} · ${tag} · 30 câu · 45 phút`,desc,pick(LS.slice(from,from+2),seed,24,6,tag),'Đề thử'),exam:1});
 LS.push({free:1,t:'Đề thử cuối HK I',s:'6 đề · đề 40 câu (Sử + Địa) và đề riêng từng môn',c:'#A46B28',gl:'6 đề',lessons:[EXAM(1),EXAM(2),EXAMF(3,303),EXAMF(4,404),
-  EXAMS(5,505,'Sử',0,'Lịch sử','Đề riêng môn Lịch sử (Bài 6, 7): 24 câu chọn đáp án + 6 câu đúng/sai, tập trung diễn biến, mốc thời gian và ý nghĩa.'),
+  EXAMS(5,505,'Sử',0,'Lịch sử','Đề riêng môn Lịch sử (Bài 6, 7): 24 câu chọn đáp án + 6 câu đúng/sai, câu khó, bẫy mốc thời gian, nơi chốn và ý nghĩa.'),
   EXAMS(6,606,'Địa',2,'Địa lí','Đề riêng môn Địa lí (Bài 10, 12): 24 câu chọn đáp án + 6 câu đúng/sai, bám đề cương của cô: 6 nhóm nhân tố dịch vụ, số liệu giao thông 2021 và vùng Trung du, miền núi phía Bắc (92,5 nghìn km², 27,9%, 9 tỉnh).')]});
 
 /* Đề cương lí thuyết (hỏi – đáp) bám đúng các ý của hướng dẫn ôn tập */
