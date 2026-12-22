@@ -2903,7 +2903,16 @@ const EXAM=n=>{
   return {...L(`Đề thử số ${n} · 40 câu · 60 phút`,'Theo phạm vi hướng dẫn ôn tập cuối HK I: 20 câu Lịch sử (Bài 6, 7) + 20 câu Địa lí (Bài 10, 12), 100% trắc nghiệm gồm chọn đáp án và đúng/sai. Câu hỏi lấy từ các bài đã học, xáo trộn mỗi lần mở. Tự canh 60 phút; app chữa ngay và lặp câu sai.',
     [...su.map(q=>({...q,q:'Lịch sử · '+q.q})),...dia.map(q=>({...q,q:'Địa lí · '+q.q}))],'Đề thử'),exam:1};
 };
-LS.push({free:1,t:'Đề thử cuối HK I',s:'2 đề · 40 câu/đề · 20 Sử + 20 Địa',c:'#A46B28',gl:'60 phút',lessons:[EXAM(1),EXAM(2)]});
+/* Đề 3–6: bộ câu cố định theo "hạt giống" (làm lại vẫn đúng đề đó, câu sai được lưu để ôn), mỗi đề một bộ khác nhau */
+const rg=s=>()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
+const shS=(a,seed)=>{ a=a.slice(); const r=rg(seed); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const pick=(units,seed,nmc,ntf,tag)=>[...shS(pool(units,'mc'),seed).slice(0,nmc),...shS(pool(units,'tf'),seed+7).slice(0,ntf)].map(q=>({...q,q:tag+' · '+q.q}));
+const EXAMF=(n,seed)=>({...L(`Đề thử số ${n} · 40 câu · 60 phút`,'Đề cố định, khác các đề trước: 20 câu Lịch sử (Bài 6, 7) + 20 câu Địa lí (Bài 10, 12), gồm chọn đáp án và đúng/sai. Tự canh 60 phút; app chữa ngay và lặp câu sai.',
+  [...pick(LS.slice(0,2),seed,16,4,'Lịch sử'),...pick(LS.slice(2,4),seed+31,16,4,'Địa lí')],'Đề thử'),exam:1});
+const EXAMS=(n,seed,nm,from,tag,desc)=>({...L(`Đề thử số ${n} · ${tag} · 30 câu · 45 phút`,desc,pick(LS.slice(from,from+2),seed,24,6,tag),'Đề thử'),exam:1});
+LS.push({free:1,t:'Đề thử cuối HK I',s:'6 đề · đề 40 câu (Sử + Địa) và đề riêng từng môn',c:'#A46B28',gl:'6 đề',lessons:[EXAM(1),EXAM(2),EXAMF(3,303),EXAMF(4,404),
+  EXAMS(5,505,'Sử',0,'Lịch sử','Đề riêng môn Lịch sử (Bài 6, 7): 24 câu chọn đáp án + 6 câu đúng/sai, tập trung diễn biến, mốc thời gian và ý nghĩa.'),
+  EXAMS(6,606,'Địa',2,'Địa lí','Đề riêng môn Địa lí (Bài 10, 12): 24 câu chọn đáp án + 6 câu đúng/sai, tập trung nhân tố dịch vụ, giao thông và vùng Trung du, miền núi phía Bắc.')]});
 
 /* Đề cương lí thuyết (hỏi – đáp) bám đúng các ý của hướng dẫn ôn tập */
 window.LSDL_DC2=[
@@ -3208,6 +3217,10 @@ M('Một gene dài 4250 Å. Số lượng nucleotide của gene đó là',['2500
 ]});
 
 /* ========= ĐỀ THỬ CUỐI HK I ========= */
+const rg=s=>()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
+const shS=(a,seed)=>{ a=a.slice(); const r=rg(seed); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const kp=t=>KH.slice(0,3).flatMap(u=>u.lessons.filter(l=>!l.fc&&l.qs).flatMap(l=>l.qs.filter(q=>q.t===t)));
+const kexam=(h,p,seed,nmc,ntf,gen,min)=>L(h,p,[...shS(kp('mc'),seed).slice(0,nmc),...shS(kp('tf'),seed+7).slice(0,ntf)],gen,{k:'Đề thử',min});
 KH.push({free:1,t:'Đề thử cuối học kì I',s:'60 phút · 100% trắc nghiệm · 3 dạng',c:'#B6791C',gl:'Đề',lessons:[
 L('Đề thử số 1 (câu hỏi mẫu của đề cương)','Cấu trúc như đề thật: nhiều lựa chọn, đúng/sai, trả lời ngắn. Phần số liệu ở các câu tự luận ngắn được máy đổi mới mỗi lần mở.',[
 M('Tia tới đi qua quang tâm của thấu kính hội tụ cho tia ló',['truyền thẳng theo phương của tia tới','đi qua tiêu điểm','song song với trục chính','có đường kéo dài đi qua tiêu điểm'],'Tia qua quang tâm truyền thẳng.'),
@@ -3226,7 +3239,10 @@ TF('Nhận định về thấu kính là đúng hay sai?',[['Thấu kính hội 
 TF('Hợp kim là vật liệu kim loại có chứa ít nhất một kim loại cơ bản và một số kim loại hoặc phi kim khác.',[['Kim loại cơ bản là kim loại có tính cứng nhất trong các kim loại tạo nên hợp kim.',false],['Hợp kim thường có nhiều ưu điểm vượt trội so với kim loại nguyên chất về độ cứng, độ bền, khả năng chống ăn mòn và gỉ sét.',true],['Hợp kim có tính dẫn điện, dẫn nhiệt tốt hơn kim loại cơ bản trong hợp kim.',false],['Nhìn chung hợp kim có những tính chất hoá học gần giống tính chất của kim loại cơ bản trong hợp kim.',true]],'Kim loại cơ bản là kim loại có thành phần chính; hợp kim thường dẫn điện, nhiệt kém hơn.'),
 TF('Khi nói về nucleic acid ở sinh vật nhân thực:',[['Gồm hai loại là DNA và RNA đều cấu tạo theo nguyên tắc đa phân.',true],['DNA là vật chất di truyền ở cấp độ phân tử.',true],['Cấu trúc DNA gồm 1 mạch đơn có một số vùng bắt cặp theo nguyên tắc bổ sung.',false],['Cả DNA và RNA đều mang các gene qui định tính trạng của cơ thể.',false]],'DNA có 2 mạch; gene là đoạn của DNA.')
 ],[['ck_lens_d',1],['ck_lens_h',1],['ck_alloy_c',1],['ck_gang_kg',1],['ck_dna_N',1],['ck_dna_L',1],['ck_dna_H',1]],{k:'Đề thử',min:22}),
-L('Đề thử số 2 (máy tạo đề mới)','Toàn bộ câu được sinh ngẫu nhiên theo đúng dạng đề cương. Làm nhiều lần để quen tay.',[],[['ck_lens_img',2],['ck_lens_f',1],['ck_rna_kind',1],['ck_gene_len',1],['ck_lens_tf',1],['ck_dna_tf',1],['ck_dna_cycle',1],['ck_lens_d',1],['ck_lens_h',1],['ck_alloy_c',1],['ck_gang_kg',1],['ck_dna_L',1],['ck_dna_H',1],['ck_dna_pct',1],['ck_dna_mach',1],['ck_gene_N',1]],{k:'Đề thử',min:17})
+L('Đề thử số 2 (máy tạo đề mới)','Toàn bộ câu được sinh ngẫu nhiên theo đúng dạng đề cương. Làm nhiều lần để quen tay.',[],[['ck_lens_img',2],['ck_lens_f',1],['ck_rna_kind',1],['ck_gene_len',1],['ck_lens_tf',1],['ck_dna_tf',1],['ck_dna_cycle',1],['ck_lens_d',1],['ck_lens_h',1],['ck_alloy_c',1],['ck_gang_kg',1],['ck_dna_L',1],['ck_dna_H',1],['ck_dna_pct',1],['ck_dna_mach',1],['ck_gene_N',1]],{k:'Đề thử',min:17}),
+kexam('Đề thử số 3 (trộn câu hỏi ba bài)','Đề cố định gồm 12 câu chọn đáp án, 3 câu đúng/sai lấy từ các bài đã học (Lí 8, Hoá 20, Sinh 38), cộng 4 câu tính toán đổi số mỗi lần mở.',303,12,3,[['ck_lens_d',1],['ck_alloy_c',1],['ck_dna_L',1],['ck_dna_H',1]],19),
+kexam('Đề thử số 4 (tập trung bài tính toán)','Toàn bộ là câu trả lời ngắn có số liệu: thấu kính, hợp kim và gang thép, DNA và gene. Số liệu đổi mới mỗi lần mở nên làm nhiều lần để quen tay.',404,0,0,[['ck_lens_d',2],['ck_lens_h',1],['ck_lens_f',1],['ck_alloy_c',2],['ck_gang_kg',2],['ck_dna_N',1],['ck_dna_T',1],['ck_dna_L',1],['ck_dna_H',2],['ck_dna_pct',1],['ck_gene_len',1],['ck_gene_N',1],['ck_dna_cycle',1]],17),
+kexam('Đề thử số 5 (lí thuyết ba phân môn)','Đề cố định: 15 câu chọn đáp án, 3 câu đúng/sai về lí thuyết các bài, thêm 1 câu nhìn hình thấu kính và 1 câu đúng/sai về DNA.',505,15,3,[['ck_lens_img',1],['ck_dna_tf',1]],20)
 ]});
 
 window.KHTN_CK=KH;
