@@ -31,6 +31,10 @@ Nguồn: ảnh hướng dẫn ôn tập do nhà trường phát. App soạn lạ
 **Bài tập tham khảo**: bài 8.1–8.15 và bài 20 trong "Bài tập Khoa học tự nhiên 9" (Kết nối tri thức); Bài 38: viết mạch bổ sung; tính tổng số nucleotide, số lượng và tỉ lệ % từng loại nucleotide; chiều dài, số chu kì xoắn, số liên kết hydrogen.
 
 ## Ghi chú khi soạn
-- Nội dung do app soạn từ kiến thức sách Kết nối tri thức, chưa đối chiếu trực tiếp từng trang sách; số liệu và địa danh nên kiểm tra lại với sách giáo khoa và vở ghi.
+- Bộ sách: **Kết nối tri thức với cuộc sống** (đề cương trường ghi rõ "Bài tập Khoa học tự nhiên 9 (Kết nối tri thức)"). Đã đối chiếu tên và số bài với mục lục: KHTN bài 8 Thấu kính, bài 20 Tách kim loại và việc sử dụng hợp kim, bài 38 Nucleic acid và gene; Lịch sử bài 6, bài 7; Địa lí bài 10 Dịch vụ, bài 12 Vùng Trung du và miền núi phía Bắc. Tất cả khớp.
+- Nội dung do app soạn từ kiến thức sách Kết nối tri thức và đối chiếu với các trang giải bài tập trên mạng (không phải nguyên văn sách); số liệu và địa danh nên kiểm tra lại với sách giáo khoa và vở ghi.
+- Đã sửa sau đối chiếu: vùng Trung du và miền núi phía Bắc không giáp biển (Quảng Ninh thuộc Đồng bằng sông Hồng trong sách này) nên bỏ vịnh Hạ Long, vịnh Bắc Bộ, than Quảng Ninh khỏi bài 12; diện tích ghi "hơn 90 nghìn km²" vì số trong sách tuỳ lần xuất bản; tên tỉnh đã sáp nhập có ghi chú (Hà Giang nay thuộc Tuyên Quang).
+- Lịch sử: đã thêm phần diễn biến theo mốc, bảng so sánh hai phong trào 1930–1931 và 1936–1939, và ý nghĩa tổng hợp.
+- Lời giải bài tính thấu kính dùng tam giác đồng dạng (không dùng công thức thấu kính của lớp 12).
 - Địa lí chỉ dùng số liệu ổn định (độ dài tuyến, công suất thuỷ điện); không dùng số liệu thống kê theo năm.
 - Bài toán đkc dùng 1 mol khí = 24,79 lít.
