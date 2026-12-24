@@ -70,7 +70,7 @@ Object.assign(GEN,{
     `Vật ngoài tiêu cự nên ảnh thật, ngược chiều. d′ = ${nf(dp)} cm; A′B′ = ${nf(hp)} cm.`); },
  ck_lens_f(){ const f=pk([10,12,15,18,20,25,30]); const kind=pk(['pk','ht']);
    if(kind==='pk') return ty(`Tia tới song song với trục chính của một thấu kính phân kì, cho tia ló có đường kéo dài cắt trục chính tại một điểm cách quang tâm O của thấu kính ${f} cm. Độ lớn tiêu cự của thấu kính là bao nhiêu cm?`,[String(f)],`Đường kéo dài của tia ló đi qua tiêu điểm F nên f = OF = ${f} cm.`);
-   return ty(`Một thấu kính phân kì có tiêu cự ${f} cm. Khoảng cách giữa hai tiêu điểm F và F′ là bao nhiêu cm?`,[String(2*f)],`FF′ = 2f = ${2*f} cm.`); },
+   return ty(`Một thấu kính hội tụ có tiêu cự ${f} cm. Khoảng cách giữa hai tiêu điểm F và F′ là bao nhiêu cm?`,[String(2*f)],`FF′ = 2f = ${2*f} cm.`); },
  ck_alloy_c(){ const n=pk([0.005,0.006,0.007,0.008,0.009,0.01]), m=10, pc=+(n*12/m*100).toFixed(2), V=+(n*24.79).toFixed(5);
    return ty(`Nung một mẫu thép thường có khối lượng ${m} gam trong O2 dư, thu được ${nf(V,5)} lít khí CO2 (ở đkc, 1 mol khí chiếm 24,79 lít). Tính thành phần phần trăm theo khối lượng của carbon trong mẫu thép (làm tròn 2 chữ số thập phân).`,nv(pc),`n(CO2) = ${nf(V,5)} : 24,79 = ${nf(n,3)} mol = n(C). m(C) = ${nf(n*12,3)} g. %C = ${nf(n*12,3)} / ${m} . 100 = ${nf(pc)}%.`); },
  ck_gang_kg(){ const x=pk([60,70,80,90]), T=pk([1,2,5]), y=pk([94,95,96]); const fe2o3=T*1000*x/100, fe=fe2o3*112/160, gang=fe/(y/100);
@@ -81,7 +81,7 @@ Object.assign(GEN,{
  ck_dna_L(){ const {A,G}=DNAV(), N=2*(A+G), L=N/2*3.4; return ty(`Một phân tử DNA có ${A} nucleotide loại A và ${G} nucleotide loại G. Tính chiều dài của phân tử DNA (đơn vị Å, mỗi nucleotide cao 3,4 Å trên một mạch).`,nv(L,0),`N = ${N}; mỗi mạch có ${N/2} nucleotide ⇒ L = ${N/2} . 3,4 = ${nf(L,0)} Å.`); },
  ck_dna_H(){ const {A,G}=DNAV(); return ty(`Một phân tử DNA có ${A} nucleotide loại A và ${G} nucleotide loại G. Tính số liên kết hydrogen giữa hai mạch của phân tử DNA.`,[String(2*A+3*G)],`A–T có 2 liên kết H, G–C có 3 liên kết H: H = 2A + 3G = ${2*A} + ${3*G} = ${2*A+3*G}.`); },
  ck_dna_cycle(){ const c=ri(50,300); return ty(`Một gene có ${c} chu kì xoắn (mỗi chu kì xoắn gồm 10 cặp nucleotide). Tính tổng số nucleotide của gene.`,[String(c*20)],`Số cặp nucleotide = ${c}.10 = ${c*10}; N = 2 . ${c*10} = ${c*20}.`); },
- ck_gene_len(){ const N=pk([1200,1500,1800,2000,2400,3000,3600]); const L=N/2*3.4; return mc(`Một gene có ${N} nucleotide. Chiều dài của gene là`,`${nf(L,0)} Å`,[`${nf(N*3.4,0)} Å`,`${nf(N*1.7+340,0)} Å`,`${nf(N/2*3.4+100,0)} Å`],`L = (N/2) . 3,4 = ${nf(L,0)} Å.`); },
+ ck_gene_len(){ const N=pk([1200,1500,1800,2000,2400,3000,3600]); const L=N/2*3.4; return mc(`Một gene có ${N} nucleotide. Chiều dài của gene là`,`${nf(L,0)} Å`,[`${nf(N*3.4,0)} Å`,`${nf(N*3.4/4,0)} Å`,`${nf(L/10,0)} Å`],`L = (N/2) . 3,4 = ${nf(L,0)} Å. Nhớ chia đôi N vì DNA có 2 mạch.`); },
  ck_gene_N(){ const N=pk([1200,1500,2000,2400,3000,3600]); const L=N/2*3.4; return ty(`Một gene dài ${nf(L,0)} Å. Tổng số nucleotide của gene đó là bao nhiêu?`,[String(N)],`N = 2L/3,4 = 2 . ${nf(L,0)} / 3,4 = ${N}.`); },
  ck_dna_pct(){ const a=pk([15,20,22,25,28,30,35]); return ty(`Một gene có nucleotide loại A chiếm ${a}% tổng số nucleotide. Tính phần trăm số nucleotide loại G (%).`,[String(50-a)],`%A + %G = 50% ⇒ %G = 50% − ${a}% = ${50-a}%.`); },
  ck_dna_tf(){ const {A,G}=DNAV(), N=2*(A+G), H=2*A+3*G, L=N/2*3.4; const bad=(v)=>v+pk([100,200,300]);
@@ -189,12 +189,12 @@ M('Thép là hợp kim của sắt với carbon, hàm lượng carbon',['dưới
 M('Hợp kim được dùng chế tạo vỏ máy bay, tàu vũ trụ vì nhẹ và bền là',['duralumin','gang','inox','thép xây dựng'],'Duralumin nhẹ (nhôm) và bền.'),
 M('Điểm nào sau đây KHÔNG đúng với hợp kim?',['Luôn có tính chất giống hệt kim loại cơ bản','Chứa kim loại cơ bản và các nguyên tố khác','Thường bền hơn kim loại nguyên chất','Có nhiều ứng dụng trong đời sống'],'Hợp kim thường có tính chất ưu việt hơn, không giống hệt kim loại cơ bản.'),
 M('Gang khác thép chủ yếu ở',['hàm lượng carbon','kim loại cơ bản','màu sắc','khối lượng riêng'],'Cả hai đều là hợp kim Fe – C; gang 2–5% C, thép dưới 2% C.'),
-TF('Về hợp kim:',[['Kim loại cơ bản là kim loại chiếm thành phần chủ yếu trong hợp kim.',false],['Hợp kim thường có nhiều ưu điểm vượt trội về độ cứng, độ bền, khả năng chống ăn mòn.',true],['Hợp kim luôn dẫn điện, dẫn nhiệt tốt hơn kim loại cơ bản.',false],['Tính chất hoá học của hợp kim gần giống tính chất hoá học của kim loại cơ bản.',true]],'Kim loại cơ bản là kim loại chiếm thành phần chính, không phải cứng nhất; hợp kim thường dẫn điện, nhiệt kém hơn kim loại cơ bản.')
+TF('Về hợp kim:',[['Kim loại cơ bản là kim loại chiếm thành phần chủ yếu trong hợp kim.',true],['Hợp kim thường có nhiều ưu điểm vượt trội về độ cứng, độ bền, khả năng chống ăn mòn.',true],['Hợp kim luôn dẫn điện, dẫn nhiệt tốt hơn kim loại cơ bản.',false],['Tính chất hoá học của hợp kim gần giống tính chất hoá học của kim loại cơ bản.',true]],'Kim loại cơ bản là kim loại chiếm thành phần chính, không phải cứng nhất; hợp kim thường dẫn điện, nhiệt kém hơn kim loại cơ bản.')
 ]),
 L('Sản xuất gang trong lò cao','Nguyên liệu: quặng sắt (hematite Fe2O3), than cốc, chất chảy (CaCO3), không khí giàu oxygen. Giai đoạn 1: C + O2 →{t°} CO2; CO2 + C →{t°} 2CO. Giai đoạn 2: Fe2O3 + 3CO →{t°} 2Fe + 3CO2 (sắt nóng chảy hoà tan carbon thành gang). Giai đoạn 3: CaCO3 →{t°} CaO + CO2; CaO + SiO2 →{t°} CaSiO3 (xỉ nổi lên trên gang lỏng, được tháo ra ngoài).',[
 O('Sắp xếp các giai đoạn sản xuất gang',['Đốt than cốc tạo khí CO','CO khử oxide sắt thành sắt','Tạo xỉ từ chất chảy và tạp chất','Tháo gang lỏng và xỉ ra ngoài'],'CO → khử Fe → xỉ → tháo gang.'),
 M('Chất khử oxide sắt trong lò cao là',['CO','O2','CaO','SiO2'],'Fe2O3 + 3CO → 2Fe + 3CO2.'),
-M('Nguyên liệu nào KHÔNG dùng để sản xuất gang?',['Nước vôi trong','Quặng sắt','Than cốc','Chất chảy CaCO3'],'Gang cần quặng sắt, than cốc, chất chảy, không khí.'),
+M('Nguyên liệu nào KHÔNG dùng để sản xuất gang?',['Quặng bauxite','Quặng hematite','Than cốc','Chất chảy CaCO3'],'Bauxite là quặng nhôm. Gang cần quặng sắt, than cốc, chất chảy, không khí.'),
 M('Phản ứng nào là phản ứng khử oxide sắt trong lò cao?',['Fe2O3 + 3CO →{t°} 2Fe + 3CO2','C + O2 →{t°} CO2','CaCO3 →{t°} CaO + CO2','CaO + SiO2 →{t°} CaSiO3'],'CO lấy oxygen của Fe2O3.'),
 M('Vai trò của chất chảy CaCO3 trong lò cao là',['tạo xỉ để loại tạp chất như SiO2','làm chất khử','làm nhiên liệu','làm chất xúc tác'],'CaCO3 → CaO; CaO + SiO2 → CaSiO3 (xỉ).'),
 F('Hoàn thành phương trình khử oxide sắt','Fe2O3 + ___CO →{t°} ___Fe + ___CO2',['3','2','1','4'],['3','2','3'],'Fe2O3 + 3CO → 2Fe + 3CO2.'),
@@ -254,7 +254,7 @@ TF('Khi nói về nucleic acid ở sinh vật nhân thực:',[['Gồm hai loại
 L('Cấu trúc và chức năng của DNA; khái niệm gene','DNA gồm hai mạch polynucleotide song song, ngược chiều, xoắn kép quanh trục. Các nucleotide trên hai mạch liên kết theo nguyên tắc bổ sung: A–T (2 liên kết hydrogen), G–C (3 liên kết). Một chu kì xoắn gồm 10 cặp nucleotide, dài 34 Å. Chức năng: lưu trữ, bảo quản, truyền đạt thông tin di truyền. Gene là đoạn DNA mang thông tin quy định một sản phẩm (chuỗi polypeptide hoặc RNA). Vận dụng nguyên tắc bổ sung: biết mạch này suy ra mạch kia.',[
 M('Nguyên tắc bổ sung trong cấu trúc DNA là',['A liên kết T, G liên kết C','A liên kết G, T liên kết C','A liên kết C, T liên kết G','A liên kết U, G liên kết C'],'A–T, G–C.'),
 M('Liên kết giữa hai mạch của DNA là liên kết',['hydrogen','ion','kim loại','peptide'],'Hai mạch liên kết với nhau bằng liên kết hydrogen giữa các base.'),
-M('Nếu trên một đoạn mạch đơn của phân tử DNA có trình tự − A − T − G − C − A − thì trình tự của đoạn mạch bổ sung tại vị trí đó là',['− T − A − C − G − T −','− T − A − C − A − T −','− A − T − G − X − A −','− A − C − G − T − A −'],'A→T, T→A, G→C, C→G, A→T.'),
+M('Nếu trên một đoạn mạch đơn của phân tử DNA có trình tự − A − T − G − C − A − thì trình tự của đoạn mạch bổ sung tại vị trí đó là',['− T − A − C − G − T −','− T − A − C − A − T −','− A − T − G − C − A −','− A − C − G − T − A −'],'A→T, T→A, G→C, C→G, A→T.'),
 M('Chức năng của DNA là',['lưu trữ, bảo quản và truyền đạt thông tin di truyền','vận chuyển amino acid','xúc tác phản ứng sinh hoá','cung cấp năng lượng cho tế bào'],'Chức năng của DNA.'),
 M('Gene là',['một đoạn của phân tử DNA mang thông tin quy định một sản phẩm nhất định','toàn bộ phân tử RNA','một amino acid','một loại protein'],'Gene là đoạn DNA.'),
 M('Một chu kì xoắn của DNA có chiều dài và gồm',['34 Å, 10 cặp nucleotide','20 Å, 10 cặp nucleotide','34 Å, 20 cặp nucleotide','3,4 Å, 10 cặp nucleotide'],'34 Å, 10 cặp nucleotide.'),
@@ -292,7 +292,7 @@ M('Dùng thấu kính phân kì quan sát dòng chữ, ta thấy',['dòng chữ 
 M('Hợp kim nào sau đây thường được dùng làm đồ gia dụng, thiết bị y tế… do cứng và khó bị gỉ?',['Inox','Gang','Thép','Duralumin'],'Inox: Fe, Cr, Ni, không gỉ.'),
 M('Nguyên tắc luyện thép từ gang là',['oxygen hoá một phần tạp chất (C, Si, Mn, S, P) thành oxide để giảm hàm lượng của chúng','dùng khí CO để khử oxide của iron thành iron ở nhiệt độ cao','dùng CaO hoặc CaCO3 để loại bỏ tạp chất trong gang','tăng thêm hàm lượng carbon trong gang để thu được thép'],'Luyện thép là giảm tạp chất bằng oxygen hoá.'),
 M('Nung một mẫu thép thường có khối lượng 10 gam trong O2 dư thu được 0,17353 lít khí CO2 (đkc). Thành phần phần trăm theo khối lượng của carbon trong mẫu thép đó là',['0,84%','0,82%','0,85%','0,86%'],'n(C) = 0,17353/24,79 = 0,007 mol ⇒ 0,084 g ⇒ 0,84%.'),
-M('Nếu trên một đoạn mạch đơn của phân tử DNA có trình tự − A − T − G − C − A − thì trình tự của đoạn mạch bổ sung tại vị trí đó là',['− T − A − C − G − T −','− T − A − C − A − T −','− A − T − G − X − A −','− A − C − G − T − A −'],'A–T, T–A, G–C, C–G, A–T.'),
+M('Nếu trên một đoạn mạch đơn của phân tử DNA có trình tự − A − T − G − C − A − thì trình tự của đoạn mạch bổ sung tại vị trí đó là',['− T − A − C − G − T −','− T − A − C − A − T −','− A − T − G − C − A −','− A − C − G − T − A −'],'A–T, T–A, G–C, C–G, A–T.'),
 M('Các nguyên tố hoá học tham gia trong thành phần của phân tử DNA là',['C, H, O, N, P','C, H, O, Na, S','C, H, O, P','C, H, N, P, Mg'],'DNA: C, H, O, N, P.'),
 M('Chức năng của rRNA là',['cấu tạo nên ribosome – nơi tổng hợp protein','lưu trữ và truyền đạt ổn định thông tin di truyền qua các thế hệ','truyền đạt thông tin di truyền từ nhân ra tế bào chất để tổng hợp protein','vận chuyển amino acid đến nơi tổng hợp chuỗi polypeptide'],'rRNA tạo nên ribosome.'),
 M('Một gene dài 4250 Å, số lượng nucleotide của gene đó là',['2500','1250','425','120'],'N = 2 . 4250/3,4 = 2500.'),
@@ -306,21 +306,183 @@ kexam('Đề thử số 4 (tập trung bài tính toán)','Toàn bộ là câu t
 kexam('Đề thử số 5 (lí thuyết ba phân môn)','Đề cố định: 15 câu chọn đáp án, 3 câu đúng/sai về lí thuyết các bài, thêm 1 câu nhìn hình thấu kính và 1 câu đúng/sai về DNA.',505,15,3,[['ck_lens_img',1],['ck_dna_tf',1]],20)
 ]});
 
+/* ========= BỔ SUNG: BÀI NÂNG CAO + ĐỀ THỬ 6–8 =========
+   Luôn thêm vào CUỐI mỗi phần: tiến độ đã lưu theo vị trí bài, và đề số 3, 5 bốc câu từ các bài ở trên. */
+
+/* ---------- Bộ sinh: các dạng toán trước đây còn thiếu ---------- */
+Object.assign(GEN,{
+ ck_lens_ao(){ const [f,d]=pk([[12,8],[15,10],[20,10],[20,15],[30,20],[18,12],[24,16],[10,5],[12,9],[16,12]]), h=pk([2,3,4,5,6]); const dp=d*f/(f-d), hp=h*dp/d, askH=Math.random()<.5;
+   return ty(`Vật sáng AB cao ${h} cm vuông góc với trục chính (A trên trục) của thấu kính hội tụ tiêu cự ${f} cm, cách thấu kính ${d} cm. ${askH?'Tính chiều cao của ảnh A′B′ (cm).':'Ảnh A′B′ cách thấu kính bao nhiêu cm?'}`,nv(askH?hp:dp),`Vật trong tiêu cự ⇒ ảnh ảo. d′/d = (d′ + f)/f ⇒ d′ = d.f/(f − d) = ${nf(dp)} cm; A′B′ = AB . d′/d = ${nf(hp)} cm.`); },
+ ck_lens_pk(){ const [f,d]=pk([[20,20],[30,15],[12,24],[20,30],[15,30],[24,12],[10,15],[18,36]]), h=pk([6,12,15,30]); const dp=d*f/(d+f), hp=h*dp/d, askH=Math.random()<.5;
+   return ty(`Vật sáng AB cao ${h} cm vuông góc với trục chính (A trên trục) của thấu kính phân kì tiêu cự ${f} cm, cách thấu kính ${d} cm. ${askH?'Tính chiều cao của ảnh A′B′ (cm).':'Ảnh A′B′ cách thấu kính bao nhiêu cm?'}`,nv(askH?hp:dp),`Thấu kính phân kì: ảnh ảo. d′/d = (f − d′)/f ⇒ d′ = d.f/(d + f) = ${nf(dp)} cm; A′B′ = AB . d′/d = ${nf(hp)} cm.`); },
+ ck_lens_timf(){ const [d,k,f]=pk([[24,1,12],[30,1,15],[30,2,20],[18,2,12],[16,3,12],[20,3,15],[25,4,20],[15,4,12]]);
+   return ty(`Vật sáng AB đặt vuông góc với trục chính, cách thấu kính hội tụ ${d} cm, cho ảnh thật ${k===1?'cao bằng vật':`cao gấp ${k} lần vật`}. Tính tiêu cự của thấu kính (cm).`,[String(f)],`d′/d = ${k} ⇒ d′ = ${k*d} cm. 1/f = 1/d + 1/d′ = 1/${d} + 1/${k*d} ⇒ f = ${f} cm.`); },
+ ck_gang_H(){ const x=pk([60,70,80]), T=pk([2,4,5,10]), H=pk([80,90,95]), y=pk([94,95,96]); const fe=T*1000*x/100*112/160*H/100, g=fe/(y/100);
+   return ty(`Từ ${T} tấn quặng hematite chứa ${x}% Fe2O3, sản xuất được bao nhiêu kg gang chứa ${y}% Fe, biết hiệu suất quá trình là ${H}%? (làm tròn đến hàng phần mười)`,nv(g,1),`m(Fe2O3) = ${T*1000*x/100} kg; Fe chiếm 70% ⇒ ${nf(T*1000*x/100*.7,1)} kg; nhân hiệu suất ${H}% còn ${nf(fe,2)} kg Fe; m(gang) = ${nf(fe,2)} : ${y}% ≈ ${nf(g,1)} kg.`); },
+ ck_gang_quang(){ const x=pk([60,70,80,90]), q=ri(2,10), fe=q*x/100*.7;
+   return ty(`Cần bao nhiêu tấn quặng hematite chứa ${x}% Fe2O3 để thu được ${nf(fe,3)} tấn sắt (hiệu suất 100%)?`,[String(q)],`m(Fe2O3) = ${nf(fe,3)} . 160/112 = ${nf(q*x/100,2)} tấn ⇒ m(quặng) = ${nf(q*x/100,2)} : ${x}% = ${q} tấn.`); },
+ ck_dna_ck(){ const c=ri(60,250), byL=Math.random()<.5;
+   return ty(`Một gene ${byL?`dài ${nf(c*34,0)} Å`:`có ${c*20} nucleotide`}. Gene đó có bao nhiêu chu kì xoắn?`,[String(c)],byL?`Mỗi chu kì dài 34 Å ⇒ ${nf(c*34,0)} : 34 = ${c}.`:`Mỗi chu kì có 20 nucleotide ⇒ ${c*20} : 20 = ${c}.`); },
+ ck_dna_tile(){ const N=pk([1200,1500,2400,3000,3600]), a=pk([15,20,30,35]), A=N*a/100, G=N/2-A, hoi=pk(['G','H']);
+   return ty(`Một gene dài ${nf(N*1.7,0)} Å, có nucleotide loại A chiếm ${a}% tổng số. ${hoi==='G'?'Tính số nucleotide loại G.':'Tính số liên kết hydrogen của gene.'}`,[String(hoi==='G'?G:2*A+3*G)],`N = 2L/3,4 = ${N}; A = ${a}% . ${N} = ${A}; G = N/2 − A = ${G}${hoi==='H'?`; H = 2A + 3G = ${2*A+3*G}`:''}.`); },
+ ck_dna_Hrev(){ const {A,G}=DNAV(), N=2*(A+G), H=2*A+3*G, hoi=pk(['A','G']);
+   return ty(`Một phân tử DNA có ${N} nucleotide và ${H} liên kết hydrogen. Tính số nucleotide loại ${hoi}.`,[String(hoi==='A'?A:G)],`2A + 2G = ${N} và 2A + 3G = ${H}. Trừ hai phương trình: G = ${H} − ${N} = ${G}; A = ${N/2} − ${G} = ${A}.`); },
+ ck_dna_mach1(){ const N=pk([1800,2400,3000]), A1=pk([150,200,250,300]), T1=pk([300,350,400]), A=A1+T1, G=N/2-A;
+   return ty(`Một gene có ${N} nucleotide. Trên mạch 1 có A1 = ${A1}, T1 = ${T1}. Tính số nucleotide loại G của cả gene.`,[String(G)],`A = A1 + A2 = A1 + T1 = ${A}. G = N/2 − A = ${N/2} − ${A} = ${G}.`); }
+});
+
+/* ---------- Bài nâng cao ---------- */
+KH[0].lessons.push(
+L('Nâng cao: ảnh ảo, thấu kính phân kì, tìm tiêu cự','Ba dạng hay làm mất điểm. Vẫn chỉ dùng hai cặp tam giác đồng dạng:\nHội tụ, ảnh ảo (d < f): d′/d = (d′ + f)/f ⇒ d′ = d.f/(f − d).\nPhân kì: d′/d = (f − d′)/f ⇒ d′ = d.f/(d + f).\nTìm f (ảnh thật): từ d′/d = k suy ra d′ = k.d, rồi 1/f = 1/d + 1/d′.\nMẹo kiểm tra: ảnh ảo của hội tụ phải LỚN hơn vật, ảnh của phân kì phải NHỎ hơn vật.',[
+Ty('Vật AB cao 2 cm cách thấu kính hội tụ 8 cm, tiêu cự 12 cm. Tính chiều cao ảnh A′B′ (cm).',['6'],'d < f nên ảnh ảo: d′ = 8.12/(12 − 8) = 24 cm; A′B′ = 2 . 24/8 = 6 cm.'),
+Ty('Vật AB cao 6 cm cách thấu kính phân kì 15 cm, tiêu cự 30 cm. Tính chiều cao ảnh A′B′ (cm).',['4'],'d′ = 15.30/(15 + 30) = 10 cm; A′B′ = 6 . 10/15 = 4 cm.'),
+M('Một học sinh tính được ảnh của vật qua thấu kính phân kì cao gấp 2 lần vật. Kết luận đúng là',['bạn ấy tính sai vì ảnh qua thấu kính phân kì luôn nhỏ hơn vật','đúng, vì vật nằm trong tiêu cự','đúng, vì vật nằm ngoài 2f','đúng, nếu ảnh hứng được trên màn'],'Thấu kính phân kì luôn cho ảnh ảo nhỏ hơn vật.')
+],[['ck_lens_ao',2],['ck_lens_pk',2],['ck_lens_timf',2]],{k:'Vận dụng',min:9}));
+
+KH[1].lessons.push(
+L('Tách kim loại (bổ sung theo sách giáo khoa)','Phần này nằm trong Bài 20 của sách nhưng đề cương trường không ghi riêng: em hỏi lại thầy cô xem có thi không.\nCách tách chọn theo độ hoạt động hoá học:\nKim loại mạnh (Na, Ca, Mg, Al): điện phân nóng chảy, ví dụ 2Al2O3 →{đpnc} 4Al + 3O2.\nKim loại trung bình (Zn, Fe): nhiệt luyện (khử oxide bằng C, CO...), ví dụ ZnO + C →{t°} Zn + CO. Quặng ZnS phải đốt trước: 2ZnS + 3O2 →{t°} 2ZnO + 2SO2.\nKim loại yếu (Ag, Au): mở rộng, dùng thuỷ luyện.',[
+M('Phương pháp dùng để tách aluminium trong công nghiệp là',['điện phân nóng chảy aluminium oxide','khử aluminium oxide bằng CO','nung quặng trong không khí','lọc cơ học'],'Al hoạt động hoá học mạnh nên dùng điện phân nóng chảy.'),
+M('Kim loại nào sau đây thường được tách bằng phương pháp nhiệt luyện?',['Fe','Na','Ca','Mg'],'Fe hoạt động trung bình: khử oxide bằng CO.'),
+M('Khi đốt quặng ZnS trong oxygen, sản phẩm thu được là',['ZnO và SO2','Zn và SO2','ZnSO4','Zn và S'],'2ZnS + 3O2 → 2ZnO + 2SO2, sau đó khử ZnO bằng C.'),
+M('Phản ứng nào là phản ứng nhiệt luyện tách kim loại?',['ZnO + C →{t°} Zn + CO','CaCO3 →{t°} CaO + CO2','C + O2 →{t°} CO2','CaO + SiO2 →{t°} CaSiO3'],'Chỉ phản ứng đầu tạo ra kim loại.'),
+P('Ghép kim loại với phương pháp tách phù hợp',[['Na, Mg, Al','Điện phân nóng chảy'],['Zn, Fe','Nhiệt luyện'],['Ag, Au','Thuỷ luyện']],'Kim loại càng mạnh càng khó tách.'),
+TF('Về tách kim loại:',[['Phương pháp tách phụ thuộc độ hoạt động hoá học của kim loại.',true],['Có thể dùng CO khử Al2O3 để sản xuất nhôm.',false],['Trong nhiệt luyện kẽm, carbon đóng vai trò chất khử.',true],['Na được tách bằng cách nung quặng với than.',false]],'Al, Na hoạt động mạnh nên phải điện phân nóng chảy.')
+],[],{min:6}),
+L('Nâng cao: gang, thép có hiệu suất và bài toán ngược','Ba bước cho mọi bài quặng – gang:\n1) Đổi khối lượng quặng ra khối lượng Fe2O3 (nhân %).\n2) Đổi Fe2O3 ra Fe (nhân 112/160).\n3) Nhân hiệu suất, rồi chia cho %Fe trong gang.\nBài ngược (hỏi quặng): làm ngược lại, phép nhân thành phép chia.',[
+Ty('Cần bao nhiêu tấn quặng hematite chứa 80% Fe2O3 để thu được 1,12 tấn sắt (hiệu suất 100%)?',['2'],'m(Fe2O3) = 1,12 . 160/112 = 1,6 tấn ⇒ quặng = 1,6 : 80% = 2 tấn.'),
+Ty('Khử hoàn toàn 16 gam Fe2O3 bằng CO dư. Tính khối lượng sắt thu được (gam).',['11,2','11.2'],'n(Fe2O3) = 0,1 mol ⇒ n(Fe) = 0,2 mol ⇒ 11,2 g.')
+],[['ck_gang_H',3],['ck_gang_quang',2],['ck_alloy_c',2]],{k:'Vận dụng',min:9}));
+
+KH[2].lessons.push(
+L('Nâng cao: bài toán ngược trên DNA và gene','Luôn tìm N trước (từ L hoặc số chu kì), rồi tìm A và G.\nBiết %A: A = %A . N, G = N/2 − A.\nBiết N và H: G = H − N, A = N/2 − G.\nBiết một mạch: A = A1 + T1, G = G1 + C1.\nSố chu kì xoắn = N/20 = L/34.',[
+Ty('Một phân tử DNA có 2400 nucleotide và 3100 liên kết hydrogen. Tính số nucleotide loại A.',['500'],'G = H − N = 3100 − 2400 = 700; A = 1200 − 700 = 500.'),
+Ty('Một phân tử DNA dài 0,51 μm. Tính tổng số nucleotide.',['3000'],'0,51 μm = 5100 Å; N = 2 . 5100/3,4 = 3000.')
+],[['ck_dna_ck',2],['ck_dna_tile',2],['ck_dna_Hrev',2],['ck_dna_mach1',2]],{k:'Vận dụng',min:10}));
+
+/* ---------- Đề thử 6–8: đề cố định, câu mới, đúng cấu trúc 3 phần ---------- */
+const MT='25 câu · tự canh 60 phút, không dùng gợi ý.\nPhần I: 16 câu chọn đáp án (0,25 điểm/câu = 4 điểm).\nPhần II: 3 câu đúng/sai (1 điểm/câu = 3 điểm; thường tính đúng 1, 2, 3, 4 ý được 0,1 · 0,25 · 0,5 · 1 điểm).\nPhần III: 6 câu trả lời ngắn (0,5 điểm/câu = 3 điểm).\nThang điểm do app đề xuất, không phải của trường. Làm ra giấy, chỉ tính câu đúng ngay lần đầu.';
+const de=(h,lead,mcs,tfs,tls)=>({...L(h,lead+'\n'+MT,[...mcs,...tfs,...tls],[],{k:'Đề thử'}),fixed:1});
+const S=(q,o,w,svg)=>({...M(q,o,w),svg});
+
+KH[3].lessons.push(
+de('Đề thử số 6 · mức chuẩn','Kiểm tra kiến thức nền của cả ba bài.',[
+M('Chiếu chùm sáng song song với trục chính vào một thấu kính, chùm tia ló hội tụ tại một điểm. Điểm đó và loại thấu kính là',['tiêu điểm chính; thấu kính hội tụ','quang tâm; thấu kính hội tụ','tiêu điểm chính; thấu kính phân kì','quang tâm; thấu kính phân kì'],'Chùm song song hội tụ tại tiêu điểm chính của thấu kính hội tụ.'),
+M('Tiêu cự của thấu kính là khoảng cách',['từ quang tâm đến tiêu điểm chính','giữa hai tiêu điểm chính','từ vật đến thấu kính','từ ảnh đến thấu kính'],'f = OF = OF′.'),
+M('Thấu kính hội tụ có hai tiêu điểm cách nhau 36 cm. Vật đặt cách thấu kính 45 cm cho ảnh',['thật, ngược chiều, nhỏ hơn vật','thật, ngược chiều, lớn hơn vật','ảo, cùng chiều, lớn hơn vật','thật, ngược chiều, bằng vật'],'f = 18 cm, 2f = 36 cm; d = 45 cm > 2f.'),
+M('Đặt thấu kính sát trang sách thấy chữ cùng chiều và to hơn. Phát biểu đúng là',['thấu kính hội tụ, trang sách nằm trong tiêu cự, ảnh ảo','thấu kính phân kì, ảnh ảo','thấu kính hội tụ, trang sách nằm ngoài tiêu cự, ảnh thật','thấu kính phân kì, ảnh thật'],'Cùng chiều ⇒ ảnh ảo; lớn hơn ⇒ hội tụ (kính lúp).'),
+S('Quan sát hình vẽ đường đi tia sáng. Nhận xét đúng là',['thấu kính phân kì, ảnh ảo, cùng chiều, nhỏ hơn vật','thấu kính hội tụ, ảnh ảo, cùng chiều, nhỏ hơn vật','thấu kính phân kì, ảnh thật, ngược chiều, nhỏ hơn vật','thấu kính hội tụ, ảnh thật, cùng chiều, nhỏ hơn vật'],'Thấu kính giữa mỏng rìa dày là phân kì; ảnh A′B′ vẽ nét đứt, cùng chiều, nhỏ hơn.',lensSVG('pk',50,100,32)),
+M('Vật AB đặt trước thấu kính hội tụ tiêu cự 12 cm cho ảnh thật cao bằng vật. Vật cách thấu kính',['24 cm','12 cm','6 cm','36 cm'],'Ảnh thật bằng vật khi d = 2f.'),
+M('Hợp kim là vật liệu kim loại',['chứa ít nhất một kim loại cơ bản và một số kim loại hoặc phi kim khác','chỉ gồm các phi kim','chỉ gồm một kim loại nguyên chất','là hợp chất của kim loại với oxygen'],'Định nghĩa hợp kim.'),
+M('Kim loại cơ bản của duralumin là',['aluminium (Al)','copper (Cu)','magnesium (Mg)','iron (Fe)'],'Duralumin là hợp kim của nhôm.'),
+M('Gang được dùng đúc nắp cống, bệ máy chủ yếu vì',['cứng và dễ đúc thành khuôn','dẻo, dễ dát mỏng','không chứa carbon','nhẹ hơn nhôm'],'Gang cứng (nhưng giòn), phù hợp chi tiết đúc.'),
+M('Một hợp kim của sắt chứa 0,4% carbon (không có chromium, nickel). Đó là',['thép','gang','duralumin','sắt nguyên chất'],'Hàm lượng carbon dưới 2% là thép.'),
+M('Phản ứng tạo xỉ trong lò cao là',['CaO + SiO2 →{t°} CaSiO3','C + O2 →{t°} CO2','CO2 + C →{t°} 2CO','Fe2O3 + 3CO →{t°} 2Fe + 3CO2'],'CaSiO3 là xỉ.'),
+M('Đường có trong nucleotide của RNA là',['ribose','deoxyribose','glucose','saccharose'],'RNA: ribose; DNA: deoxyribose.'),
+M('Trong DNA, theo nguyên tắc bổ sung, guanine (G) liên kết với',['cytosine (C)','adenine (A)','thymine (T)','uracil (U)'],'G – C, 3 liên kết hydrogen.'),
+M('Một đoạn mạch có trình tự − G − G − A − T − C − A −. Đoạn mạch bổ sung trong DNA là',['− C − C − T − A − G − T −','− C − C − U − A − G − U −','− G − G − A − T − C − A −','− C − C − A − T − G − A −'],'G→C, A→T, T→A, C→G. DNA không có U.'),
+M('Chỉ với 4 loại nucleotide, DNA vẫn rất đa dạng là do',['số lượng, thành phần và trình tự sắp xếp các nucleotide khác nhau','mỗi phân tử DNA dùng một loại đường riêng','mỗi phân tử DNA có loại base riêng','số mạch của DNA thay đổi'],'Đa dạng nhờ cách sắp xếp.'),
+M('Hai đoạn DNA dài bằng nhau, đoạn 1 có nhiều cặp G – C hơn. Nhận xét đúng là',['đoạn 1 có nhiều liên kết hydrogen hơn','đoạn 1 có nhiều nucleotide hơn','đoạn 1 có nhiều chu kì xoắn hơn','hai đoạn có số liên kết hydrogen bằng nhau'],'Cùng chiều dài ⇒ cùng N; G – C có 3 liên kết, A – T có 2.')
+],[
+TF('Vật AB cao 4 cm vuông góc trục chính, cách thấu kính hội tụ 36 cm, tiêu cự 12 cm.',[['Ảnh A′B′ là ảnh thật.',true],['Ảnh cách thấu kính 18 cm.',true],['Ảnh cao 8 cm.',false],['Dời vật đến cách thấu kính 24 cm thì ảnh cao bằng vật.',true]],'d′ = 36.12/24 = 18 cm; A′B′ = 4 . 18/36 = 2 cm; 24 cm = 2f.'),
+TF('Về sản xuất gang và thép:',[['Nguyên liệu sản xuất gang gồm quặng sắt, than cốc, chất chảy và không khí giàu oxygen.',true],['Trong lò cao, chất khử oxide sắt chủ yếu là khí CO2.',false],['Khi luyện thép, carbon trong gang bị oxygen hoá nên hàm lượng giảm.',true],['Thép có hàm lượng carbon cao hơn gang.',false]],'Chất khử là CO; thép dưới 2% C, gang 2–5% C.'),
+TF('Một gene có 3000 nucleotide, trong đó A = 600.',[['Số nucleotide loại G là 900.',true],['Chiều dài của gene là 5100 Å.',true],['Gene có 300 chu kì xoắn.',false],['Gene có 3900 liên kết hydrogen.',true]],'G = 1500 − 600 = 900; L = 1500 . 3,4 = 5100 Å; chu kì = 3000/20 = 150; H = 1200 + 2700 = 3900.')
+],[
+Ty('Vật AB cách thấu kính hội tụ 24 cm, tiêu cự 8 cm. Ảnh cách thấu kính bao nhiêu cm?',['12'],'d′ = 24.8/(24 − 8) = 12 cm.'),
+Ty('Vật AB cao 5 cm cách thấu kính hội tụ 30 cm, tiêu cự 10 cm. Tính chiều cao ảnh (cm).',['2,5','2.5'],'d′ = 30.10/20 = 15 cm; A′B′ = 5 . 15/30 = 2,5 cm.'),
+Ty('Khử hoàn toàn 32 gam Fe2O3 bằng CO dư. Khối lượng sắt thu được là bao nhiêu gam?',['22,4','22.4'],'n(Fe2O3) = 0,2 mol ⇒ n(Fe) = 0,4 mol ⇒ 22,4 g.'),
+Ty('Cần bao nhiêu lít khí CO (đkc) để khử hoàn toàn 16 gam Fe2O3? (làm tròn 2 chữ số thập phân)',['7,44','7.44','7,437'],'n(CO) = 3 . 0,1 = 0,3 mol ⇒ V = 0,3 . 24,79 ≈ 7,44 lít.'),
+Ty('Một phân tử DNA có 120 chu kì xoắn. Tổng số nucleotide là bao nhiêu?',['2400'],'N = 120 . 20 = 2400.'),
+Ty('Một gene dài 5100 Å có A chiếm 30% tổng số nucleotide. Số nucleotide loại G là bao nhiêu?',['600'],'N = 3000; %G = 20% ⇒ G = 600.')
+]),
+
+de('Đề thử số 7 · mức khá','Nhiều câu thông hiểu và vận dụng hơn đề số 6.',[
+M('Trường hợp nào thu được ảnh hứng được trên màn?',['Thấu kính rìa mỏng, vật đặt ngoài tiêu cự','Thấu kính rìa dày, vật đặt ngoài tiêu cự','Thấu kính rìa mỏng, vật đặt trong tiêu cự','Thấu kính rìa dày, vật đặt trong tiêu cự'],'Chỉ thấu kính hội tụ với vật ngoài tiêu cự cho ảnh thật.'),
+M('Tia sáng nào truyền thẳng qua thấu kính (không đổi hướng)?',['Tia tới đi qua quang tâm','Tia tới song song trục chính','Tia tới đi qua rìa thấu kính','Mọi tia tới'],'Tia qua quang tâm O truyền thẳng.'),
+M('Hứng ảnh của một toà nhà ở rất xa qua thấu kính hội tụ, ảnh rõ nét khi màn cách thấu kính 10 cm. Tiêu cự của thấu kính khoảng',['10 cm','5 cm','20 cm','15 cm'],'Vật rất xa cho chùm tới gần song song, ảnh nằm ở tiêu điểm.'),
+M('Dịch vật từ rất xa lại gần thấu kính hội tụ (vẫn ngoài tiêu cự), ảnh thật sẽ',['ra xa thấu kính và lớn dần','lại gần thấu kính và nhỏ dần','đứng yên và lớn dần','ra xa thấu kính và nhỏ dần'],'d giảm thì d′ tăng, ảnh lớn dần.'),
+M('Vật cách thấu kính hội tụ 30 cm cho ảnh thật cao gấp đôi vật. Tiêu cự của thấu kính là',['20 cm','15 cm','30 cm','60 cm'],'d′ = 60 cm; f = 30.60/90 = 20 cm.'),
+M('Vật cách thấu kính phân kì 20 cm, tiêu cự 20 cm. Ảnh cách thấu kính và cao thế nào so với vật?',['10 cm, cao bằng một nửa vật','20 cm, cao bằng vật','40 cm, cao gấp đôi vật','10 cm, cao gấp đôi vật'],'d′ = 20.20/40 = 10 cm; A′B′/AB = 10/20.'),
+M('Inox khác thép thường chủ yếu do có thêm',['chromium (Cr) và nickel (Ni)','copper (Cu) và magnesium (Mg)','aluminium (Al)','chì (Pb)'],'Cr, Ni giúp không gỉ.'),
+M('Nguyên liệu chính để luyện thép là',['gang hoặc thép phế liệu và khí oxygen','quặng sắt, than cốc và không khí','quặng bauxite và than cốc','sắt và khí hydrogen'],'Luyện thép đi từ gang.'),
+M('Vỏ máy bay làm bằng duralumin thay vì nhôm nguyên chất vì duralumin',['vẫn nhẹ nhưng cứng và bền hơn','nặng hơn nên bay ổn định','dẫn điện tốt hơn','không chứa nhôm'],'Hợp kim cứng, bền hơn kim loại nguyên chất.'),
+M('Thứ tự các giai đoạn chính trong lò cao là',['tạo khí CO → khử oxide sắt → tạo xỉ','khử oxide sắt → tạo khí CO → tạo xỉ','tạo xỉ → khử oxide sắt → tạo khí CO','tạo khí CO → tạo xỉ → oxygen hoá carbon'],'Có CO mới khử được oxide sắt.'),
+M('Khi luyện thép, carbon trong gang được loại ra chủ yếu ở dạng',['oxide thể khí (CO, CO2)','carbon rắn nổi lên','muối carbonate tan trong thép','kim loại mới'],'C bị oxygen hoá thành khí thoát ra.'),
+M('Cấu trúc không gian của DNA gồm',['hai mạch polynucleotide song song, ngược chiều, xoắn quanh một trục','một mạch polynucleotide xoắn','hai mạch song song cùng chiều, không xoắn','ba mạch xoắn vào nhau'],'Mô hình xoắn kép.'),
+M('Ribosome được cấu tạo từ',['rRNA và protein','mRNA và lipid','tRNA và DNA','DNA và protein'],'rRNA cùng protein tạo ribosome.'),
+M('Phân tử DNA có A chiếm 20% tổng số nucleotide. Tỉ lệ C là',['30%','20%','40%','80%'],'%A + %C = 50%.'),
+M('Phát biểu đúng về gene là',['một phân tử DNA thường chứa nhiều gene','mỗi phân tử DNA chỉ là một gene','gene nằm bên trong protein','gene cấu tạo từ amino acid'],'Gene là một đoạn của DNA.'),
+M('Trong phân tử DNA mạch kép, tỉ số nào luôn bằng 1?',['(A + G)/(T + C)','(A + T)/(G + C)','A/G','C/T'],'A = T, G = C ⇒ A + G = T + C.')
+],[
+TF('Vật AB đặt trước một thấu kính cho ảnh ảo, cùng chiều, cao bằng 1/3 vật.',[['Đó là thấu kính phân kì.',true],['Có thể hứng ảnh này trên màn.',false],['Ảnh nằm gần thấu kính hơn vật.',true],['Đưa vật ra xa hơn thì ảnh vẫn là ảnh ảo.',true]],'Ảnh ảo nhỏ hơn vật ⇒ phân kì; d′/d = 1/3 nên ảnh gần thấu kính hơn.'),
+TF('Về một số hợp kim:',[['Gang và thép đều có kim loại cơ bản là sắt.',true],['Gang cứng nhưng giòn hơn thép.',true],['Kim loại cơ bản của duralumin là đồng.',false],['Trong không khí ẩm, inox dễ bị gỉ hơn sắt.',false]],'Duralumin có kim loại cơ bản là nhôm; inox là thép không gỉ.'),
+TF('So sánh DNA và RNA:',[['Đều cấu tạo theo nguyên tắc đa phân.',true],['Đơn phân của cả hai đều chứa đường deoxyribose.',false],['mRNA, tRNA, rRNA có chức năng khác nhau.',true],['Trong mọi phân tử RNA luôn có A = U và G = C.',false]],'RNA chứa ribose, thường một mạch nên không bắt buộc A = U.')
+],[
+Ty('Vật AB cao 2 cm cách thấu kính hội tụ 8 cm, tiêu cự 12 cm. Tính chiều cao ảnh (cm).',['6'],'Ảnh ảo: d′ = 8.12/4 = 24 cm; A′B′ = 2 . 24/8 = 6 cm.'),
+Ty('Vật cách thấu kính hội tụ 15 cm cho ảnh thật cách thấu kính 30 cm. Tiêu cự là bao nhiêu cm?',['10'],'f = 15.30/45 = 10 cm.'),
+Ty('Cần bao nhiêu tấn quặng hematite chứa 80% Fe2O3 để thu được 2,24 tấn sắt (hiệu suất 100%)?',['4'],'m(Fe2O3) = 2,24 . 160/112 = 3,2 tấn ⇒ quặng = 3,2 : 80% = 4 tấn.'),
+Ty('Đốt 5 gam một mẫu gang trong O2 dư thu được 0,4958 lít CO2 (đkc). Tính %C trong mẫu gang.',['4,8','4.8'],'n(C) = 0,4958/24,79 = 0,02 mol ⇒ 0,24 g ⇒ 4,8%.'),
+Ty('Một gene có 90 chu kì xoắn, A chiếm 20%. Số liên kết hydrogen của gene là bao nhiêu?',['2340'],'N = 1800; A = 360; G = 540; H = 720 + 1620 = 2340.'),
+Ty('Một phân tử DNA có 3000 nucleotide và 3800 liên kết hydrogen. Số nucleotide loại A là bao nhiêu?',['700'],'G = 3800 − 3000 = 800; A = 1500 − 800 = 700.')
+]),
+
+de('Đề thử số 8 · phân loại','Có câu khó để bứt điểm 9–10. Làm sau khi đã chắc đề 6 và 7.',[
+M('Dụng cụ nào sau đây dùng thấu kính hội tụ?',['Kính lúp','Gương phẳng','Lăng kính','Tấm kính cửa sổ'],'Kính lúp là thấu kính hội tụ tiêu cự ngắn.'),
+M('Ảnh của vật qua một thấu kính cùng chiều và lớn hơn vật. Khi đó',['thấu kính hội tụ, vật trong khoảng tiêu cự','thấu kính hội tụ, vật ngoài 2f','thấu kính phân kì, vật trong tiêu cự','thấu kính phân kì, vật ngoài tiêu cự'],'Chỉ hội tụ mới cho ảnh ảo lớn hơn vật.'),
+M('Đang có ảnh thật rõ nét trên màn qua thấu kính hội tụ, dùng bìa đen che nửa dưới thấu kính. Trên màn',['vẫn thấy đủ cả vật nhưng ảnh mờ hơn','mất nửa trên của ảnh','mất nửa dưới của ảnh','không còn ảnh'],'Mỗi điểm của vật vẫn có tia đi qua nửa còn lại, chỉ ít ánh sáng hơn.'),
+S('Quan sát hình: khoảng cách d từ vật AB đến thấu kính thoả mãn',['f < d < 2f','d > 2f','d < f','d = 2f'],'OA lớn hơn OF nhưng nhỏ hơn hai lần OF; ảnh thật lớn hơn vật.',lensSVG('ht',50,75,32)),
+M('Vật cách thấu kính hội tụ 10 cm cho ảnh ảo cao gấp 3 lần vật. Tiêu cự là',['15 cm','7,5 cm','30 cm','40 cm'],'d′ = 30 cm (ảo): 1/f = 1/10 − 1/30 ⇒ f = 15 cm.'),
+M('Vật và màn cách nhau 80 cm, thấu kính hội tụ đặt giữa cho ảnh rõ trên màn, cao bằng vật. Tiêu cự là',['20 cm','40 cm','80 cm','10 cm'],'d = d′ = 40 cm = 2f ⇒ f = 20 cm.'),
+M('Trong các hợp kim gang, thép, duralumin, inox, số hợp kim có kim loại cơ bản là sắt là',['3','2','4','1'],'Gang, thép, inox; duralumin là hợp kim nhôm.'),
+M('Để loại SiO2 lẫn trong quặng khi luyện gang, người ta thêm',['CaCO3','NaCl','H2O','Al2O3'],'CaCO3 → CaO; CaO + SiO2 → CaSiO3.'),
+M('Chất nào có phần trăm khối lượng sắt cao nhất? (Fe = 56, O = 16, C = 12, S = 32)',['Fe3O4','Fe2O3','FeCO3','FeS2'],'Fe3O4 ≈ 72,4%; Fe2O3 = 70%; FeCO3 ≈ 48%; FeS2 ≈ 47%.'),
+M('Khí độc có trong khí thải lò cao, cần xử lí trước khi thải ra là',['CO','N2','O2','Ar'],'CO rất độc.'),
+M('Hàm lượng carbon trong gang là',['từ 2% đến 5%','dưới 2%','từ 5% đến 10%','trên 10%'],'Gang 2–5% C.'),
+M('Gene mang thông tin quy định',['một chuỗi polypeptide hoặc một phân tử RNA','một phân tử đường','một phân tử lipid','một nguyên tố hoá học'],'Khái niệm gene.'),
+M('Đoạn DNA có một mạch là − A − A − T − G − C − C −. Số liên kết hydrogen của đoạn DNA này là',['15','12','18','16'],'3 cặp A – T (6) + 3 cặp G – C (9) = 15.'),
+M('Một mạch của đoạn DNA có A1 = 100, T1 = 200, G1 = 300, C1 = 400. Số nucleotide loại A của cả đoạn là',['300','100','200','700'],'A = A1 + T1 = 300.'),
+M('DNA có 3000 nucleotide và A/G = 2/3. Số nucleotide loại G là',['900','600','1200','1500'],'A + G = 1500; A : G = 2 : 3 ⇒ G = 900.'),
+M('Một nucleic acid có các base A, U, G, C. Đó là',['RNA','DNA','gene','protein'],'Base U chỉ có ở RNA.')
+],[
+TF('Vật AB cao 3 cm vuông góc trục chính, cách thấu kính hội tụ 10 cm, tiêu cự 15 cm.',[['A′B′ là ảnh ảo, cùng chiều với vật.',true],['Ảnh cao 9 cm.',true],['Ảnh cách thấu kính 6 cm.',false],['Thay bằng thấu kính phân kì cùng tiêu cự, ảnh cao 1,8 cm.',true]],'Hội tụ: d′ = 30 cm, cao 9 cm. Phân kì: d′ = 6 cm, cao 1,8 cm.'),
+TF('Một lò cao dùng 100 tấn quặng hematite chứa 60% Fe2O3.',[['Thành phần chính của quặng hematite là Fe2O3.',true],['Lượng quặng trên có 60 tấn Fe2O3.',true],['Khối lượng sắt tối đa thu được là 60 tấn.',false],['CaCO3 được thêm vào để tạo xỉ.',true]],'Fe chỉ chiếm 70% khối lượng Fe2O3 ⇒ tối đa 42 tấn.'),
+TF('Một gene dài 4080 Å, có 3120 liên kết hydrogen.',[['Gene có 2400 nucleotide.',true],['Số nucleotide loại A là 480.',true],['Nucleotide loại G chiếm 30% tổng số.',true],['Gene có 240 chu kì xoắn.',false]],'N = 2400; G = 3120 − 2400 = 720 (30%); A = 480; chu kì = 120.')
+],[
+Ty('Vật AB cao 6 cm cách thấu kính phân kì 15 cm, tiêu cự 30 cm. Tính chiều cao ảnh (cm).',['4'],'d′ = 15.30/45 = 10 cm; A′B′ = 6 . 10/15 = 4 cm.'),
+Ty('Thấu kính hội tụ tiêu cự 20 cm cho ảnh thật cao gấp 4 lần vật. Vật cách thấu kính bao nhiêu cm?',['25'],'d′ = 4d; 1/20 = 1/d + 1/(4d) = 5/(4d) ⇒ d = 25 cm.'),
+Ty('Từ 2 tấn quặng chứa 80% Fe2O3 sản xuất được bao nhiêu tấn gang chứa 95% Fe, biết hiệu suất 95%?',['1,12','1.12'],'m(Fe) = 2 . 80% . 112/160 . 95% = 1,064 tấn ⇒ gang = 1,064 : 95% = 1,12 tấn.'),
+Ty('Đốt hoàn toàn 24 gam carbon thành CO2 cần bao nhiêu lít O2 (đkc)?',['49,58','49.58'],'n(C) = 2 mol = n(O2) ⇒ V = 2 . 24,79 = 49,58 lít.'),
+Ty('Một phân tử DNA dài 0,68 μm. Tổng số nucleotide là bao nhiêu?',['4000'],'0,68 μm = 6800 Å; N = 2 . 6800/3,4 = 4000.'),
+Ty('Một gene có 3000 nucleotide, trên mạch 1 có A1 = 200, T1 = 400. Số nucleotide loại G của gene là bao nhiêu?',['900'],'A = 200 + 400 = 600; G = 1500 − 600 = 900.')
+]));
+
 window.KHTN_CK=KH;
 window.KHTN_DC2=[
+{t:'Cách ôn và cấu trúc đề',qa:[
+['Đề thi hỏi những gì, nên chia thời gian thế nào?','60 phút, 100% trắc nghiệm, 3 dạng: chọn đáp án, đúng/sai, trả lời ngắn.\nGợi ý chia giờ: khoảng 20 phút chọn đáp án, 15 phút đúng/sai, 20 phút trả lời ngắn, 5 phút soát lại.\nCâu nào quá 2 phút thì đánh dấu, làm sau.'],
+['Cần đạt được gì ở từng mức?','Nhận biết: nêu đúng khái niệm, thành phần, kí hiệu.\nThông hiểu: phân biệt, giải thích vì sao, đọc được hình vẽ.\nVận dụng: tính d′, A′B′, f; bài quặng – gang – thép; bài DNA xuôi và ngược.'],
+['Lộ trình ôn gợi ý','1. Đọc đề cương này, che phần đáp án và tự trả lời.\n2. Học thẻ nhớ, làm các bài luyện của từng bài.\n3. Làm bài "Nâng cao".\n4. Làm đề 6 → 7 → 8, mỗi đề canh 60 phút; ghi lại câu sai và ôn đúng bài đó.']]},
 {t:'Vật lí · Bài 8: Thấu kính',qa:[
 ['Trình bày cấu tạo và phân loại thấu kính','Thấu kính là khối chất trong suốt (thuỷ tinh, nhựa) giới hạn bởi hai mặt cong hoặc một mặt cong và một mặt phẳng. Thấu kính hội tụ có rìa mỏng hơn phần giữa; thấu kính phân kì có rìa dày hơn phần giữa.'],
 ['Nêu khái niệm quang tâm O, trục chính Δ, tiêu điểm chính F và tiêu cự f','Quang tâm O: điểm giữa thấu kính, tia qua O truyền thẳng. Trục chính Δ: đường thẳng qua O vuông góc với mặt thấu kính. Tiêu điểm chính F, F′: hai điểm trên trục chính, hai bên thấu kính, cách đều O. Tiêu cự f = OF = OF′.'],
 ['Trình bày và vẽ hình 2 đường truyền tia sáng đặc biệt qua thấu kính','Tia tới qua O: truyền thẳng. Tia tới song song trục chính: thấu kính hội tụ cho tia ló qua tiêu điểm F′; thấu kính phân kì cho tia ló có đường kéo dài qua tiêu điểm F.'],
-['Các bước vẽ ảnh của một vật qua thấu kính','a) Vật là một điểm sáng S: vẽ hai tia đặc biệt từ S; giao điểm của hai tia ló (hoặc đường kéo dài) là S′. b) Vật phẳng AB vuông góc trục chính tại A: vẽ ảnh B′ của B bằng hai tia đặc biệt, từ B′ hạ đường vuông góc xuống trục chính tại A′; A′B′ là ảnh của AB.'],
-['Tính chất ảnh của vật phẳng tạo bởi thấu kính','Hội tụ: vật ngoài tiêu cự cho ảnh thật, ngược chiều (d > 2f nhỏ hơn vật, d = 2f bằng vật, f < d < 2f lớn hơn vật); vật trong tiêu cự cho ảnh ảo, cùng chiều, lớn hơn vật. Phân kì: luôn cho ảnh ảo, cùng chiều, nhỏ hơn vật, nằm trong khoảng tiêu cự.']]},
+['Các bước vẽ ảnh của một vật qua thấu kính','a) Vật là một điểm sáng S: vẽ hai tia đặc biệt từ S; giao điểm của hai tia ló (hoặc đường kéo dài) là S′.\nb) Vật phẳng AB vuông góc trục chính tại A: vẽ ảnh B′ của B bằng hai tia đặc biệt, từ B′ hạ đường vuông góc xuống trục chính tại A′; A′B′ là ảnh của AB.\nTia thật vẽ nét liền có mũi tên; đường kéo dài và ảnh ảo vẽ nét đứt.'],
+['Tính chất ảnh của vật phẳng tạo bởi thấu kính','Hội tụ, d > 2f: thật, ngược chiều, nhỏ hơn vật.\nHội tụ, d = 2f: thật, ngược chiều, bằng vật (d′ = 2f).\nHội tụ, f < d < 2f: thật, ngược chiều, lớn hơn vật.\nHội tụ, d < f: ảo, cùng chiều, lớn hơn vật.\nPhân kì, mọi vị trí: ảo, cùng chiều, nhỏ hơn vật, nằm trong khoảng tiêu cự.'],
+['Cách tính khoảng cách ảnh và độ cao ảnh (3 trường hợp)','Luôn có A′B′/AB = d′/d.\nHội tụ, ảnh thật: d′ = d.f/(d − f).\nHội tụ, ảnh ảo: d′ = d.f/(f − d).\nPhân kì: d′ = d.f/(d + f).\nKhi làm bài tự luận trên lớp: chứng minh bằng hai cặp tam giác đồng dạng rồi mới thay số.'],
+['Bẫy hay gặp','• Nhầm tiêu cự f với khoảng cách FF′ (= 2f).\n• Thấy "ảnh nhỏ hơn vật" liền chọn phân kì: hội tụ cũng cho ảnh thật nhỏ hơn khi d > 2f. Phải xét cả chiều của ảnh.\n• Quên đổi đơn vị giữa mm, cm, m.']]},
 {t:'Hoá học · Bài 20: Tách kim loại và việc sử dụng hợp kim',qa:[
-['Nêu khái niệm hợp kim; thành phần, tính chất cơ bản, ứng dụng của duralumin, gang, thép, inox','Hợp kim: vật liệu kim loại chứa một kim loại cơ bản và một số kim loại hoặc phi kim khác. Duralumin: Al, Cu, Mg, Mn; nhẹ, bền, dùng làm vỏ máy bay, ô tô. Gang: Fe và 2–5% C; cứng, giòn; làm nồi, ống nước, nắp cống. Thép: Fe và dưới 2% C; cứng, bền; dùng trong xây dựng, chế tạo máy. Inox: Fe, Cr, Ni; không gỉ; dùng làm đồ gia dụng, thiết bị y tế.'],
-['Sản xuất gang, thép: nguyên liệu, nguyên tắc, các giai đoạn chính','Gang: nguyên liệu quặng sắt, than cốc, chất chảy, không khí giàu oxygen; các giai đoạn: tạo CO (C + O2 → CO2; CO2 + C → 2CO), khử oxide sắt (Fe2O3 + 3CO → 2Fe + 3CO2), tạo xỉ (CaCO3 → CaO + CO2; CaO + SiO2 → CaSiO3). Thép: nguyên liệu gang, thép phế liệu, oxygen; nguyên tắc oxygen hoá một phần tạp chất (C, Si, Mn, S, P) thành oxide để giảm hàm lượng của chúng.']]},
+['Nêu khái niệm hợp kim và kim loại cơ bản','Hợp kim: vật liệu kim loại có chứa ít nhất một kim loại cơ bản và một số kim loại hoặc phi kim khác.\nKim loại cơ bản: kim loại chiếm thành phần chính (không phải kim loại cứng nhất).\nHợp kim thường cứng, bền, chống gỉ tốt hơn kim loại nguyên chất.'],
+['Thành phần, tính chất cơ bản, ứng dụng của duralumin, gang, thép, inox','Duralumin: Al + Cu, Mg, Mn; nhẹ, bền; vỏ máy bay, ô tô.\nGang: Fe + 2–5% C; cứng, giòn; nồi, ống nước, nắp cống, bệ máy.\nThép: Fe + dưới 2% C; cứng, bền, đàn hồi; xây dựng, cầu, chế tạo máy.\nInox: Fe, C + Cr, Ni; không gỉ; đồ gia dụng, thiết bị y tế.'],
+['Sản xuất gang: nguyên liệu và các giai đoạn','Nguyên liệu: quặng sắt, than cốc, chất chảy CaCO3, không khí giàu oxygen.\n1. Tạo khí CO: C + O2 → CO2; CO2 + C → 2CO.\n2. Khử oxide sắt: Fe2O3 + 3CO → 2Fe + 3CO2.\n3. Tạo xỉ: CaCO3 → CaO + CO2; CaO + SiO2 → CaSiO3.'],
+['Sản xuất thép: nguyên liệu và nguyên tắc','Nguyên liệu: gang, thép phế liệu, khí oxygen.\nNguyên tắc: oxygen hoá một phần tạp chất (C, Si, Mn, S, P) thành oxide để giảm hàm lượng của chúng.\nPhân biệt: luyện gang là KHỬ oxide sắt; luyện thép là OXI HOÁ tạp chất.'],
+['Bài toán quặng – gang – thép làm thế nào?','Fe2O3 chứa 70% Fe (112/160).\nm(Fe) = m(quặng) . %Fe2O3 . 70% . H%.\nm(gang) = m(Fe) : %Fe trong gang.\nBài đốt thép, gang: n(C) = n(CO2) = V : 24,79 ⇒ %C = 12n/m . 100.'],
+['Mở rộng theo sách: tách kim loại (hỏi thầy cô xem có thi không)','Mạnh (Na, Ca, Mg, Al): điện phân nóng chảy.\nTrung bình (Zn, Fe): nhiệt luyện.\nYếu (Ag, Au): thuỷ luyện.']]},
 {t:'Sinh học · Bài 38: Nucleic acid và gene',qa:[
 ['Khái niệm nucleic acid; kể tên các loại nucleic acid','Nucleic acid là phân tử sinh học lớn, cấu tạo theo nguyên tắc đa phân với đơn phân là nucleotide. Gồm hai loại: DNA và RNA.'],
-['Cấu trúc DNA (cấu tạo hoá học và cấu trúc không gian); chức năng DNA, khái niệm gene; nguyên tắc bổ sung','Cấu tạo hoá học: nucleotide gồm đường deoxyribose, nhóm phosphate, base A, T, G, C. Cấu trúc không gian: hai mạch song song, ngược chiều, xoắn kép; một chu kì xoắn gồm 10 cặp nucleotide, dài 34 Å. Nguyên tắc bổ sung: A–T (2 liên kết hydrogen), G–C (3 liên kết hydrogen). Chức năng: lưu trữ, bảo quản, truyền đạt thông tin di truyền. Gene: đoạn DNA mang thông tin quy định một sản phẩm nhất định.'],
-['Cấu trúc RNA; phân biệt các loại RNA dựa vào chức năng','RNA là một mạch đơn, đường ribose, base A, U, G, C. mRNA làm khuôn tổng hợp protein; tRNA vận chuyển amino acid; rRNA cấu tạo nên ribosome.'],
-['Công thức tính toán trên DNA, gene','A = T; G = C; N = 2A + 2G; %A + %G = 50%; L = (N/2) . 3,4 Å; số chu kì xoắn = N/20; H = 2A + 3G.']]}
+['Cấu trúc DNA (cấu tạo hoá học và cấu trúc không gian)','Cấu tạo hoá học: nucleotide gồm đường deoxyribose, nhóm phosphate, base A, T, G, C.\nCấu trúc không gian: hai mạch song song, ngược chiều, xoắn kép; một chu kì xoắn gồm 10 cặp nucleotide, dài 34 Å, đường kính 20 Å.'],
+['Nguyên tắc bổ sung; chức năng DNA; khái niệm gene','Nguyên tắc bổ sung: A–T (2 liên kết hydrogen), G–C (3 liên kết hydrogen).\nDNA lưu trữ, bảo quản, truyền đạt thông tin di truyền.\nGene: đoạn DNA mang thông tin quy định một sản phẩm (chuỗi polypeptide hoặc RNA).'],
+['Cấu trúc RNA; phân biệt các loại RNA dựa vào chức năng','RNA thường là một mạch đơn, đường ribose, base A, U, G, C. mRNA làm khuôn tổng hợp protein; tRNA vận chuyển amino acid; rRNA cấu tạo nên ribosome.'],
+['So sánh DNA và RNA','Giống: đều là nucleic acid, cấu tạo đa phân, đơn phân là nucleotide, cùng có A, G, C.\nKhác: DNA hai mạch, đường deoxyribose, có T; RNA thường một mạch, đường ribose, có U; DNA thường dài hơn nhiều.'],
+['Công thức tính toán trên DNA, gene (xuôi và ngược)','A = T; G = C; N = 2A + 2G; %A + %G = 50%.\nL = (N/2) . 3,4 Å; số chu kì xoắn = N/20 = L/34.\nH = 2A + 3G; biết N và H thì G = H − N.\nBiết một mạch: A = A1 + T1; G = G1 + C1.\nĐổi đơn vị: 1 nm = 10 Å; 1 μm = 10 000 Å.'],
+['Bẫy hay gặp','• Quên chia đôi N khi tính chiều dài.\n• Viết mạch bổ sung của DNA mà dùng U.\n• Công thức A = T, G = C chỉ đúng cho DNA mạch kép, không áp dụng cho RNA hay một mạch đơn.']]}
 ];
 })();
