@@ -8,7 +8,7 @@
 | Khóa | Nội dung |
 |---|---|
 | Lịch sử & Địa lí 9 · cuối HK I | Sử Bài 6, 7; Địa Bài 10, 12 (theo đúng đề cương của cô, đủ số liệu); thẻ nhớ, mẹo nhớ nhanh, bài luyện nhiều dạng, đề cương hỏi–đáp, 6 đề thử câu khó (4 đề 40 câu Sử + Địa, 2 đề riêng từng môn), mỗi bài có phần Luyện khó với đáp án nhiễu sát đáp án đúng, có diễn biến và ý nghĩa |
-| KHTN 9 · cuối HK I | Lí Bài 8 (Thấu kính, có hình tia sáng), Hoá Bài 20 (hợp kim, gang, thép), Sinh Bài 38 (nucleic acid, gene); bài toán đổi số mỗi lần; bài nâng cao; 8 đề thử (đề 6–8 đúng cấu trúc 3 phần, phân mức độ) |
+| KHTN 9 · cuối HK I | Lí Bài 8 (Thấu kính, có hình tia sáng), Hoá Bài 20 (hợp kim, gang, thép), Sinh Bài 38 (nucleic acid, gene); bài toán đổi số mỗi lần; bài nâng cao; 9 đề thử (đề 6–9 đúng cấu trúc 3 phần; đề 9 toàn tình huống thực tế) |
 | Lịch sử & Địa lí 9 · giữa HK I | Sử Bài 2, 3; Địa Bài 3, 5; thẻ nhớ, đề cương hỏi–đáp, 2 đề thử 40 câu |
 | KHTN 9 · giữa HK I | Bài 4, 5, 19, 37 |
 | Python | Tin học 10 |
